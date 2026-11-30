@@ -1,6 +1,6 @@
 // Cliente de Supabase para guardar el progreso en la nube.
 // - El SDK se carga bajo demanda: quien nunca inicia sesión no lo descarga.
-// - La URL y la clave "anon" son públicas por diseño: la seguridad la da Row Level
+// - La URL y la clave publicable (sb_publishable_…, antes "anon") son públicas por diseño: la seguridad la da Row Level
 //   Security en la base (cada usuario solo puede leer/escribir su fila). Ver supabase/schema.sql.
 import config from "./config.json";
 
