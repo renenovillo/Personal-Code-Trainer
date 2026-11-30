@@ -3,8 +3,18 @@ Fuente: "Plan de aprendizaje: Forward Deployed Engineer de IA" (René, 30-nov-20
 
 META = {
     "id": "fde",
+    "client": {
+        "name": "ElectroAustro",
+        "desc": "El cliente ficticio de toda la ruta: una cadena de electrodomésticos con 14 tiendas en Cuenca, Loja, Azogues, Machala y Quito, un ERP heredado (el SIGA, en Java) y muchos procesos a mano. Cada semana termina con un pedido real de alguien de su equipo, con datos sucios y criterios de aceptación.",
+        "cast": [
+            ["Andrés Calle", "Gerente General · quiere saber si vale la pena"],
+            ["Carla Vélez", "Gerente de Operaciones · pide reportes para ayer"],
+            ["Diego Ordóñez", "Jefe de TI · cuida el SIGA y la seguridad"],
+            ["Paola Jara", "Jefa de tienda CUE-CENTRO · la usuaria real"],
+        ],
+    },
     "title": "Forward Deployed Engineer de IA",
-    "subtitle": "24 semanas · ~8 h/semana · de Python de análisis a un agente de IA desplegado de punta a punta",
+    "subtitle": "Semana 0 de preparación + 24 semanas · ~8 h/semana · de Python de análisis a un agente de IA desplegado de punta a punta",
     "start": "2026-12-07",
     "summary": (
         "El plan lleva Python a nivel de producción, suma TypeScript como segundo lenguaje y cierra con un "
@@ -19,10 +29,11 @@ META = {
         ["Asistentes de IA", "Se usan desde el día uno, como en el trabajo real de un FDE, pero cada entregable debe poder explicarse línea por línea."],
     ],
     "practiceNote": (
-        "Los ejercicios de cada semana son práctica deliberada de los conceptos; no reemplazan al entregable. "
-        "Python y SQL corren con los mismos runners del resto de PCT; TypeScript corre en un Web Worker "
-        "(los tipos se eliminan, no se chequean: eso lo hace tsc en tu máquina). Bash, C, YAML, Java y C# "
-        "se practican con preguntas de lectura de código, que es exactamente lo que el plan pide de ellos."
+        "Cada semana se divide en lecciones: conceptos desde primeros principios, un puente desde Python, un ejemplo "
+        "resuelto y práctica graduada, y cierra con un escenario real del cliente. Los ejercicios no reemplazan al entregable. "
+        "Python y SQL corren con los runners de siempre; TypeScript en un Web Worker (los tipos se quitan, no se chequean: "
+        "eso lo hace tsc en tu máquina); Bash en un shell simulado con archivos en memoria; YAML muestra la estructura que "
+        "produce. C, Java y C# se practican leyendo código y simulando su modelo en Python, que es lo que el plan pide de ellos."
     ),
     "outOfScope": (
         "Go, Rust, PowerShell, Scala, R, los lenguajes móviles y C++/CUDA quedan fuera a propósito: ninguno es "
@@ -46,6 +57,11 @@ META = {
 }
 
 PHASES = [
+    {
+        "id": "f0", "short": "Preparación", "title": "Fundamentos: el mapa antes del viaje", "from": 0, "to": 0, "color": "#5B6B80",
+        "intro": "Una semana de preparación (la de hoy, antes del 7 de diciembre) para los primeros principios que todo lo demás da por sabidos: qué pasa cuando se ejecuta un programa, cómo conversan un cliente y un servidor, y por qué JSON es el idioma común. Es opcional, pero ahorra mucha confusión después.",
+        "exit": "Poder explicar con tus palabras qué pasa entre que escribes una URL y ves una respuesta, y por qué Python, TypeScript, C y Java se ejecutan de formas distintas.",
+    },
     {
         "id": "f1", "short": "Fase 1", "title": "Python de producción y Bash", "from": 1, "to": 6, "color": "#2456A6",
         "intro": "Convierte el Python de análisis en Python de servicio: código tipado, probado, expuesto como API y capaz de llamar a modelos de lenguaje con herramientas. Bash entra en la semana 1 porque se usa todos los días desde ahí.",
@@ -75,6 +91,7 @@ PHASES = [
 
 # (semana, tema, qué aprender, entregable)
 WEEKS = [
+    (0, "Fundamentos: el mapa antes del viaje", ["Qué pasa al ejecutar un programa", "Cliente, servidor y HTTP desde cero", "JSON, el idioma común"], "Entorno listo: terminal abierta, git configurado con tu nombre, uv instalado y un repositorio fde-ruta en GitHub con un README que explique qué vas a construir"),
     (1, "Terminal y entorno", ["Bash: rutas, pipes, grep, variables, scripts", "git con ramas y pull requests", "uv para entornos"], "Script Bash que crea un proyecto Python listo con uv, git y carpeta de tests"),
     (2, "Python tipado y probado", ["Type hints, dataclasses, Pydantic", "Excepciones propias, logging", "pytest"], "Librería pequeña que valida y limpia un CSV de ventas, con al menos 10 tests"),
     (3, "APIs", ["HTTP y REST", "FastAPI, async/await, httpx", "Variables de entorno y secretos"], "API con FastAPI que expone la librería de la semana 2"),

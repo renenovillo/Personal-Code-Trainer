@@ -154,12 +154,13 @@ LESSONS[17] = {
 # ───────────────────────── Semana 18 · SQL ajeno y multidialecto ─────────────────────────
 S_ERP = """
 CREATE TABLE tb_cli (cod_cli TEXT PRIMARY KEY, nom_cli TEXT, cod_zon TEXT);
-INSERT INTO tb_cli VALUES ('C01','Comercial Andina','Z1'),('C02','Ferretería El Sol','Z2'),('C03','Distribuidora Austro','Z1');
+INSERT INTO tb_cli VALUES ('C01','Comercial Andina','Z1'),('C02','Ferretería El Sol','Z2'),('C03','Distribuidora Austro','Z1'),('C04','Comercial Loja','Z1');
 CREATE TABLE tb_zon (cod_zon TEXT PRIMARY KEY, des_zon TEXT);
 INSERT INTO tb_zon VALUES ('Z1','Sierra Sur'),('Z2','Costa');
 CREATE TABLE tb_fac (num_fac INTEGER PRIMARY KEY, cod_cli TEXT, fec_emi TEXT, val_tot REAL, est_fac TEXT);
 INSERT INTO tb_fac VALUES (1001,'C01','2026-10-02',1200.0,'A'),(1002,'C02','2026-10-05',850.5,'A'),(1003,'C01','2026-10-20',430.0,'N'),
- (1004,'C03','2026-11-03',2210.0,'A'),(1005,'C02','2026-11-15',300.0,'A'),(1006,'C01','2026-11-28',990.0,'A');
+ (1004,'C03','2026-11-03',2210.0,'A'),(1005,'C02','2026-11-15',300.0,'A'),(1006,'C01','2026-11-28',990.0,'A'),
+ (1007,'C04','2026-10-12',640.0,'A'),(1008,'C04','2026-11-09',520.0,'N');
 """
 
 LESSONS[18] = {

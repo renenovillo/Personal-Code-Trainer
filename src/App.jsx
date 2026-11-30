@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef, Suspense, lazy } from "react";
 import { runTs, parseTsVars } from "./fde/tsRunner.js";
-import { emptyFde, TS_LANG } from "./fde/shared.js";
+import { emptyFde, TS_LANG, BASH_LANG, YAML_LANG } from "./fde/shared.js";
+import { runBash, runYaml } from "./fde/runners.js";
 import FDE_SUMMARY from "./fde/summary.json";
 import { cloudEnabled, hasStoredSession, currentUser, signIn, signUp, signOut, pull, push, mensajeError, requestPersistentStorage } from "./cloud/sync.js";
 import { reconcile } from "./cloud/merge.js";
@@ -545,6 +546,7 @@ function SchemaPanel({ lang, ex }) {
   const [open, setOpen] = useState(true);
   const sqlTables = useMemo(() => lang.runner === "sql" ? parseSqlSchema(ex.setup) : [], [lang, ex]);
   const pyVars = useMemo(() => lang.runner === "python" ? parsePyVars(ex.starter) : lang.runner === "ts" ? parseTsVars(ex.starter) : [], [lang, ex]);
+  if (lang.runner === "bash") return <FilesPanel files={ex.files} />;
   if (!["sql", "python", "ts"].includes(lang.runner)) return null;
   if (lang.runner === "sql" && !sqlTables.length) return null;
   if (lang.runner !== "sql" && !pyVars.length) return null;
@@ -578,6 +580,30 @@ function SchemaPanel({ lang, ex }) {
               ))}
             </div>
           )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// Archivos disponibles en la carpeta simulada de un ejercicio de Bash
+function FilesPanel({ files }) {
+  const [open, setOpen] = useState(true);
+  const entries = Object.entries(files || {});
+  if (!entries.length) return null;
+  return (
+    <div style={{ border: `1px solid ${ui.line}`, borderRadius: 10, background: "#F7F9FB", marginBottom: 10 }}>
+      <button onClick={() => setOpen(!open)} style={{ width: "100%", textAlign: "left", background: "transparent", border: "none", padding: "8px 12px", cursor: "pointer", fontWeight: 800, fontSize: 11.5, letterSpacing: 1, textTransform: "uppercase", color: ui.sub, display: "flex", alignItems: "center", gap: 8 }}>
+        <Chevron open={open} /> 📁 Archivos en tu carpeta (/home/estudiante)
+      </button>
+      {open && (
+        <div style={{ padding: "0 12px 12px", display: "grid", gap: 8 }}>
+          {entries.map(([name, content]) => (
+            <div key={name} style={{ fontFamily: ui.mono, fontSize: 12, background: ui.card, border: `1px solid ${ui.line}`, borderRadius: 8, padding: "8px 12px" }}>
+              <div style={{ fontWeight: 800, color: BASH_LANG.color, marginBottom: 4 }}>📄 {name} <span style={{ color: ui.sub, fontWeight: 400 }}>· {content.split("\n").filter(Boolean).length} líneas</span></div>
+              <pre style={{ margin: 0, whiteSpace: "pre-wrap", color: ui.sub, maxHeight: 120, overflow: "auto" }}>{content.split("\n").slice(0, 6).join("\n")}{content.split("\n").filter(Boolean).length > 6 ? "\n…" : ""}</pre>
+            </div>
+          ))}
         </div>
       )}
     </div>
@@ -638,8 +664,9 @@ function ExerciseCard({ exercise, lang, kind, progress, onSolved }) {
 
   const run = async (validate) => {
     setStatus("running"); setResult(null);
-    if (lang.runner === "python" || lang.runner === "ts") {
-      const exec = lang.runner === "ts" ? runTs : runPython;
+    const EXEC = { python: c => runPython(c), ts: c => runTs(c), bash: c => runBash(c, exercise), yaml: c => runYaml(c) };
+    if (EXEC[lang.runner]) {
+      const exec = EXEC[lang.runner];
       const r = await exec(code);
       if (!r.ok) { setResult({ ok: false, text: r.out }); setStatus("fail"); return; }
       if (!validate) { setResult({ ok: true, text: r.out || "(sin salida)" }); setStatus(done ? "done" : "idle"); return; }
@@ -660,14 +687,14 @@ function ExerciseCard({ exercise, lang, kind, progress, onSolved }) {
   };
 
   return (
-    <div style={{ background: ui.card, border: `1px solid ${status === "done" ? "#BFE3D9" : ui.line}`, borderRadius: 14, padding: 18, marginBottom: 16 }}>
+    <div data-ex={exercise.id} style={{ background: ui.card, border: `1px solid ${status === "done" ? "#BFE3D9" : ui.line}`, borderRadius: 14, padding: 18, marginBottom: 16 }}>
       <div style={{ display: "flex", justifyContent: "space-between", gap: 10, alignItems: "baseline" }}>
         <div style={{ fontWeight: 700, fontSize: 14.5 }}>{kind === "case" ? "🏢 " + exercise.title : exercise.prompt}</div>
         <div style={{ fontFamily: ui.mono, fontSize: 12, color: status === "done" ? ui.ok : ui.sub, whiteSpace: "nowrap" }}>
           {status === "done" ? "✔ resuelto" : `+${exercise.xp || 20} XP`}
         </div>
       </div>
-      {kind === "case" && <p style={{ color: ui.sub, fontSize: 13.5, margin: "8px 0 4px" }}>{exercise.context}</p>}
+      {kind === "case" && !exercise.ticket && <p style={{ color: ui.sub, fontSize: 13.5, margin: "8px 0 4px" }}>{exercise.context}</p>}
       {kind === "case" && <p style={{ fontSize: 13.5, margin: "4px 0 10px", fontWeight: 600 }}>{exercise.prompt}</p>}
       <div style={{ marginTop: 10 }}>
         <SchemaPanel lang={lang} ex={exercise} />
@@ -848,7 +875,7 @@ export default function App() {
   const fdeDone = Object.keys(progress.done).filter(k => /^(ex|case|quiz):fde-/.test(k)).length;
   const fdeDelivered = Object.keys(progress.fde?.deliverables || {}).length;
   const kit = { ui, btn, Chevron, ExerciseCard, award, todayStr, setCheatLang,
-    langs: { python: CONTENT.languages.find(l => l.id === "python"), sql: CONTENT.languages.find(l => l.id === "sql"), ts: TS_LANG } };
+    langs: { python: CONTENT.languages.find(l => l.id === "python"), sql: CONTENT.languages.find(l => l.id === "sql"), ts: TS_LANG, bash: BASH_LANG, yaml: YAML_LANG } };
   const countDone = keys => keys.filter(k => progress.done[k]).length;
 
   return (
@@ -933,9 +960,9 @@ export default function App() {
               <span style={{ flex: "1 1 260px" }}>
                 <span style={{ display: "block", fontSize: 11, fontWeight: 800, letterSpacing: 1.2, textTransform: "uppercase", color: "#FFB08F" }}>Nueva ruta de carrera</span>
                 <span style={{ display: "block", fontSize: 16.5, fontWeight: 800, margin: "2px 0" }}>{FDE_SUMMARY.title}</span>
-                <span style={{ display: "block", fontSize: 13, color: "rgba(255,255,255,.78)" }}>24 semanas · Python de producción, TypeScript, RAG, despliegue e integración con sistemas heredados · {FDE_SUMMARY.items} ejercicios</span>
+                <span style={{ display: "block", fontSize: 13, color: "rgba(255,255,255,.78)" }}>Semana 0 + 24 semanas · {FDE_SUMMARY.lessons} lecciones desde primeros principios · {FDE_SUMMARY.items} ejercicios con escenarios reales</span>
               </span>
-              <span style={{ fontFamily: ui.mono, fontSize: 12.5, whiteSpace: "nowrap", color: "rgba(255,255,255,.85)" }}>📦 {fdeDelivered}/24 · 🧪 {fdeDone}/{FDE_SUMMARY.items} →</span>
+              <span style={{ fontFamily: ui.mono, fontSize: 12.5, whiteSpace: "nowrap", color: "rgba(255,255,255,.85)" }}>📦 {fdeDelivered}/{FDE_SUMMARY.weeks} · 🧪 {fdeDone}/{FDE_SUMMARY.items} →</span>
             </button>
 
             {CONTENT.languages.map(lang => {
@@ -1103,10 +1130,10 @@ export default function App() {
                 <div style={{ marginTop: 4, paddingTop: 12, borderTop: `1px solid ${ui.line}` }}>
                   <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, marginBottom: 4 }}>
                     <button onClick={() => setView({ page: "fde" })} style={{ background: "none", border: "none", padding: 0, cursor: "pointer", fontWeight: 700, color: ui.accent, fontSize: 13 }}>Ruta FDE →</button>
-                    <span style={{ fontFamily: ui.mono, color: ui.sub }}>📦 {fdeDelivered}/24 entregables · 🧪 {fdeDone}/{FDE_SUMMARY.items}</span>
+                    <span style={{ fontFamily: ui.mono, color: ui.sub }}>📦 {fdeDelivered}/{FDE_SUMMARY.weeks} entregables · 🧪 {fdeDone}/{FDE_SUMMARY.items}</span>
                   </div>
                   <div style={{ height: 8, background: "#EDF1F5", borderRadius: 5, overflow: "hidden" }}>
-                    <div style={{ width: Math.round(fdeDelivered / 24 * 100) + "%", height: "100%", background: ui.accent }} />
+                    <div style={{ width: Math.round(fdeDelivered / FDE_SUMMARY.weeks * 100) + "%", height: "100%", background: ui.accent }} />
                   </div>
                 </div>
               </div>
@@ -1138,7 +1165,7 @@ export default function App() {
             </p>
             <pre style={{ background: "#0F1B2D", color: "#E8EEF6", borderRadius: 12, padding: 18, fontSize: 12.5, fontFamily: ui.mono, overflowX: "auto", lineHeight: 1.55 }}>{SCHEMA_SPEC}</pre>
             <p style={{ color: ui.sub, fontSize: 13 }}>
-              Runners disponibles hoy: <b>sql</b> (sql.js/SQLite en el navegador), <b>python</b> (Pyodide/WebAssembly) y <b>ts</b> (TypeScript: sucrase + Web Worker, usado por la Ruta FDE).
+              Runners disponibles hoy: <b>sql</b> (sql.js/SQLite en el navegador), <b>python</b> (Pyodide/WebAssembly), y en la Ruta FDE <b>ts</b> (TypeScript: sucrase + Web Worker), <b>bash</b> (just-bash, archivos en memoria vía <code style={{ fontFamily: ui.mono }}>files</code>) y <b>yaml</b> (js-yaml; valida la estructura resultante).
               Para un lenguaje sin runner usa <code style={{ fontFamily: ui.mono }}>"runner": "none"</code>.
             </p>
           </>

@@ -60,8 +60,9 @@ export default function AccountPanel({ ui, btn, user, status, lastSync, error, o
         ) : (
           <>
             <p style={{ fontSize: 13.5, color: ui.sub, lineHeight: 1.55, marginTop: 4 }}>
-              Hoy tu progreso vive solo en este navegador, y algunos navegadores (Safari, sobre todo) lo borran tras días sin visitar el sitio.
-              Con una cuenta se guarda en la nube y se sincroniza solo. Lo que ya tienes aquí se suma a tu cuenta: no se pierde nada.
+              Sin cuenta, tu progreso vive solo en este navegador: se pierde si se borran los datos del sitio (limpieza al cerrar,
+              una extensión, modo incógnito) o si cambias de computadora. Con una cuenta se guarda en la nube y se sincroniza solo.
+              Lo que ya tienes aquí se suma a tu cuenta: no se pierde nada.
             </p>
             <div role="tablist" style={{ display: "flex", gap: 4, background: "#EDF1F5", borderRadius: 10, padding: 4, marginBottom: 12 }}>
               {[["signin", "Iniciar sesión"], ["signup", "Crear cuenta"]].map(([k, label]) => (

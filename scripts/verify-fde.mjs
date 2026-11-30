@@ -2,10 +2,12 @@
 //   Python → Pyodide 0.23.4 · SQL → sql.js 1.8.0 · TypeScript → sucrase + el código del Web Worker
 // Para cada ejercicio: la solución debe correr sin error y producir salida, y el starter sin
 // resolver NO debe pasar la validación (si no, el ejercicio se regalaría).
+// Bash → just-bash · YAML → js-yaml (mismo módulo src/fde/runners.js que usa la app).
 // Uso: npm run verify:fde
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { WORKER_SRC, transpileTs } from "../src/fde/tsRunner.js";
+import { runBash, runYaml } from "../src/fde/runners.js";
 
 const require = createRequire(import.meta.url);
 const content = JSON.parse(readFileSync(new URL("../src/fde/content.json", import.meta.url), "utf8"));
@@ -60,7 +62,12 @@ async function runTs(code) {
 }
 
 // ---------- Recorrido ----------
-let fails = 0, checked = 0;
+let fails = 0, checked = 0, lessons = 0;
+for (const w of content.weeks) for (const l of w.lessons || []) {
+  lessons++;
+  for (const c of l.concepts) if (!c.title || !c.body) fail(`${w.n}/${l.title}`, "concepto vacío");
+  if (l.example && (!l.example.code || !l.example.lang)) fail(`${w.n}/${l.title}`, "ejemplo incompleto");
+}
 const fail = (id, msg) => { fails++; console.log(`✘ ${id}: ${msg}`); };
 
 for (const week of content.weeks) {
@@ -81,7 +88,8 @@ for (const week of content.weeks) {
       if (st.ok && sqlKey(st.results) === sqlKey(sol.results)) fail(it.id, "el starter ya pasa la validación");
       continue;
     }
-    const run = it.runner === "python" ? runPython : runTs;
+    const run = { python: runPython, ts: runTs, bash: c => runBash(c, it), yaml: c => runYaml(c) }[it.runner];
+    if (!run) { fail(it.id, "runner desconocido: " + it.runner); continue; }
     const sol = await run(it.solution);
     if (!sol.ok) { fail(it.id, "la solución falla:\n" + sol.out); continue; }
     if (!sol.out.trim()) { fail(it.id, "la solución no imprime nada"); continue; }
@@ -93,5 +101,5 @@ for (const week of content.weeks) {
   }
 }
 
-console.log(fails ? `\n${fails} problema(s) en ${checked} ítems.` : `✔ ${checked} ítems verificados (soluciones corren y validan; starters no se regalan).`);
+console.log(fails ? `\n${fails} problema(s) en ${checked} ítems.` : `✔ ${checked} ítems en ${lessons} lecciones verificados (soluciones corren y validan; starters no se regalan).`);
 process.exit(fails ? 1 : 0);
