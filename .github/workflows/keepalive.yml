@@ -8,6 +8,7 @@ name: Latido de Supabase (anti-pausa)
 # Además, GitHub desactiva los workflows programados de repos públicos sin actividad en
 # 60 días. El último paso re-habilita este workflow vía API en cada corrida para que el
 # latido no se apague solo cuando dejas de hacer commits.
+# La clave es publicable (sb_publishable_…): va solo en el header apikey, no como Bearer.
 
 on:
   schedule:
@@ -37,7 +38,7 @@ jobs:
           fi
           for intento in 1 2 3 4 5; do
             code=$(curl -s -o respuesta.txt -w "%{http_code}" -X POST "$URL/rest/v1/rpc/ping" \
-              -H "apikey: $KEY" -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" -d '{}')
+              -H "apikey: $KEY" -H "Content-Type: application/json" -d '{}')
             if [ "$code" = "200" ]; then
               echo "Latido registrado: $(cat respuesta.txt)"
               exit 0
