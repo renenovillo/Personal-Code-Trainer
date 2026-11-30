@@ -13,7 +13,7 @@ Práctica deliberada de **SQL**, **Python** y **TypeScript**, directo en el nave
 - **Explorador de contexto automático** — muestra el esquema de tablas (SQL) o las variables disponibles (Python) sin que tengas que memorizarlas.
 - **Gamificación**: XP, racha diaria, niveles, insignias y un dashboard con historial de 14 días.
 - **Contenido modular y extensible** — el esquema JSON que define lenguajes/ejercicios está documentado dentro de la propia app (menú `⋯` → "Esquema de contenido"), pensado para que cualquier IA genere o amplíe contenido nuevo sin tocar el resto del código.
-- **Progreso persistente en tu navegador** (localStorage) — nadie más ve tus datos; no hay cuenta ni servidor.
+- **Progreso guardado en la nube (opcional)** — con una cuenta (correo y contraseña) el progreso se sincroniza solo entre dispositivos y sobrevive a que el navegador borre sus datos. Sin cuenta, sigue funcionando en el navegador (localStorage) como siempre.
 
 ## Ruta FDE · Forward Deployed Engineer de IA
 
@@ -35,12 +35,34 @@ npm run verify:fde    # corre cada solución con Pyodide 0.23.4, sql.js 1.8.0 y 
 
 `verify:fde` comprueba que cada solución corre y produce salida, que es determinista y que el starter sin resolver **no** pasa la validación. El workflow de despliegue lo ejecuta antes del build: si un ejercicio queda roto, no se publica.
 
+## Guardado en la nube (Supabase)
+
+Botón **☁ Guardar** en el encabezado. Cada avance se sube a la nube automáticamente (agrupando cambios seguidos) y, al volver a la pestaña, se trae lo que hayas hecho en otro dispositivo.
+
+- **Por qué hace falta:** Safari (iPhone, iPad, Mac) borra los datos de un sitio tras días sin visitarlo, y el progreso vivía solo en el navegador.
+- **Fusión sin pérdidas** (`src/cloud/merge.js`): la primera vez que un dispositivo se vincula a la cuenta se hace una unión (ningún ejercicio, insignia ni entregable se pierde). Después gana la copia modificada más recientemente, para que desmarcar algo en otro dispositivo no lo resucite.
+- **Seguridad:** la URL y la clave `anon` de `src/cloud/config.json` son públicas por diseño; cada usuario solo puede leer y escribir su propia fila gracias a Row Level Security (`supabase/schema.sql`).
+- **Sin conexión o nube pausada:** el progreso sigue guardándose en el dispositivo, el botón muestra ☁ ⚠ y se sube al reconectar.
+- Si `config.json` está vacío, el botón no aparece y la app funciona como antes.
+
+### Que Supabase no pause el proyecto
+
+El plan gratuito pausa los proyectos con poca actividad de base de datos en 7 días. `.github/workflows/keepalive.yml` corre cada 3 días y llama a `public.ping()`, que **escribe** en la tabla `heartbeat` (una consulta real, no solo una conexión). Como GitHub desactiva los workflows programados de repos públicos sin actividad en 60 días, el mismo workflow se re-habilita por API en cada corrida. Se puede correr a mano desde la pestaña Actions (*Latido de Supabase → Run workflow*).
+
+### Configurar el proyecto
+
+1. Crea un proyecto gratuito en [supabase.com](https://supabase.com).
+2. SQL Editor → pega `supabase/schema.sql` → Run.
+3. Authentication → Sign In / Providers → Email: desactiva **Confirm email** (decisión del proyecto: registro inmediato, sin depender del envío de correos).
+4. Project Settings → API: copia la *Project URL* y la clave *anon public* a `src/cloud/config.json` y haz push.
+
 ## Stack técnico
 
 - [React 18](https://react.dev/) + [Vite 5](https://vitejs.dev/)
 - [Pyodide 0.23.4](https://pyodide.org/) (runner de Python)
 - [sql.js 1.8.0](https://sql.js.org/) (runner de SQL, SQLite sobre WebAssembly)
 - [sucrase](https://github.com/alangpierce/sucrase) + Web Worker (runner de TypeScript: quita los tipos y ejecuta aislado, con límite de 4 s; no hace chequeo de tipos, igual que `tsx`)
+- [Supabase](https://supabase.com) (Auth + Postgres con RLS) para el guardado en la nube, cargado bajo demanda
 - Despliegue automático a **GitHub Pages** vía GitHub Actions, con dominio propio `pct.si593.com` (DNS en Cloudflare)
 
 ## Desarrollo local

@@ -1,7 +1,10 @@
-import React, { useState, useEffect, useCallback, useMemo, Suspense, lazy } from "react";
+import React, { useState, useEffect, useCallback, useMemo, useRef, Suspense, lazy } from "react";
 import { runTs, parseTsVars } from "./fde/tsRunner.js";
 import { emptyFde, TS_LANG } from "./fde/shared.js";
 import FDE_SUMMARY from "./fde/summary.json";
+import { cloudEnabled, hasStoredSession, currentUser, signIn, signUp, signOut, pull, push, mensajeError, requestPersistentStorage } from "./cloud/sync.js";
+import { reconcile } from "./cloud/merge.js";
+const AccountPanel = lazy(() => import("./cloud/AccountPanel.jsx"));
 
 // La Ruta FDE (contenido + UI) se carga bajo demanda, en su propio chunk.
 const FdeRoute = lazy(() => import("./fde/FdeRoute.jsx"));
@@ -490,6 +493,7 @@ async function loadProgress() {
   catch { return emptyProgress(); }
 }
 async function saveProgress(p) { try { await window.storage.set("codegym-progress-v1", JSON.stringify(p)); } catch {} }
+const stamp = p => ({ ...p, _savedAt: new Date().toISOString() }); // marca de la última modificación local
 const todayStr = () => new Date().toISOString().slice(0, 10);
 function viewFromHash() {
   const h = window.location.hash.replace(/^#\/?/, "");
@@ -715,6 +719,15 @@ export default function App() {
   const [cheatLang, setCheatLang] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [openKeys, setOpenKeys] = useState({ "sql": true, "sql:basico": true });
+  // Nube: usuario, estado de sincronización ("off" | "saving" | "saved" | "error") y panel.
+  const [cloudUser, setCloudUser] = useState(null);
+  const [cloudStatus, setCloudStatus] = useState("off");
+  const [cloudError, setCloudError] = useState(null);
+  const [lastSync, setLastSync] = useState(null);
+  const [accountOpen, setAccountOpen] = useState(false);
+  const progressRef = useRef(progress);
+  progressRef.current = progress;
+  const lastPushed = useRef(null);
 
   useEffect(() => {
     loadProgress().then(p => {
@@ -727,7 +740,67 @@ export default function App() {
     });
   }, []);
 
-  const persist = useCallback(p => { setProgress({ ...p }); saveProgress(p); }, []);
+  const persist = useCallback(p => { const q = stamp(p); setProgress(q); saveProgress(q); }, []);
+
+  // ---------- Sincronización con la nube ----------
+  // Trae la copia de la nube, la reconcilia con la local (unión la primera vez que este
+  // dispositivo se vincula; después gana la más reciente) y sube el resultado si cambió.
+  const syncFromCloud = useCallback(async user => {
+    try {
+      setCloudStatus("saving"); setCloudError(null);
+      const cloud = await pull(user.id);
+      const { merged, pushNeeded } = reconcile(progressRef.current, cloud, user.id);
+      setProgress(merged); saveProgress(merged);
+      if (pushNeeded) await push(user.id, merged);
+      lastPushed.current = JSON.stringify(merged);
+      setCloudStatus("saved"); setLastSync(new Date());
+    } catch (e) { setCloudStatus("error"); setCloudError(mensajeError(e)); }
+  }, []);
+
+  useEffect(() => { requestPersistentStorage(); }, []);
+  useEffect(() => {
+    if (!loaded || !hasStoredSession()) return;
+    currentUser().then(u => { if (u) { setCloudUser(u); syncFromCloud(u); } }).catch(e => { setCloudStatus("error"); setCloudError(mensajeError(e)); });
+  }, [loaded, syncFromCloud]);
+
+  // Cada cambio de progreso se sube a la nube (agrupando cambios seguidos).
+  useEffect(() => {
+    if (!cloudUser || !loaded) return;
+    const snapshot = JSON.stringify(progress);
+    if (snapshot === lastPushed.current) return;
+    setCloudStatus("saving");
+    const t = setTimeout(() => {
+      push(cloudUser.id, progress)
+        .then(() => { lastPushed.current = snapshot; setCloudStatus("saved"); setCloudError(null); setLastSync(new Date()); })
+        .catch(e => { setCloudStatus("error"); setCloudError(mensajeError(e)); });
+    }, 1200);
+    return () => clearTimeout(t);
+  }, [progress, cloudUser, loaded]);
+
+  // Al volver a la pestaña, trae lo que hayas hecho en otro dispositivo.
+  useEffect(() => {
+    if (!cloudUser) return;
+    const onVisible = () => { if (document.visibilityState === "visible") syncFromCloud(cloudUser); };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => document.removeEventListener("visibilitychange", onVisible);
+  }, [cloudUser, syncFromCloud]);
+
+  const handleAuth = fn => async (email, password) => {
+    try {
+      const r = await fn(email, password);
+      const user = r && r.user !== undefined ? r.user : r;
+      if (r && r.needsConfirmation) return { needsConfirmation: true };
+      setCloudUser(user); await syncFromCloud(user);
+      showToast("☁ Progreso guardado en tu cuenta");
+      return {};
+    } catch (e) { return { error: mensajeError(e) }; }
+  };
+  const handleSignOut = async () => {
+    try { await signOut(); } catch {}
+    const { _sync, ...local } = progressRef.current;
+    setProgress(local); saveProgress(local);
+    setCloudUser(null); setCloudStatus("off"); setLastSync(null); lastPushed.current = null;
+  };
 
   // Enlaces compartibles para la Ruta FDE (#/fde, #/fde/semana-5) y scroll arriba al cambiar de página.
   useEffect(() => {
@@ -786,6 +859,13 @@ export default function App() {
         @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important } }
       `}</style>
       <XPToast toast={toast} />
+      {accountOpen && (
+        <Suspense fallback={null}>
+          <AccountPanel ui={ui} btn={btn} user={cloudUser} status={cloudStatus} lastSync={lastSync} error={cloudError}
+            onSignIn={handleAuth(signIn)} onSignUp={handleAuth(signUp)} onSignOut={handleSignOut}
+            onSyncNow={() => cloudUser && syncFromCloud(cloudUser)} onClose={() => setAccountOpen(false)} />
+        </Suspense>
+      )}
       {cheatLang && <CheatSheetDrawer lang={cheatLang} onClose={() => setCheatLang(null)} />}
 
       <header style={{ background: ui.ink, color: "#fff", padding: "14px 20px" }}>
@@ -793,10 +873,10 @@ export default function App() {
           <div style={{ fontFamily: ui.mono, fontWeight: 800, fontSize: 15.5, letterSpacing: -0.3, whiteSpace: "nowrap" }}>
             personal<span style={{ color: ui.accent }}>code</span>trainer_
           </div>
-          <nav style={{ display: "flex", gap: 6, flex: "1 1 270px", alignItems: "center" }}>
+          <nav style={{ display: "flex", gap: 4, flex: "1 1 auto", alignItems: "center" }}>
             {[["home", "Práctica"], ["fde", "Ruta FDE"], ["dashboard", "Dashboard"]].map(([k, label]) => (
               <button key={k} onClick={() => { setView({ page: k }); setMenuOpen(false); }}
-                style={{ background: view.page === k || (k === "fde" && view.page === "fde-week") ? "rgba(255,255,255,.14)" : "transparent", color: "#fff", border: "none", borderRadius: 8, padding: "6px 12px", cursor: "pointer", fontWeight: 600, fontSize: 13 }}>
+                style={{ background: view.page === k || (k === "fde" && view.page === "fde-week") ? "rgba(255,255,255,.14)" : "transparent", color: "#fff", border: "none", borderRadius: 8, padding: "6px 10px", cursor: "pointer", fontWeight: 600, fontSize: 13, whiteSpace: "nowrap" }}>
                 {label}
               </button>
             ))}
@@ -815,7 +895,13 @@ export default function App() {
               )}
             </div>
           </nav>
-          <div style={{ display: "flex", gap: 14, alignItems: "center", fontFamily: ui.mono, fontSize: 13 }}>
+          <div style={{ display: "flex", gap: 12, alignItems: "center", fontFamily: ui.mono, fontSize: 13, whiteSpace: "nowrap", flexWrap: "wrap" }}>
+            {cloudEnabled && (
+              <button onClick={() => setAccountOpen(true)} title={!cloudUser ? "Guardar tu progreso en la nube" : cloudStatus === "error" ? "Sin sincronizar: tu progreso sigue en este dispositivo" : `Guardado en la nube · ${cloudUser.email}`} aria-label={!cloudUser ? "Guardar progreso en la nube" : cloudStatus === "error" ? "Sin sincronizar" : cloudStatus === "saving" ? "Guardando en la nube" : "Guardado en la nube"}
+                style={{ background: cloudUser ? "rgba(255,255,255,.1)" : ui.accent, color: "#fff", border: "none", borderRadius: 8, padding: "5px 10px", cursor: "pointer", fontWeight: 700, fontSize: 12.5, fontFamily: ui.sans, whiteSpace: "nowrap" }}>
+                {!cloudUser ? "☁ Guardar" : cloudStatus === "saving" ? "☁ …" : cloudStatus === "error" ? "☁ ⚠" : "☁ ✓"}
+              </button>
+            )}
             <span>🔥 {progress.streak}</span>
             <span>⚡ {progress.xp} XP</span>
             <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
