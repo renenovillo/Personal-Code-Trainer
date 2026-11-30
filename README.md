@@ -17,16 +17,18 @@ Práctica deliberada de **SQL**, **Python** y **TypeScript**, directo en el nave
 
 ## Ruta FDE · Forward Deployed Engineer de IA
 
-Menú **Ruta FDE** (enlace directo: `#/fde`, o `#/fde/semana-5` para una semana). 24 semanas en 5 tramos: Python de producción y Bash → nano ruta de C (procedural vs objetos) → TypeScript y Next.js → SQL multidialecto, RAG y despliegue → proyecto integrador con lectura de Java y C#.
+Menú **Ruta FDE** (enlace directo: `#/fde`, o `#/fde/semana-5` para una semana). Una semana 0 de preparación y 24 semanas en 5 tramos: Python de producción y Bash → nano ruta de C (procedural vs objetos) → TypeScript y Next.js → SQL multidialecto, RAG y despliegue → proyecto integrador con lectura de Java y C#.
+
+Pensada para alguien que sabe Python de datos y SQL, y nada más: **76 lecciones** que parten de primeros principios (qué es un proceso, HTTP como texto, memoria y punteros, el event loop, UI = f(estado), JWT...). Cada lección trae conceptos, un **puente desde Python** (tabla de equivalencias), un **ejemplo resuelto** comentado y práctica graduada. Cada semana cierra con un **escenario real**: un ticket de alguien de ElectroAustro, el cliente ficticio de toda la ruta (una cadena de electrodomésticos con un ERP heredado), con datos sucios y criterios de aceptación.
 
 - **Calendario real** desde el lunes 7 de diciembre de 2026, con la semana actual resaltada. Si se pierde una semana, el botón *Correr 1 semana* mueve todo el calendario (no se comprime).
 - **Un entregable por semana** (+100 XP): se marca pegando el enlace de GitHub, porque la regla de oro es que el entregable corra y viva en GitHub.
-- **Práctica por semana**: teoría en 5 bullets y ejercicios ejecutables — Python y SQL con los runners de siempre, TypeScript con un runner nuevo — más preguntas de lectura de código para Bash, C, YAML, HCL, Java y C#.
+- **224 ejercicios ejecutables y de lectura**: Python y SQL con los runners de siempre; **TypeScript** (sucrase + Web Worker), **Bash** (just-bash: shell simulado con archivos en memoria, pipes, awk, scripts) y **YAML** (muestra la estructura que produce y valida contra ella). C, Java y C# se practican leyendo código y simulando su modelo en Python (la memoria como arreglo, una vtable a mano, un malloc de juguete).
 - **6 revisiones** (cada 4 semanas) con las tres preguntas del plan, e insignias propias de la ruta.
 
 ### Editar el contenido de la ruta
 
-El contenido se escribe en Python legible en `content/fde/` (`route.py` para fases, semanas y entregables; `phase1.py` … `phase4.py` e `interlude.py` para las lecciones) y se compila a `src/fde/content.json`:
+El contenido se escribe en Python legible en `content/fde/`: `route.py` (fases, semanas, entregables, el cliente), `fund0.py` … `fund4.py` y `fund_c.py` (lecciones de fundamentos y escenarios) y `phase1.py` … `phase4.py` e `interlude.py` (ejercicios base que las lecciones ubican con `take()`). En los ejercicios nuevos la solución se escribe una sola vez y `⟦…⟧` marca lo que el estudiante completa; el starter se deriva solo. Todo se compila a `src/fde/content.json`:
 
 ```bash
 npm run fde:build     # content/fde/*.py → src/fde/content.json
@@ -39,7 +41,7 @@ npm run verify:fde    # corre cada solución con Pyodide 0.23.4, sql.js 1.8.0 y 
 
 Botón **☁ Guardar** en el encabezado. Cada avance se sube a la nube automáticamente (agrupando cambios seguidos) y, al volver a la pestaña, se trae lo que hayas hecho en otro dispositivo.
 
-- **Por qué hace falta:** Safari (iPhone, iPad, Mac) borra los datos de un sitio tras días sin visitarlo, y el progreso vivía solo en el navegador.
+- **Por qué hace falta:** el progreso vivía solo en el navegador, así que se perdía al borrar los datos del sitio (opción de limpiar al cerrar, extensiones, incógnito, Safari tras 7 días sin visitas) o al cambiar de computadora.
 - **Fusión sin pérdidas** (`src/cloud/merge.js`): la primera vez que un dispositivo se vincula a la cuenta se hace una unión (ningún ejercicio, insignia ni entregable se pierde). Después gana la copia modificada más recientemente, para que desmarcar algo en otro dispositivo no lo resucite.
 - **Seguridad:** la URL y la clave `anon` de `src/cloud/config.json` son públicas por diseño; cada usuario solo puede leer y escribir su propia fila gracias a Row Level Security (`supabase/schema.sql`).
 - **Sin conexión o nube pausada:** el progreso sigue guardándose en el dispositivo, el botón muestra ☁ ⚠ y se sube al reconectar.
