@@ -1,0 +1,2212 @@
+{
+ "id": "fde",
+ "title": "Forward Deployed Engineer de IA",
+ "subtitle": "24 semanas · ~8 h/semana · de Python de análisis a un agente de IA desplegado de punta a punta",
+ "start": "2026-12-07",
+ "summary": "El plan lleva Python a nivel de producción, suma TypeScript como segundo lenguaje y cierra con un agente de IA desplegado de punta a punta, que funciona como pieza de portafolio para roles de forward deployed engineer (FDE).",
+ "assumptions": [
+  [
+   "Punto de partida",
+   "Python, SQL y Power BI a nivel de análisis de datos. La ruta no enseña Python desde cero; lo cambia de notebooks a servicios."
+  ],
+  [
+   "Tiempo",
+   "Unas 8 horas por semana: por ejemplo, 3 sesiones de 1,5 h entre semana y un bloque de 3,5 h el fin de semana."
+  ],
+  [
+   "Duración",
+   "24 semanas desde el lunes 7 de diciembre de 2026. Si se pierde una semana, el calendario se corre; no se comprime."
+  ],
+  [
+   "Regla de oro",
+   "Cada fase termina en un entregable que corre y vive en GitHub. Leer o ver cursos sin construir no cuenta como avance."
+  ],
+  [
+   "Asistentes de IA",
+   "Se usan desde el día uno, como en el trabajo real de un FDE, pero cada entregable debe poder explicarse línea por línea."
+  ]
+ ],
+ "practiceNote": "Los ejercicios de cada semana son práctica deliberada de los conceptos; no reemplazan al entregable. Python y SQL corren con los mismos runners del resto de PCT; TypeScript corre en un Web Worker (los tipos se eliminan, no se chequean: eso lo hace tsc en tu máquina). Bash, C, YAML, Java y C# se practican con preguntas de lectura de código, que es exactamente lo que el plan pide de ellos.",
+ "outOfScope": "Go, Rust, PowerShell, Scala, R, los lenguajes móviles y C++/CUDA quedan fuera a propósito: ninguno es requisito de entrada para un FDE y sumarlos diluiría las 8 horas semanales. Después de la semana 24, el siguiente candidato es Go si apuntas a empresas de infraestructura; si no, conviene profundizar en lo que pidan los clientes reales.",
+ "reviewQuestions": [
+  "¿El entregable corre y está en GitHub?",
+  "¿Puedo explicarlo sin mirar el código?",
+  "¿Voy en la semana prevista o hay que correr el calendario?"
+ ],
+ "reviews": [
+  {
+   "n": 1,
+   "week": 4,
+   "label": "fin de la semana 4"
+  },
+  {
+   "n": 2,
+   "week": 8,
+   "label": "fin de la nano ruta de C"
+  },
+  {
+   "n": 3,
+   "week": 12,
+   "label": "mitad de TypeScript"
+  },
+  {
+   "n": 4,
+   "week": 16,
+   "label": "app publicada"
+  },
+  {
+   "n": 5,
+   "week": 20,
+   "label": "sistema desplegado con CI/CD"
+  },
+  {
+   "n": 6,
+   "week": 24,
+   "label": "proyecto integrador entregado"
+  }
+ ],
+ "phases": [
+  {
+   "id": "f1",
+   "short": "Fase 1",
+   "title": "Python de producción y Bash",
+   "from": 1,
+   "to": 6,
+   "color": "#2456A6",
+   "intro": "Convierte el Python de análisis en Python de servicio: código tipado, probado, expuesto como API y capaz de llamar a modelos de lenguaje con herramientas. Bash entra en la semana 1 porque se usa todos los días desde ahí.",
+   "exit": "Poder explicar a otra persona por qué el agente falla en los casos que falla, no solo que funciona en los que acierta."
+  },
+  {
+   "id": "c",
+   "short": "Interludio",
+   "title": "Nano ruta de C: procedural vs orientado a objetos",
+   "from": 7,
+   "to": 8,
+   "color": "#6B4FA0",
+   "intro": "C no tiene clases, así que obliga a construir a mano lo que la POO hace automáticamente; ahí se ve qué es realmente un objeto. El mismo programa —un mini agente con herramientas— se escribe tres veces: C procedural, C con \"objetos a mano\" y luego Python y TypeScript.",
+   "exit": "Un repositorio con tres carpetas (c-procedural, c-objetos, python-ts) y un README de una página que explique, con tus palabras, cuándo conviene cada estilo."
+  },
+  {
+   "id": "f2",
+   "short": "Fase 2",
+   "title": "TypeScript y Next.js",
+   "from": 9,
+   "to": 16,
+   "color": "#B8860B",
+   "intro": "La fase más larga, porque TypeScript es la brecha más grande del perfil y la que más valor suma: al terminar, el agente de Python tiene una interfaz web que un cliente puede usar. JavaScript se aprende dentro de TypeScript, y cada semana reutiliza algo ya construido en Python para comparar ambos lenguajes.",
+   "exit": "Poder construir, sin tutorial, una pantalla nueva que llame a un endpoint nuevo en una tarde."
+  },
+  {
+   "id": "f3",
+   "short": "Fase 3",
+   "title": "SQL multidialecto, RAG y despliegue",
+   "from": 17,
+   "to": 20,
+   "color": "#0E7C66",
+   "intro": "Prepara para lo que diferencia a un FDE de un desarrollador de demos: trabajar sobre datos que no diseñó y dejar el sistema corriendo en la infraestructura de otro. YAML entra aquí porque es el idioma de Docker Compose y de los pipelines.",
+   "exit": "Que otra persona pueda clonar el repositorio y tener el sistema corriendo en menos de 15 minutos siguiendo el README."
+  },
+  {
+   "id": "f4",
+   "short": "Fase 4",
+   "title": "Proyecto integrador y lectura de Java y C#",
+   "from": 21,
+   "to": 24,
+   "color": "#E85D2F",
+   "intro": "Simula un encargo completo de FDE: un cliente ficticio de supply chain o retail, un sistema heredado al que hay que conectarse y una entrega con demo. Java y C# aparecen con un objetivo acotado: leer e integrarse con un sistema existente, no escribir aplicaciones nuevas en ellos.",
+   "exit": "La pieza central del portafolio: en un solo repositorio, los tres lenguajes principales, una integración con código ajeno y la capacidad de explicar el valor de negocio."
+  }
+ ],
+ "weeks": [
+  {
+   "n": 1,
+   "phase": "f1",
+   "theme": "Terminal y entorno",
+   "learn": [
+    "Bash: rutas, pipes, grep, variables, scripts",
+    "git con ramas y pull requests",
+    "uv para entornos"
+   ],
+   "deliverable": "Script Bash que crea un proyecto Python listo con uv, git y carpeta de tests",
+   "theory": [
+    "Un pipe (|) conecta la salida de un comando con la entrada del siguiente: cada comando hace una sola cosa bien.",
+    "grep filtra líneas, cut extrae columnas, sort ordena, uniq -c cuenta repetidos contiguos (por eso va después de sort) y wc -l cuenta líneas.",
+    "Variables: NOMBRE=valor sin espacios alrededor del =; \"$NOMBRE\" se expande, '$NOMBRE' no.",
+    "set -euo pipefail al inicio de un script: falla rápido en vez de seguir con errores silenciosos.",
+    "Flujo de equipo: una rama por cambio (git switch -c), commits pequeños y pull request; uv crea el entorno y el lockfile (uv init, uv add, uv run)."
+   ],
+   "items": [
+    {
+     "kind": "quiz",
+     "runner": "none",
+     "id": "fde-w01-q1",
+     "prompt": "¿Qué imprime este pipeline sobre un CSV con encabezado y 5 ventas, 3 de ellas en Cuenca?",
+     "options": [
+      "3",
+      "Las 3 líneas completas de Cuenca",
+      "5",
+      "Cuenca"
+     ],
+     "answer": 0,
+     "explain": "grep deja pasar solo las líneas que contienen 'Cuenca' y wc -l cuenta cuántas llegan: imprime un número, no las líneas.",
+     "xp": 15,
+     "code": "cat ventas.csv | grep Cuenca | wc -l",
+     "lang": "bash"
+    },
+    {
+     "kind": "quiz",
+     "runner": "none",
+     "id": "fde-w01-q2",
+     "prompt": "¿Qué imprime la última línea?",
+     "options": [
+      "proyecto-$NOMBRE",
+      "proyecto-pct",
+      "proyecto-",
+      "Error: variable no definida"
+     ],
+     "answer": 0,
+     "explain": "Las comillas simples son literales: no expanden variables. Con comillas dobles (\"proyecto-$NOMBRE\") imprimiría proyecto-pct.",
+     "xp": 15,
+     "code": "NOMBRE=pct\necho \"proyecto-$NOMBRE\"\necho 'proyecto-$NOMBRE'",
+     "lang": "bash"
+    },
+    {
+     "kind": "quiz",
+     "runner": "none",
+     "id": "fde-w01-q3",
+     "prompt": "Tu script de scaffolding empieza con esta línea. ¿Qué gana?",
+     "options": [
+      "Se detiene ante el primer comando que falla, ante variables no definidas y ante fallas dentro de un pipe",
+      "Corre más rápido porque desactiva el modo interactivo",
+      "Imprime cada comando antes de ejecutarlo",
+      "Permite usar sintaxis de Python dentro de Bash"
+     ],
+     "answer": 0,
+     "explain": "-e corta ante un error, -u trata las variables no definidas como error y pipefail hace que un pipe falle si falla cualquiera de sus partes. Imprimir cada comando es set -x.",
+     "xp": 15,
+     "code": "#!/usr/bin/env bash\nset -euo pipefail",
+     "lang": "bash"
+    },
+    {
+     "kind": "quiz",
+     "runner": "none",
+     "id": "fde-w01-q4",
+     "prompt": "Quieres proponer un cambio al repositorio de tu equipo. ¿Cuál es el orden correcto?",
+     "options": [
+      "git switch -c feat/validador → commits → git push -u origin feat/validador → abrir pull request",
+      "git commit en main → git push → avisar por chat",
+      "git push -u origin main → git switch -c feat/validador → abrir pull request",
+      "Abrir pull request → git switch -c feat/validador → commits"
+     ],
+     "answer": 0,
+     "explain": "La rama nace antes del trabajo; el pull request se abre desde la rama ya publicada, para que alguien revise antes de que entre a main.",
+     "xp": 15
+    },
+    {
+     "kind": "ex",
+     "runner": "python",
+     "id": "fde-w01-e1",
+     "prompt": "Reproduce en Python el pipeline `grep Cuenca ventas.csv | wc -l`: imprime cuántas líneas contienen 'Cuenca'.",
+     "starter": "lineas = [\n    'fecha,ciudad,monto',\n    '2026-12-01,Cuenca,120.5',\n    '2026-12-01,Quito,80.0',\n    '2026-12-02,Cuenca,45.0',\n    '2026-12-02,Guayaquil,300.0',\n    '2026-12-03,Cuenca,99.9',\n]\n",
+     "solution": "lineas = [\n    'fecha,ciudad,monto',\n    '2026-12-01,Cuenca,120.5',\n    '2026-12-01,Quito,80.0',\n    '2026-12-02,Cuenca,45.0',\n    '2026-12-02,Guayaquil,300.0',\n    '2026-12-03,Cuenca,99.9',\n]\nprint(sum(1 for l in lineas if 'Cuenca' in l))",
+     "hints": [
+      "grep = filtrar; wc -l = contar lo que quedó.",
+      "Un generador con if y sum(1 for ...) cuenta sin crear lista.",
+      "print(sum(1 for l in lineas if 'Cuenca' in l))"
+     ],
+     "check": "stdout",
+     "xp": 25
+    },
+    {
+     "kind": "ex",
+     "runner": "python",
+     "id": "fde-w01-e2",
+     "prompt": "Ahora `tail -n +2 ventas.csv | cut -d, -f2 | sort | uniq -c`: salta el encabezado, toma la ciudad y cuenta cuántas veces aparece cada una. Imprime una línea por ciudad, en orden alfabético, con el formato '3 Cuenca'.",
+     "starter": "lineas = [\n    'fecha,ciudad,monto',\n    '2026-12-01,Cuenca,120.5',\n    '2026-12-01,Quito,80.0',\n    '2026-12-02,Cuenca,45.0',\n    '2026-12-02,Guayaquil,300.0',\n    '2026-12-03,Cuenca,99.9',\n]\n",
+     "solution": "lineas = [\n    'fecha,ciudad,monto',\n    '2026-12-01,Cuenca,120.5',\n    '2026-12-01,Quito,80.0',\n    '2026-12-02,Cuenca,45.0',\n    '2026-12-02,Guayaquil,300.0',\n    '2026-12-03,Cuenca,99.9',\n]\nconteo = {}\nfor l in lineas[1:]:\n    ciudad = l.split(',')[1]\n    conteo[ciudad] = conteo.get(ciudad, 0) + 1\nfor ciudad in sorted(conteo):\n    print(f'{conteo[ciudad]} {ciudad}')",
+     "hints": [
+      "Cada comando del pipe es un paso: saltar, extraer, ordenar, contar.",
+      "lineas[1:] salta el encabezado y l.split(',')[1] es el cut -f2.",
+      "Cuenta con un dict y recorre sorted(conteo) para imprimir f'{n} {ciudad}'."
+     ],
+     "check": "stdout",
+     "xp": 25
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "phase": "f1",
+   "theme": "Python tipado y probado",
+   "learn": [
+    "Type hints, dataclasses, Pydantic",
+    "Excepciones propias, logging",
+    "pytest"
+   ],
+   "deliverable": "Librería pequeña que valida y limpia un CSV de ventas, con al menos 10 tests",
+   "theory": [
+    "Los type hints documentan el contrato (def f(x: int) -> str), pero Python NO los hace cumplir en ejecución: eso lo hacen mypy/pyright (estático) o Pydantic (en ejecución).",
+    "@dataclass genera __init__, __repr__ y __eq__; __post_init__ es el lugar natural para validar.",
+    "Excepciones propias (class VentaInvalida(ValueError)) hacen los errores precisos de capturar y fáciles de buscar en los logs.",
+    "pytest descubre funciones test_* y cada assert es una afirmación: un test, un comportamiento.",
+    "Pydantic es la idea de esta semana industrializada (validar y convertir tipos al construir el objeto); aquí la practicamos a mano con la librería estándar."
+   ],
+   "items": [
+    {
+     "kind": "quiz",
+     "runner": "none",
+     "id": "fde-w02-q1",
+     "prompt": "¿Qué pasa al ejecutar esto?",
+     "options": [
+      "Imprime abab",
+      "TypeError: se esperaba int",
+      "Imprime 0",
+      "Error de sintaxis por el type hint"
+     ],
+     "answer": 0,
+     "explain": "Los type hints no se verifican en ejecución: 'ab' * 2 es 'abab'. mypy sí marcaría el error antes de correr; por eso en producción se corre mypy/pyright en CI.",
+     "xp": 15,
+     "code": "def duplicar(x: int) -> int:\n    return x * 2\n\nprint(duplicar('ab'))",
+     "lang": "python"
+    },
+    {
+     "kind": "ex",
+     "runner": "python",
+     "id": "fde-w02-e1",
+     "prompt": "Completa __post_init__: lanza VentaInvalida('ciudad vacía') si la ciudad está vacía y VentaInvalida('monto negativo') si monto < 0.",
+     "starter": "from dataclasses import dataclass\n\nclass VentaInvalida(ValueError):\n    pass\n\n@dataclass\nclass Venta:\n    ciudad: str\n    monto: float\n\n    def __post_init__(self):\n        pass  # valida aquí\n\nfor ciudad, monto in [('Cuenca', 120.5), ('', 80.0), ('Quito', -5.0)]:\n    try:\n        print(Venta(ciudad, monto))\n    except VentaInvalida as e:\n        print('Rechazada:', e)\n",
+     "solution": "from dataclasses import dataclass\n\nclass VentaInvalida(ValueError):\n    pass\n\n@dataclass\nclass Venta:\n    ciudad: str\n    monto: float\n\n    def __post_init__(self):\n        if not self.ciudad:\n            raise VentaInvalida('ciudad vacía')\n        if self.monto < 0:\n            raise VentaInvalida('monto negativo')\n\nfor ciudad, monto in [('Cuenca', 120.5), ('', 80.0), ('Quito', -5.0)]:\n    try:\n        print(Venta(ciudad, monto))\n    except VentaInvalida as e:\n        print('Rechazada:', e)",
+     "hints": [
+      "__post_init__ corre justo después del __init__ generado: ahí ya existen self.ciudad y self.monto.",
+      "Dos if, cada uno con su raise VentaInvalida('...').",
+      "if not self.ciudad: raise VentaInvalida('ciudad vacía') / if self.monto < 0: raise VentaInvalida('monto negativo')"
+     ],
+     "check": "stdout",
+     "xp": 25
+    },
+    {
+     "kind": "ex",
+     "runner": "python",
+     "id": "fde-w02-e2",
+     "prompt": "Implementa limpiar_monto para que pasen los 3 tests (formato local: '$1.450,75' → 1450.75). El mini-pytest del final los corre.",
+     "starter": "def limpiar_monto(texto: str) -> float:\n    pass\n\ndef test_simbolo_y_espacios():\n    assert limpiar_monto('$ 99,90') == 99.9\n\ndef test_miles():\n    assert limpiar_monto('$1.450,75') == 1450.75\n\ndef test_sin_simbolo():\n    assert limpiar_monto('12') == 12.0\n\ntests = [test_simbolo_y_espacios, test_miles, test_sin_simbolo]\nok = 0\nfor t in tests:\n    try:\n        t()\n        ok += 1\n    except AssertionError:\n        print('FALLA:', t.__name__)\nprint(f'{ok}/{len(tests)} tests pasan')\n",
+     "solution": "def limpiar_monto(texto: str) -> float:\n    return float(texto.replace('$', '').strip().replace('.', '').replace(',', '.'))\n\ndef test_simbolo_y_espacios():\n    assert limpiar_monto('$ 99,90') == 99.9\n\ndef test_miles():\n    assert limpiar_monto('$1.450,75') == 1450.75\n\ndef test_sin_simbolo():\n    assert limpiar_monto('12') == 12.0\n\ntests = [test_simbolo_y_espacios, test_miles, test_sin_simbolo]\nok = 0\nfor t in tests:\n    try:\n        t()\n        ok += 1\n    except AssertionError:\n        print('FALLA:', t.__name__)\nprint(f'{ok}/{len(tests)} tests pasan')",
+     "hints": [
+      "Primero corre tal cual y mira qué tests fallan: así se trabaja con TDD.",
+      "Quita '$' y espacios, luego el punto de miles, luego cambia la coma decimal por punto.",
+      "return float(texto.replace('$', '').strip().replace('.', '').replace(',', '.'))"
+     ],
+     "check": "stdout",
+     "xp": 25
+    },
+    {
+     "kind": "case",
+     "runner": "python",
+     "id": "fde-w02-cs",
+     "prompt": "Valida cada fila en este orden: ciudad no vacía ('ciudad vacía'), monto numérico ('monto no numérico'), monto >= 0 ('monto negativo'). Imprime 'Fila N: motivo' por cada rechazo (el encabezado es la fila 1) y al final 'Válidas: X · Total: Y' con Y redondeado a 2.",
+     "starter": "import csv, io\n\nCSV = \"\"\"fecha,ciudad,monto\n2026-12-01,Cuenca,120.50\n2026-12-01,,80.00\n2026-12-02,Quito,abc\n2026-12-02,Guayaquil,300.00\n2026-12-03,Cuenca,-10\n\"\"\"\n",
+     "solution": "import csv, io\n\nCSV = \"\"\"fecha,ciudad,monto\n2026-12-01,Cuenca,120.50\n2026-12-01,,80.00\n2026-12-02,Quito,abc\n2026-12-02,Guayaquil,300.00\n2026-12-03,Cuenca,-10\n\"\"\"\nvalidas, total = 0, 0.0\nfor n, fila in enumerate(csv.DictReader(io.StringIO(CSV)), start=2):\n    if not fila['ciudad'].strip():\n        print(f'Fila {n}: ciudad vacía')\n        continue\n    try:\n        monto = float(fila['monto'])\n    except ValueError:\n        print(f'Fila {n}: monto no numérico')\n        continue\n    if monto < 0:\n        print(f'Fila {n}: monto negativo')\n        continue\n    validas += 1\n    total += monto\nprint(f'Válidas: {validas} · Total: {round(total, 2)}')",
+     "hints": [
+      "csv.DictReader(io.StringIO(CSV)) te da cada fila como dict; enumerate(..., start=2) te da el número de fila.",
+      "Tres validaciones en orden; cada rechazo imprime y hace continue.",
+      "float() dentro de try/except ValueError; acumula validas y total solo al final del cuerpo del for."
+     ],
+     "check": "stdout",
+     "xp": 60,
+     "title": "Validador del CSV de ventas",
+     "context": "El área comercial exporta ventas desde su ERP y el archivo siempre trae filas sucias. Tu librería debe decir qué filas rechaza y por qué, no solo descartarlas en silencio."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "phase": "f1",
+   "theme": "APIs",
+   "learn": [
+    "HTTP y REST",
+    "FastAPI, async/await, httpx",
+    "Variables de entorno y secretos"
+   ],
+   "deliverable": "API con FastAPI que expone la librería de la semana 2",
+   "theory": [
+    "REST: los recursos tienen URL (/ventas/42) y los verbos HTTP dicen qué hacer: GET lee, POST crea, PUT/PATCH actualiza, DELETE borra.",
+    "Códigos de estado: 200 ok, 201 creado, 400/422 entrada inválida, 401 sin autenticar, 404 no existe, 500 error del servidor.",
+    "FastAPI: @app.get('/ruta') mapea ruta → función, y los type hints definen la validación y la documentación automática en /docs.",
+    "async/await: mientras una llamada espera la red, el event loop atiende otras; asyncio.gather lanza varias a la vez. httpx es el cliente HTTP con soporte async.",
+    "Los secretos (API keys) viven en variables de entorno (os.environ, archivo .env en .gitignore), nunca en el código ni en el repositorio."
+   ],
+   "items": [
+    {
+     "kind": "quiz",
+     "runner": "none",
+     "id": "fde-w03-q1",
+     "prompt": "Un cliente envía POST /ventas con {\"monto\": \"abc\"} a un endpoint FastAPI cuyo cuerpo es un modelo Pydantic con monto: float. ¿Qué responde FastAPI sin que escribas código extra?",
+     "options": [
+      "422 Unprocessable Entity, con el detalle del campo inválido",
+      "500 Internal Server Error",
+      "201 Created con monto = 0",
+      "200 OK con el mismo cuerpo"
+     ],
+     "answer": 0,
+     "explain": "FastAPI valida el cuerpo con Pydantic antes de llamar a tu función; si no cumple el modelo, responde 422 explicando qué campo falló. Tu función ni siquiera se ejecuta.",
+     "xp": 15
+    },
+    {
+     "kind": "quiz",
+     "runner": "none",
+     "id": "fde-w03-q2",
+     "prompt": "¿Dónde debe vivir la API key del proveedor de LLM de tu servicio?",
+     "options": [
+      "En una variable de entorno leída con os.environ; el archivo .env local está en .gitignore",
+      "En una constante API_KEY al inicio de main.py",
+      "En un archivo .env versionado para que el equipo lo tenga",
+      "En el frontend, para que el navegador llame directo al proveedor"
+     ],
+     "answer": 0,
+     "explain": "Lo que entra a git o al navegador debe considerarse público. El código lee el secreto del entorno; cada ambiente (local, CI, producción) define el suyo.",
+     "xp": 15
+    },
+    {
+     "kind": "ex",
+     "runner": "python",
+     "id": "fde-w03-e1",
+     "prompt": "Completa handle (busca (metodo, ruta) en RUTAS; si no existe retorna (404, {'error': 'no encontrado'})) y crear (si faltan 'ciudad' o 'monto' retorna (422, {'error': 'faltan campos'}); si no, crea venta = {'id': len(VENTAS) + 1, **body}, guárdala y retorna (201, venta)).",
+     "starter": "VENTAS = {1: {'id': 1, 'ciudad': 'Cuenca', 'monto': 120.5}}\n\ndef listar(body):\n    return 200, list(VENTAS.values())\n\ndef crear(body):\n    pass\n\nRUTAS = {('GET', '/ventas'): listar, ('POST', '/ventas'): crear}\n\ndef handle(metodo, ruta, body=None):\n    pass\n\nprint(handle('POST', '/ventas', {'ciudad': 'Quito', 'monto': 80.0}))\nprint(handle('POST', '/ventas', {'ciudad': 'Quito'}))\nprint(handle('GET', '/ventas'))\nprint(handle('DELETE', '/ventas'))\n",
+     "solution": "VENTAS = {1: {'id': 1, 'ciudad': 'Cuenca', 'monto': 120.5}}\n\ndef listar(body):\n    return 200, list(VENTAS.values())\n\ndef crear(body):\n    if 'ciudad' not in body or 'monto' not in body:\n        return 422, {'error': 'faltan campos'}\n    venta = {'id': len(VENTAS) + 1, **body}\n    VENTAS[venta['id']] = venta\n    return 201, venta\n\nRUTAS = {('GET', '/ventas'): listar, ('POST', '/ventas'): crear}\n\ndef handle(metodo, ruta, body=None):\n    funcion = RUTAS.get((metodo, ruta))\n    if funcion is None:\n        return 404, {'error': 'no encontrado'}\n    return funcion(body)\n\nprint(handle('POST', '/ventas', {'ciudad': 'Quito', 'monto': 80.0}))\nprint(handle('POST', '/ventas', {'ciudad': 'Quito'}))\nprint(handle('GET', '/ventas'))\nprint(handle('DELETE', '/ventas'))",
+     "hints": [
+      "Esto es lo que hace FastAPI por dentro: un diccionario de (método, ruta) → función.",
+      "handle: RUTAS.get((metodo, ruta)) y si es None, 404. crear: valida, arma el dict y guárdalo en VENTAS.",
+      "venta = {'id': len(VENTAS) + 1, **body}; VENTAS[venta['id']] = venta; return 201, venta"
+     ],
+     "check": "stdout",
+     "xp": 25
+    },
+    {
+     "kind": "ex",
+     "runner": "python",
+     "id": "fde-w03-e2",
+     "prompt": "Lanza las 3 consultas a la vez con asyncio.gather e imprime la lista de resultados y, en otra línea, su suma.",
+     "starter": "import asyncio\n\nasync def consultar(ciudad):\n    await asyncio.sleep(0)  # simula la espera de red\n    return {'Cuenca': 120.5, 'Quito': 80.0, 'Loja': 45.0}[ciudad]\n\nciudades = ['Cuenca', 'Quito', 'Loja']\n# En PCT puedes usar await directamente; en un script real irías con asyncio.run(main()).\n",
+     "solution": "import asyncio\n\nasync def consultar(ciudad):\n    await asyncio.sleep(0)  # simula la espera de red\n    return {'Cuenca': 120.5, 'Quito': 80.0, 'Loja': 45.0}[ciudad]\n\nciudades = ['Cuenca', 'Quito', 'Loja']\nresultados = await asyncio.gather(*(consultar(c) for c in ciudades))\nprint(resultados)\nprint(sum(resultados))",
+     "hints": [
+      "Llamar consultar(c) no ejecuta nada: crea una corrutina. gather las ejecuta juntas.",
+      "await asyncio.gather(*corrutinas) devuelve los resultados en el mismo orden de entrada.",
+      "resultados = await asyncio.gather(*(consultar(c) for c in ciudades))"
+     ],
+     "check": "stdout",
+     "xp": 25
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "phase": "f1",
+   "theme": "Modelos de lenguaje",
+   "learn": [
+    "SDK de un proveedor de LLM",
+    "Salidas estructuradas, tool use, streaming",
+    "Costo por tokens"
+   ],
+   "deliverable": "Endpoint que extrae campos estructurados de facturas o correos en texto",
+   "theory": [
+    "Un LLM recibe una lista de mensajes (system, user, assistant) y devuelve texto; pagas por tokens de entrada y de salida, con precios distintos (la salida suele costar varias veces más).",
+    "Salida estructurada: pides JSON con un esquema y lo validas SIEMPRE, porque el modelo puede romper el formato o inventar campos.",
+    "Tool use: describes herramientas (nombre, descripción, esquema de entrada); el modelo responde pidiendo una llamada; tu código la ejecuta y le devuelve el resultado.",
+    "Streaming: recibes los tokens a medida que se generan; mejora el tiempo hasta el primer token, no el tiempo total.",
+    "Aquí el modelo es simulado (respuestas fijas) para practicar el código alrededor del modelo, que es la mayor parte del trabajo de un FDE."
+   ],
+   "items": [
+    {
+     "kind": "ex",
+     "runner": "python",
+     "id": "fde-w04-e1",
+     "prompt": "Imprime el costo de cada llamada como 'fac-01: $0.0081' (4 decimales) y al final 'Total: $X' (4 decimales). Costo = tokens de entrada × precio de entrada + tokens de salida × precio de salida, con precios por millón.",
+     "starter": "PRECIO = {'entrada': 3.00, 'salida': 15.00}  # USD por millón de tokens\nllamadas = [\n    {'id': 'fac-01', 'entrada': 1200, 'salida': 300},\n    {'id': 'fac-02', 'entrada': 2500, 'salida': 420},\n    {'id': 'fac-03', 'entrada': 800, 'salida': 160},\n]\n",
+     "solution": "PRECIO = {'entrada': 3.00, 'salida': 15.00}  # USD por millón de tokens\nllamadas = [\n    {'id': 'fac-01', 'entrada': 1200, 'salida': 300},\n    {'id': 'fac-02', 'entrada': 2500, 'salida': 420},\n    {'id': 'fac-03', 'entrada': 800, 'salida': 160},\n]\ntotal = 0\nfor ll in llamadas:\n    costo = ll['entrada'] / 1e6 * PRECIO['entrada'] + ll['salida'] / 1e6 * PRECIO['salida']\n    total += costo\n    print(f\"{ll['id']}: ${costo:.4f}\")\nprint(f'Total: ${total:.4f}')",
+     "hints": [
+      "Los precios son por millón: divide los tokens entre 1e6.",
+      "costo = entrada/1e6*3 + salida/1e6*15; acumula en total.",
+      "Formato con 4 decimales: f\"{ll['id']}: ${costo:.4f}\""
+     ],
+     "check": "stdout",
+     "xp": 25
+    },
+    {
+     "kind": "ex",
+     "runner": "python",
+     "id": "fde-w04-e2",
+     "prompt": "Completa extraer: quita las líneas de cerca ``` que el modelo agrega, parsea con json.loads y valida que estén todos los CAMPOS con su tipo (en ese orden). Retorna el dict, o lanza ValueError('campo inválido: <campo>') ante el primer campo que falte o tenga otro tipo.",
+     "starter": "import json\n\nrespuesta_modelo = \"\"\"```json\n{\"proveedor\": \"Indurama\", \"total\": 1450.75, \"fecha\": \"2026-11-28\", \"items\": 3}\n```\"\"\"\n\nCAMPOS = {'proveedor': str, 'total': float, 'fecha': str, 'items': int}\n\ndef extraer(texto):\n    pass\n\nprint(extraer(respuesta_modelo))\ntry:\n    extraer('{\"proveedor\": \"X\", \"total\": \"caro\"}')\nexcept ValueError as e:\n    print('Error:', e)\n",
+     "solution": "import json\n\nrespuesta_modelo = \"\"\"```json\n{\"proveedor\": \"Indurama\", \"total\": 1450.75, \"fecha\": \"2026-11-28\", \"items\": 3}\n```\"\"\"\n\nCAMPOS = {'proveedor': str, 'total': float, 'fecha': str, 'items': int}\n\ndef extraer(texto):\n    lineas = [l for l in texto.strip().splitlines() if not l.startswith('```')]\n    datos = json.loads('\\n'.join(lineas))\n    for campo, tipo in CAMPOS.items():\n        if not isinstance(datos.get(campo), tipo):\n            raise ValueError(f'campo inválido: {campo}')\n    return datos\n\nprint(extraer(respuesta_modelo))\ntry:\n    extraer('{\"proveedor\": \"X\", \"total\": \"caro\"}')\nexcept ValueError as e:\n    print('Error:', e)",
+     "hints": [
+      "Dos pasos: limpiar el texto y luego validar. Nunca confíes en el formato del modelo.",
+      "Filtra las líneas que empiezan con ``` y une el resto; luego recorre CAMPOS.items() con isinstance.",
+      "if not isinstance(datos.get(campo), tipo): raise ValueError(f'campo inválido: {campo}')"
+     ],
+     "check": "stdout",
+     "xp": 25
+    },
+    {
+     "kind": "ex",
+     "runner": "python",
+     "id": "fde-w04-e3",
+     "prompt": "El modelo pidió usar una herramienta. Ejecuta la función correcta de HERRAMIENTAS con su input y arma el mensaje de resultado: imprime el dict {'type': 'tool_result', 'tool_use_id': <id>, 'content': <resultado>}.",
+     "starter": "def tipo_cambio(moneda):\n    return {'EUR': 0.92, 'COP': 4100}.get(moneda)\n\ndef stock(sku):\n    return {'REF-01': 12, 'LIC-02': 40}.get(sku, 0)\n\nHERRAMIENTAS = {'tipo_cambio': tipo_cambio, 'stock': stock}\n\nrespuesta = {\n    'stop_reason': 'tool_use',\n    'content': [{'type': 'tool_use', 'id': 'tu_01', 'name': 'stock', 'input': {'sku': 'REF-01'}}],\n}\n",
+     "solution": "def tipo_cambio(moneda):\n    return {'EUR': 0.92, 'COP': 4100}.get(moneda)\n\ndef stock(sku):\n    return {'REF-01': 12, 'LIC-02': 40}.get(sku, 0)\n\nHERRAMIENTAS = {'tipo_cambio': tipo_cambio, 'stock': stock}\n\nrespuesta = {\n    'stop_reason': 'tool_use',\n    'content': [{'type': 'tool_use', 'id': 'tu_01', 'name': 'stock', 'input': {'sku': 'REF-01'}}],\n}\nbloque = respuesta['content'][0]\nresultado = HERRAMIENTAS[bloque['name']](**bloque['input'])\nprint({'type': 'tool_result', 'tool_use_id': bloque['id'], 'content': resultado})",
+     "hints": [
+      "El modelo no ejecuta nada: solo dice QUÉ herramienta y con QUÉ argumentos. Tu código hace el resto.",
+      "Busca la función por nombre en el dict y pásale el input desempacado con **.",
+      "resultado = HERRAMIENTAS[bloque['name']](**bloque['input'])"
+     ],
+     "check": "stdout",
+     "xp": 25
+    },
+    {
+     "kind": "quiz",
+     "runner": "none",
+     "id": "fde-w04-q1",
+     "prompt": "Un usuario se queja de que el chat \"tarda mucho\". Activas streaming. ¿Qué mejora realmente?",
+     "options": [
+      "El tiempo hasta ver el primer token: la respuesta empieza a aparecer casi de inmediato",
+      "El tiempo total de generación, que baja a la mitad",
+      "El costo, porque se cobran menos tokens",
+      "La calidad de la respuesta"
+     ],
+     "answer": 0,
+     "explain": "El modelo tarda lo mismo en generar todo; streaming solo muestra los tokens apenas existen. Es una mejora de experiencia percibida, y por eso es estándar en interfaces de chat.",
+     "xp": 15
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "phase": "f1",
+   "theme": "Agentes y MCP",
+   "learn": [
+    "Bucle de agente",
+    "Diseño de herramientas",
+    "Servidor MCP en Python"
+   ],
+   "deliverable": "Agente que responde preguntas de negocio consultando una base SQLite mediante herramientas",
+   "theory": [
+    "Un agente es un bucle: el modelo decide → si pide una herramienta, tu código la ejecuta y devuelve el resultado → repite hasta que el modelo responde sin pedir herramientas.",
+    "Siempre con un tope de pasos (max_steps): un agente sin límite puede quedar en bucle y quemar tokens.",
+    "Diseño de herramientas: pocas, con nombres y descripciones claras, parámetros acotados y errores que el modelo pueda entender y corregir.",
+    "Una herramienta de SQL debe ser de solo lectura y validar lo que ejecuta: el modelo escribe la consulta, tu código decide si se corre.",
+    "MCP (Model Context Protocol) estandariza cómo un servidor expone herramientas, recursos y prompts a cualquier cliente compatible, por stdio o HTTP."
+   ],
+   "items": [
+    {
+     "kind": "ex",
+     "runner": "python",
+     "id": "fde-w05-e1",
+     "prompt": "Completa el bucle del agente: mientras el modelo pida herramientas (stop_reason == 'tool_use') ejecútala, imprime 'paso N: nombre(input) -> resultado' y agrega el resultado al historial; cuando responda texto, imprime 'respuesta: <texto>'. Corta con 'tope de pasos' si supera MAX_PASOS.",
+     "starter": "GUION = [  # respuestas fijas del modelo simulado\n    {'stop_reason': 'tool_use', 'tool': 'ventas_por_ciudad', 'input': {'ciudad': 'Cuenca'}},\n    {'stop_reason': 'tool_use', 'tool': 'ventas_por_ciudad', 'input': {'ciudad': 'Quito'}},\n    {'stop_reason': 'end_turn', 'text': 'Cuenca vendió 3826.0 y Quito 2595.0'},\n]\n\ndef modelo(historial):\n    return GUION[len([m for m in historial if m['role'] == 'tool'])]\n\ndef ventas_por_ciudad(ciudad):\n    return {'Cuenca': 3826.0, 'Quito': 2595.0}.get(ciudad, 0.0)\n\nHERRAMIENTAS = {'ventas_por_ciudad': ventas_por_ciudad}\nMAX_PASOS = 5\nhistorial = [{'role': 'user', 'content': '¿Cuánto vendió Cuenca vs Quito?'}]\n",
+     "solution": "GUION = [  # respuestas fijas del modelo simulado\n    {'stop_reason': 'tool_use', 'tool': 'ventas_por_ciudad', 'input': {'ciudad': 'Cuenca'}},\n    {'stop_reason': 'tool_use', 'tool': 'ventas_por_ciudad', 'input': {'ciudad': 'Quito'}},\n    {'stop_reason': 'end_turn', 'text': 'Cuenca vendió 3826.0 y Quito 2595.0'},\n]\n\ndef modelo(historial):\n    return GUION[len([m for m in historial if m['role'] == 'tool'])]\n\ndef ventas_por_ciudad(ciudad):\n    return {'Cuenca': 3826.0, 'Quito': 2595.0}.get(ciudad, 0.0)\n\nHERRAMIENTAS = {'ventas_por_ciudad': ventas_por_ciudad}\nMAX_PASOS = 5\nhistorial = [{'role': 'user', 'content': '¿Cuánto vendió Cuenca vs Quito?'}]\n\nfor paso in range(1, MAX_PASOS + 1):\n    r = modelo(historial)\n    if r['stop_reason'] != 'tool_use':\n        print('respuesta:', r['text'])\n        break\n    resultado = HERRAMIENTAS[r['tool']](**r['input'])\n    print(f\"paso {paso}: {r['tool']}({r['input']}) -> {resultado}\")\n    historial.append({'role': 'tool', 'content': resultado})\nelse:\n    print('tope de pasos')",
+     "hints": [
+      "for paso in range(1, MAX_PASOS + 1) con un else al final: el else del for corre solo si nunca hubo break.",
+      "Dentro: r = modelo(historial); si no es tool_use, imprime y break; si es, ejecuta y agrega {'role': 'tool', ...} al historial.",
+      "print(f\"paso {paso}: {r['tool']}({r['input']}) -> {resultado}\")"
+     ],
+     "check": "stdout",
+     "xp": 25
+    },
+    {
+     "kind": "ex",
+     "runner": "sql",
+     "id": "fde-w05-e2",
+     "prompt": "Esta es la consulta que ejecutaría la herramienta ventas_por_ciudad del agente, para todas las ciudades a la vez: monto total y unidades por ciudad (columnas: ciudad, monto_total, unidades), de mayor a menor monto.",
+     "starter": "SELECT ciudad,\n",
+     "solution": "SELECT ciudad, ROUND(SUM(monto), 2) AS monto_total, SUM(unidades) AS unidades FROM ventas GROUP BY ciudad ORDER BY monto_total DESC;",
+     "hints": [
+      "Es un GROUP BY por ciudad con dos agregaciones.",
+      "ROUND(SUM(monto), 2) AS monto_total, SUM(unidades) AS unidades",
+      "GROUP BY ciudad ORDER BY monto_total DESC"
+     ],
+     "check": "sqlresult",
+     "xp": 25,
+     "setup": "CREATE TABLE ventas (id INTEGER PRIMARY KEY, fecha TEXT, ciudad TEXT, producto TEXT, unidades INTEGER, monto REAL);\nINSERT INTO ventas VALUES\n (1,'2026-11-03','Cuenca','Refrigeradora',3,2699.97),(2,'2026-11-05','Quito','Licuadora',10,795.0),\n (3,'2026-11-10','Cuenca','Licuadora',6,477.0),(4,'2026-11-12','Guayaquil','Televisor 55',4,2596.0),\n (5,'2026-11-18','Quito','Refrigeradora',2,1799.98),(6,'2026-11-25','Cuenca','Televisor 55',1,649.0);"
+    },
+    {
+     "kind": "ex",
+     "runner": "python",
+     "id": "fde-w05-e3",
+     "prompt": "Guardarraíl de la herramienta SQL: completa es_segura(sql). Debe aceptar solo una consulta que empiece con SELECT (sin importar mayúsculas), sin ';' en medio (un ';' final está bien) y sin las palabras DROP, DELETE, UPDATE, INSERT o ALTER. Imprime el resultado para cada consulta.",
+     "starter": "PROHIBIDAS = ('DROP', 'DELETE', 'UPDATE', 'INSERT', 'ALTER')\n\ndef es_segura(sql):\n    pass\n\nconsultas = [\n    'SELECT ciudad, SUM(monto) FROM ventas GROUP BY ciudad;',\n    'select * from ventas',\n    'DELETE FROM ventas',\n    'SELECT * FROM ventas; DROP TABLE ventas;',\n    'SELECT * FROM ventas WHERE 1=1 UPDATE',\n]\nfor c in consultas:\n    print(es_segura(c), '|', c)\n",
+     "solution": "PROHIBIDAS = ('DROP', 'DELETE', 'UPDATE', 'INSERT', 'ALTER')\n\ndef es_segura(sql):\n    s = sql.strip().rstrip(';').upper()\n    if not s.startswith('SELECT'):\n        return False\n    if ';' in s:\n        return False\n    return not any(p in s.split() for p in PROHIBIDAS)\n\nconsultas = [\n    'SELECT ciudad, SUM(monto) FROM ventas GROUP BY ciudad;',\n    'select * from ventas',\n    'DELETE FROM ventas',\n    'SELECT * FROM ventas; DROP TABLE ventas;',\n    'SELECT * FROM ventas WHERE 1=1 UPDATE',\n]\nfor c in consultas:\n    print(es_segura(c), '|', c)",
+     "hints": [
+      "Normaliza primero: strip, quita el ';' final y pasa a mayúsculas.",
+      "Tres reglas: empieza con SELECT, no queda ningún ';', ninguna palabra prohibida aparece entre las palabras (split).",
+      "return not any(p in s.split() for p in PROHIBIDAS)"
+     ],
+     "check": "stdout",
+     "xp": 25
+    },
+    {
+     "kind": "quiz",
+     "runner": "none",
+     "id": "fde-w05-q1",
+     "prompt": "Estás diseñando la herramienta que el agente usará para consultar ventas. ¿Qué diseño le da al modelo la mejor oportunidad de usarla bien?",
+     "options": [
+      "ventas_por_periodo(ciudad: str, desde: date, hasta: date) con una descripción que dice qué devuelve y en qué moneda",
+      "ejecutar_sql(sql: str) sin descripción, para que el modelo tenga libertad total",
+      "herramienta(datos: dict) que acepta cualquier cosa",
+      "Una herramienta distinta por cada ciudad: ventas_cuenca, ventas_quito, …"
+     ],
+     "answer": 0,
+     "explain": "El modelo solo ve el nombre, la descripción y el esquema. Parámetros acotados y una descripción precisa reducen errores; una herramienta genérica de SQL es posible, pero exige guardarraíles y un esquema bien documentado.",
+     "xp": 15
+    },
+    {
+     "kind": "quiz",
+     "runner": "none",
+     "id": "fde-w05-q2",
+     "prompt": "¿Qué expone un servidor MCP a un cliente como Claude?",
+     "options": [
+      "Herramientas (tools), recursos (resources) y prompts, descritos con esquemas, por stdio o HTTP",
+      "Únicamente un endpoint REST con la documentación en /docs",
+      "Los pesos del modelo para ejecutarlo localmente",
+      "Una base de datos vectorial"
+     ],
+     "answer": 0,
+     "explain": "MCP separa al cliente (la app con el modelo) del servidor (tus capacidades). Escribes el servidor una vez y cualquier cliente compatible puede descubrir y usar sus herramientas.",
+     "xp": 15
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "phase": "f1",
+   "theme": "Evaluación y robustez",
+   "learn": [
+    "Conjuntos de evaluación (evals)",
+    "Reintentos y límites de tiempo",
+    "Trazas"
+   ],
+   "deliverable": "Suite de 20 casos de prueba para el agente, con su tasa de acierto en el README",
+   "theory": [
+    "Un eval es un conjunto de casos (pregunta, respuesta esperada) que corres contra el agente; la tasa de acierto es tu métrica de calidad y tu red de seguridad ante cambios de prompt o de modelo.",
+    "Agrupa las fallas por categoría: \"falla el 20%\" no se puede accionar; \"falla en preguntas con fechas\" sí.",
+    "Reintentos con backoff exponencial (1s, 2s, 4s…) solo para errores transitorios (429, 5xx, timeouts), nunca para un 400.",
+    "Todo llamado externo lleva límite de tiempo: sin timeout, una dependencia lenta congela tu servicio entero.",
+    "Trazas: registra cada paso (entrada, herramienta, salida, tokens, latencia) para poder reconstruir por qué el agente respondió lo que respondió."
+   ],
+   "items": [
+    {
+     "kind": "ex",
+     "runner": "python",
+     "id": "fde-w06-e1",
+     "prompt": "Corre la suite de evals: compara agente(pregunta) con lo esperado (ignorando mayúsculas y espacios), imprime 'FALLA <id>: <obtenido>' por cada caso fallido y al final 'Acierto: X/Y (Z%)' con Z sin decimales.",
+     "starter": "CASOS = [\n    {'id': 'c01', 'pregunta': 'ciudad con más ventas', 'esperado': 'Cuenca'},\n    {'id': 'c02', 'pregunta': 'producto más vendido', 'esperado': 'Licuadora'},\n    {'id': 'c03', 'pregunta': 'ventas de Loja', 'esperado': '0'},\n    {'id': 'c04', 'pregunta': 'mes con más ventas', 'esperado': 'noviembre'},\n    {'id': 'c05', 'pregunta': 'ciudad con menos ventas', 'esperado': 'Guayaquil'},\n]\n\ndef agente(pregunta):  # simulado\n    return {'ciudad con más ventas': ' cuenca', 'producto más vendido': 'Licuadora',\n            'ventas de Loja': 'No tengo datos', 'mes con más ventas': 'Noviembre',\n            'ciudad con menos ventas': 'Quito'}[pregunta]\n",
+     "solution": "CASOS = [\n    {'id': 'c01', 'pregunta': 'ciudad con más ventas', 'esperado': 'Cuenca'},\n    {'id': 'c02', 'pregunta': 'producto más vendido', 'esperado': 'Licuadora'},\n    {'id': 'c03', 'pregunta': 'ventas de Loja', 'esperado': '0'},\n    {'id': 'c04', 'pregunta': 'mes con más ventas', 'esperado': 'noviembre'},\n    {'id': 'c05', 'pregunta': 'ciudad con menos ventas', 'esperado': 'Guayaquil'},\n]\n\ndef agente(pregunta):  # simulado\n    return {'ciudad con más ventas': ' cuenca', 'producto más vendido': 'Licuadora',\n            'ventas de Loja': 'No tengo datos', 'mes con más ventas': 'Noviembre',\n            'ciudad con menos ventas': 'Quito'}[pregunta]\n\nok = 0\nfor c in CASOS:\n    obtenido = agente(c['pregunta'])\n    if obtenido.strip().lower() == c['esperado'].strip().lower():\n        ok += 1\n    else:\n        print(f\"FALLA {c['id']}: {obtenido}\")\nprint(f'Acierto: {ok}/{len(CASOS)} ({ok / len(CASOS) * 100:.0f}%)')",
+     "hints": [
+      "Normaliza ambos lados antes de comparar: .strip().lower().",
+      "Cuenta los aciertos y para las fallas imprime el id y lo obtenido.",
+      "print(f'Acierto: {ok}/{len(CASOS)} ({ok / len(CASOS) * 100:.0f}%)')"
+     ],
+     "check": "stdout",
+     "xp": 25
+    },
+    {
+     "kind": "ex",
+     "runner": "python",
+     "id": "fde-w06-e2",
+     "prompt": "Completa con_reintentos(fn, intentos=4, base=1.0): llama fn(); si lanza ErrorTransitorio, imprime 'intento N falló, espero Xs' con X = base * 2**(N-1) y reintenta; si lanza otro error, no reintentes (deja que suba). Si se agotan los intentos, lanza el último error. Retorna el resultado. (No hace falta dormir de verdad.)",
+     "starter": "class ErrorTransitorio(Exception):\n    pass\n\nllamadas = {'n': 0}\n\ndef api_inestable():\n    llamadas['n'] += 1\n    if llamadas['n'] < 3:\n        raise ErrorTransitorio('429 Too Many Requests')\n    return {'ok': True}\n\ndef con_reintentos(fn, intentos=4, base=1.0):\n    pass\n\nprint(con_reintentos(api_inestable))\n",
+     "solution": "class ErrorTransitorio(Exception):\n    pass\n\nllamadas = {'n': 0}\n\ndef api_inestable():\n    llamadas['n'] += 1\n    if llamadas['n'] < 3:\n        raise ErrorTransitorio('429 Too Many Requests')\n    return {'ok': True}\n\ndef con_reintentos(fn, intentos=4, base=1.0):\n    for n in range(1, intentos + 1):\n        try:\n            return fn()\n        except ErrorTransitorio:\n            if n == intentos:\n                raise\n            print(f'intento {n} falló, espero {base * 2 ** (n - 1)}s')\n\nprint(con_reintentos(api_inestable))",
+     "hints": [
+      "Un for sobre los intentos con try/except solo para ErrorTransitorio: el resto de errores sube solo.",
+      "En el except: si es el último intento, raise; si no, imprime la espera base * 2 ** (n - 1).",
+      "return fn() dentro del try termina la función apenas hay éxito."
+     ],
+     "check": "stdout",
+     "xp": 25
+    },
+    {
+     "kind": "quiz",
+     "runner": "none",
+     "id": "fde-w06-q1",
+     "prompt": "Tu agente llama a una API de inventario que a veces tarda 40 s. No hay timeout. ¿Qué pasa en producción?",
+     "options": [
+      "Las peticiones se acumulan esperando, se agotan los workers y el servicio deja de responder también a lo que no usa esa API",
+      "Nada: Python cancela la llamada automáticamente a los 30 s",
+      "Solo esa petición tarda; el resto del sistema no se entera",
+      "El modelo detecta la lentitud y usa otra herramienta"
+     ],
+     "answer": 0,
+     "explain": "Sin timeout, una dependencia lenta contagia la lentitud a todo el servicio. Con httpx: httpx.AsyncClient(timeout=10.0), y decide qué responde el agente cuando se agota.",
+     "xp": 15
+    },
+    {
+     "kind": "case",
+     "runner": "python",
+     "id": "fde-w06-cs",
+     "prompt": "Agrupa los resultados por categoría e imprime, en orden alfabético, 'categoria: aciertos/total' y, al final, 'Peor: <categoria>' (la de menor tasa de acierto; en empate, la primera alfabéticamente).",
+     "starter": "resultados = [\n    ('c01', 'ranking', True), ('c02', 'ranking', True), ('c03', 'fechas', False),\n    ('c04', 'fechas', False), ('c05', 'fechas', True), ('c06', 'sin datos', False),\n    ('c07', 'ranking', False), ('c08', 'sin datos', True), ('c09', 'fechas', False),\n]\n",
+     "solution": "resultados = [\n    ('c01', 'ranking', True), ('c02', 'ranking', True), ('c03', 'fechas', False),\n    ('c04', 'fechas', False), ('c05', 'fechas', True), ('c06', 'sin datos', False),\n    ('c07', 'ranking', False), ('c08', 'sin datos', True), ('c09', 'fechas', False),\n]\npor_cat = {}\nfor _id, cat, ok in resultados:\n    a, t = por_cat.get(cat, (0, 0))\n    por_cat[cat] = (a + ok, t + 1)\nfor cat in sorted(por_cat):\n    a, t = por_cat[cat]\n    print(f'{cat}: {a}/{t}')\npeor = min(sorted(por_cat), key=lambda c: por_cat[c][0] / por_cat[c][1])\nprint(f'Peor: {peor}')",
+     "hints": [
+      "Es split-apply-combine: un dict con (aciertos, total) por categoría.",
+      "True suma 1 y False suma 0: a + ok funciona directo.",
+      "min(sorted(por_cat), key=lambda c: por_cat[c][0] / por_cat[c][1]) desempata alfabéticamente."
+     ],
+     "check": "stdout",
+     "xp": 60,
+     "title": "¿Por qué falla el agente?",
+     "context": "El criterio de salida de la Fase 1 no es \"el agente funciona\", sino poder explicar por qué falla en los casos que falla. El cliente te pide el desglose por tipo de pregunta."
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "phase": "c",
+   "theme": "C mínimo, procedural y encapsulación",
+   "learn": [
+    "gcc, tipos, punteros, struct, malloc y free",
+    "Estilo procedural: datos y funciones separados",
+    "Tipo opaco: privacidad como regla de módulos"
+   ],
+   "deliverable": "Carpetas c-procedural y c-objetos (encapsulación) del repositorio del interludio",
+   "theory": [
+    "gcc main.c -o agente && ./agente: compilar es un paso aparte; los errores de tipos aparecen antes de ejecutar.",
+    "Un puntero guarda una dirección de memoria: p->precio es (*p).precio. Pasar un puntero a una función le permite modificar el original.",
+    "malloc reserva memoria en el heap y free la devuelve. Olvidar free es una fuga; usar la memoria después de free es un error grave.",
+    "Estilo procedural: datos (struct) y funciones separados; cualquier parte del programa puede tocar p->precio sin control.",
+    "Tipo opaco: el .h declara typedef struct Producto Producto; y solo el .c conoce sus campos. La privacidad es una regla de módulos, no una palabra clave."
+   ],
+   "items": [
+    {
+     "kind": "quiz",
+     "runner": "none",
+     "id": "fde-w07-q1",
+     "prompt": "¿Qué imprime este programa?",
+     "options": [
+      "80",
+      "100",
+      "La dirección de memoria de p",
+      "Error de compilación: no se puede modificar p"
+     ],
+     "answer": 0,
+     "explain": "q apunta a p, así que q->precio = 80 modifica el mismo struct. Es exactamente lo que hace self en Python: una referencia al objeto, no una copia.",
+     "xp": 15,
+     "code": "#include <stdio.h>\n\ntypedef struct { const char *nombre; double precio; } Producto;\n\nint main(void) {\n    Producto p = {\"Televisor\", 100.0};\n    Producto *q = &p;\n    q->precio = 80.0;\n    printf(\"%.0f\\n\", p.precio);\n    return 0;\n}",
+     "lang": "c"
+    },
+    {
+     "kind": "quiz",
+     "runner": "none",
+     "id": "fde-w07-q2",
+     "prompt": "¿Cuál es el problema de esta función?",
+     "options": [
+      "Devuelve un puntero a memoria ya liberada: quien lo use lee basura o rompe el programa",
+      "Ninguno: free limpia y el puntero sigue sirviendo",
+      "Falta un free adicional al final",
+      "malloc no se puede usar con structs"
+     ],
+     "answer": 0,
+     "explain": "Después de free(p), esa memoria ya no es tuya (use-after-free). Lo correcto es que quien recibe el puntero lo libere cuando termine. En Python y TypeScript el recolector de basura resuelve esto por ti.",
+     "xp": 15,
+     "code": "Producto *crear_producto(const char *nombre, double precio) {\n    Producto *p = malloc(sizeof(Producto));\n    p->nombre = nombre;\n    p->precio = precio;\n    free(p);\n    return p;\n}",
+     "lang": "c"
+    },
+    {
+     "kind": "quiz",
+     "runner": "none",
+     "id": "fde-w07-q3",
+     "prompt": "producto.h solo declara el tipo; el struct completo está en producto.c. ¿Qué NO puede hacer main.c?",
+     "options": [
+      "Escribir p->precio = -5 directamente",
+      "Llamar producto_precio(p)",
+      "Guardar un Producto * en una variable",
+      "Llamar producto_aplicar_descuento(p, 10)"
+     ],
+     "answer": 0,
+     "explain": "main.c no conoce los campos del struct (tipo incompleto), así que el compilador rechaza p->precio. Solo puede usar las funciones de acceso, que es donde vive la validación: encapsulación sin la palabra private.",
+     "xp": 15,
+     "code": "/* producto.h */\ntypedef struct Producto Producto;   /* tipo opaco */\nProducto *producto_crear(const char *nombre, double precio);\ndouble    producto_precio(const Producto *p);\nint       producto_aplicar_descuento(Producto *p, double pct);\nvoid      producto_destruir(Producto *p);",
+     "lang": "c"
+    },
+    {
+     "kind": "ex",
+     "runner": "python",
+     "id": "fde-w07-e1",
+     "prompt": "Estilo procedural en Python: completa aplicar_descuento(p, pct) que modifica p['precio'] (redondeado a 2). Luego observa el problema: la última línea pone un precio negativo sin que nadie lo impida. Imprime la lista final.",
+     "starter": "productos = [{'nombre': 'Refrigeradora', 'precio': 899.99}, {'nombre': 'Licuadora', 'precio': 79.5}]\n\ndef aplicar_descuento(p, pct):\n    pass\n\nfor p in productos:\n    aplicar_descuento(p, 10)\nproductos[1]['precio'] = -5  # cualquiera puede hacer esto\nprint(productos)\n",
+     "solution": "productos = [{'nombre': 'Refrigeradora', 'precio': 899.99}, {'nombre': 'Licuadora', 'precio': 79.5}]\n\ndef aplicar_descuento(p, pct):\n    p['precio'] = round(p['precio'] * (1 - pct / 100), 2)\n\nfor p in productos:\n    aplicar_descuento(p, 10)\nproductos[1]['precio'] = -5  # cualquiera puede hacer esto\nprint(productos)",
+     "hints": [
+      "El dict es el struct; la función recibe la referencia (el puntero) y lo modifica.",
+      "Nuevo precio = precio × (1 − pct/100).",
+      "p['precio'] = round(p['precio'] * (1 - pct / 100), 2)"
+     ],
+     "check": "stdout",
+     "xp": 25
+    },
+    {
+     "kind": "ex",
+     "runner": "python",
+     "id": "fde-w07-e2",
+     "prompt": "Encapsulación: completa la clase para que el precio solo cambie a través de métodos que validan. aplicar_descuento debe lanzar ValueError('descuento inválido') si pct no está entre 0 y 90, y la propiedad precio es de solo lectura.",
+     "starter": "class Producto:\n    def __init__(self, nombre, precio):\n        self.nombre = nombre\n        self._precio = precio  # _ = privado por convención\n\n    @property\n    def precio(self):\n        pass\n\n    def aplicar_descuento(self, pct):\n        pass\n\np = Producto('Licuadora', 79.5)\np.aplicar_descuento(10)\nprint(p.precio)\ntry:\n    p.aplicar_descuento(150)\nexcept ValueError as e:\n    print('Error:', e)\ntry:\n    p.precio = -5\nexcept AttributeError:\n    print('precio es de solo lectura')\n",
+     "solution": "class Producto:\n    def __init__(self, nombre, precio):\n        self.nombre = nombre\n        self._precio = precio  # _ = privado por convención\n\n    @property\n    def precio(self):\n        return self._precio\n\n    def aplicar_descuento(self, pct):\n        if not 0 <= pct <= 90:\n            raise ValueError('descuento inválido')\n        self._precio = round(self._precio * (1 - pct / 100), 2)\n\np = Producto('Licuadora', 79.5)\np.aplicar_descuento(10)\nprint(p.precio)\ntry:\n    p.aplicar_descuento(150)\nexcept ValueError as e:\n    print('Error:', e)\ntry:\n    p.precio = -5\nexcept AttributeError:\n    print('precio es de solo lectura')",
+     "hints": [
+      "Es el tipo opaco de C con otra sintaxis: el estado en _precio y el acceso por funciones.",
+      "La propiedad solo retorna self._precio; al no definir setter, asignar p.precio lanza AttributeError.",
+      "En aplicar_descuento: if not 0 <= pct <= 90: raise ValueError('descuento inválido')"
+     ],
+     "check": "stdout",
+     "xp": 25
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "phase": "c",
+   "theme": "Polimorfismo a mano y el mismo agente en Python y TS",
+   "learn": [
+    "Punteros a función y vtable construida a mano",
+    "Protocol en Python; interface + class en TypeScript",
+    "Qué escribe el lenguaje por ti"
+   ],
+   "deliverable": "Repositorio del interludio completo (c-procedural, c-objetos, python-ts) con README de una página",
+   "theory": [
+    "Un puntero a función guarda QUÉ función llamar: double (*ejecutar)(Herramienta *self, const char *entrada).",
+    "Si cada herramienta guarda su propio puntero ejecutar, el bucle del agente llama h->ejecutar(h, entrada) sin saber cuál es: eso es polimorfismo.",
+    "Una vtable es esa tabla de punteros a función por tipo; C++ y Java la construyen por ti, en C la escribes a mano.",
+    "En Python, un Protocol describe la forma (tiene ejecutar(entrada) -> str) sin herencia; en TypeScript, una interface hace lo mismo y class ... implements la cumple.",
+    "self y this son ese primer argumento que en C pasabas explícitamente."
+   ],
+   "items": [
+    {
+     "kind": "quiz",
+     "runner": "none",
+     "id": "fde-w08-q1",
+     "prompt": "En este bucle, ¿qué decide qué función se ejecuta en h->ejecutar(h, entrada)?",
+     "options": [
+      "El puntero ejecutar guardado en cada struct, leído en tiempo de ejecución",
+      "El nombre de la variable h",
+      "El compilador, que elige según el tipo declarado Herramienta",
+      "El orden en que se declararon las funciones en el archivo"
+     ],
+     "answer": 0,
+     "explain": "Todas las herramientas son del mismo tipo Herramienta, pero cada una guarda un puntero distinto. El bucle no sabe ni necesita saber cuál es: eso es despacho dinámico, lo mismo que hace Python con h.ejecutar(entrada).",
+     "xp": 15,
+     "code": "typedef struct Herramienta Herramienta;\nstruct Herramienta {\n    const char *nombre;\n    const char *(*ejecutar)(Herramienta *self, const char *entrada);\n};\n\nfor (int i = 0; i < n; i++) {\n    Herramienta *h = herramientas[i];\n    printf(\"%s -> %s\\n\", h->nombre, h->ejecutar(h, entrada));\n}",
+     "lang": "c"
+    },
+    {
+     "kind": "ex",
+     "runner": "python",
+     "id": "fde-w08-e1",
+     "prompt": "vtable a mano en Python: cada herramienta es un dict con 'nombre' y 'ejecutar' (una función que recibe la propia herramienta y la entrada). Completa el bucle para imprimir 'nombre -> resultado' para cada herramienta, llamando h['ejecutar'](h, entrada).",
+     "starter": "def mayusculas(self, entrada):\n    return entrada.upper()\n\ndef contar(self, entrada):\n    return str(len(entrada.split()))\n\nherramientas = [\n    {'nombre': 'mayusculas', 'ejecutar': mayusculas},\n    {'nombre': 'contar_palabras', 'ejecutar': contar},\n]\nentrada = 'ventas de cuenca'\n",
+     "solution": "def mayusculas(self, entrada):\n    return entrada.upper()\n\ndef contar(self, entrada):\n    return str(len(entrada.split()))\n\nherramientas = [\n    {'nombre': 'mayusculas', 'ejecutar': mayusculas},\n    {'nombre': 'contar_palabras', 'ejecutar': contar},\n]\nentrada = 'ventas de cuenca'\nfor h in herramientas:\n    print(f\"{h['nombre']} -> {h['ejecutar'](h, entrada)}\")",
+     "hints": [
+      "Es el struct Herramienta de C: un dato (nombre) y un puntero a función (ejecutar).",
+      "Pasa la propia herramienta como primer argumento: ese es el self de C.",
+      "print(f\"{h['nombre']} -> {h['ejecutar'](h, entrada)}\")"
+     ],
+     "check": "stdout",
+     "xp": 25
+    },
+    {
+     "kind": "ex",
+     "runner": "python",
+     "id": "fde-w08-e2",
+     "prompt": "Ahora con clases: define Mayusculas y ContarPalabras con atributo nombre y método ejecutar(self, entrada) -> str, de modo que cumplan el Protocol Herramienta. El bucle ya está escrito y debe imprimir lo mismo que antes.",
+     "starter": "from typing import Protocol\n\nclass Herramienta(Protocol):\n    nombre: str\n    def ejecutar(self, entrada: str) -> str: ...\n\n# define aquí Mayusculas y ContarPalabras\n\nherramientas: list[Herramienta] = [Mayusculas(), ContarPalabras()]\nfor h in herramientas:\n    print(f'{h.nombre} -> {h.ejecutar(\"ventas de cuenca\")}')\n",
+     "solution": "from typing import Protocol\n\nclass Herramienta(Protocol):\n    nombre: str\n    def ejecutar(self, entrada: str) -> str: ...\n\nclass Mayusculas:\n    nombre = 'mayusculas'\n    def ejecutar(self, entrada: str) -> str:\n        return entrada.upper()\n\nclass ContarPalabras:\n    nombre = 'contar_palabras'\n    def ejecutar(self, entrada: str) -> str:\n        return str(len(entrada.split()))\n\nherramientas: list[Herramienta] = [Mayusculas(), ContarPalabras()]\nfor h in herramientas:\n    print(f'{h.nombre} -> {h.ejecutar(\"ventas de cuenca\")}')",
+     "hints": [
+      "No heredan de Herramienta: basta con tener la misma forma (tipado estructural).",
+      "Cada clase: un atributo de clase nombre y un método ejecutar.",
+      "class Mayusculas: con nombre = 'mayusculas' y def ejecutar(self, entrada: str) -> str que retorna entrada.upper(); ContarPalabras igual con str(len(entrada.split()))."
+     ],
+     "check": "stdout",
+     "xp": 25
+    },
+    {
+     "kind": "ex",
+     "runner": "ts",
+     "id": "fde-w08-e3",
+     "prompt": "El mismo agente en TypeScript: implementa las clases Mayusculas y ContarPalabras con `implements Herramienta`. El bucle ya está escrito.",
+     "starter": "interface Herramienta {\n  nombre: string;\n  ejecutar(entrada: string): string;\n}\n\n// define aquí las clases\n\nconst herramientas: Herramienta[] = [new Mayusculas(), new ContarPalabras()];\nfor (const h of herramientas) {\n  console.log(`${h.nombre} -> ${h.ejecutar(\"ventas de cuenca\")}`);\n}\n",
+     "solution": "interface Herramienta {\n  nombre: string;\n  ejecutar(entrada: string): string;\n}\n\nclass Mayusculas implements Herramienta {\n  nombre = \"mayusculas\";\n  ejecutar(entrada: string): string {\n    return entrada.toUpperCase();\n  }\n}\n\nclass ContarPalabras implements Herramienta {\n  nombre = \"contar_palabras\";\n  ejecutar(entrada: string): string {\n    return String(entrada.split(\" \").length);\n  }\n}\n\nconst herramientas: Herramienta[] = [new Mayusculas(), new ContarPalabras()];\nfor (const h of herramientas) {\n  console.log(`${h.nombre} -> ${h.ejecutar(\"ventas de cuenca\")}`);\n}",
+     "hints": [
+      "Igual que en Python, pero la interface se cumple con implements y el compilador lo verifica.",
+      "Cada clase: nombre = \"...\"; y ejecutar(entrada: string): string { ... }",
+      "toUpperCase() y String(entrada.split(\" \").length)"
+     ],
+     "check": "stdout",
+     "xp": 25
+    },
+    {
+     "kind": "case",
+     "runner": "ts",
+     "id": "fde-w08-cs",
+     "prompt": "Completa la clase con un campo #precio, un getter precio y aplicarDescuento(pct) que lanza Error('descuento inválido') si pct está fuera de 0–90. Luego imprime el precio tras 10% de descuento, el mensaje del error para 150 y el resultado de Object.keys(p) (el #precio no aparece).",
+     "starter": "class Producto {\n  nombre: string;\n  // declara aquí #precio\n\n  constructor(nombre: string, precio: number) {\n    this.nombre = nombre;\n  }\n}\n\nconst p = new Producto(\"Licuadora\", 79.5);\n",
+     "solution": "class Producto {\n  nombre: string;\n  #precio: number;\n\n  constructor(nombre: string, precio: number) {\n    this.nombre = nombre;\n    this.#precio = precio;\n  }\n\n  get precio(): number {\n    return this.#precio;\n  }\n\n  aplicarDescuento(pct: number): void {\n    if (pct < 0 || pct > 90) throw new Error(\"descuento inválido\");\n    this.#precio = Math.round(this.#precio * (1 - pct / 100) * 100) / 100;\n  }\n}\n\nconst p = new Producto(\"Licuadora\", 79.5);\np.aplicarDescuento(10);\nconsole.log(p.precio);\ntry {\n  p.aplicarDescuento(150);\n} catch (e) {\n  console.log((e as Error).message);\n}\nconsole.log(Object.keys(p));",
+     "hints": [
+      "#precio se declara como campo y se asigna en el constructor con this.#precio = precio.",
+      "get precio() { return this.#precio; } y redondea a 2 decimales con Math.round(x * 100) / 100.",
+      "Imprime p.precio, luego (e as Error).message en el catch y finalmente Object.keys(p)."
+     ],
+     "check": "stdout",
+     "xp": 60,
+     "title": "Campos realmente privados",
+     "context": "En Python _precio es solo una convención. TypeScript tiene dos privacidades: private (solo en tiempo de compilación) y #campo (privado de verdad en ejecución). Para el README del interludio quieres demostrarlo."
+    },
+    {
+     "kind": "quiz",
+     "runner": "none",
+     "id": "fde-w08-q2",
+     "prompt": "Estás escribiendo la librería de limpieza de ventas del agente. ¿Dónde conviene una clase y dónde una función simple?",
+     "options": [
+      "Funciones simples para transformar datos (limpiar_monto, parsear_fila); clases donde hay estado o varias implementaciones de una interfaz (Herramienta, ClienteAPI)",
+      "Todo en clases: es la forma profesional",
+      "Todo en funciones: las clases son innecesarias en Python",
+      "Clases para los datos y funciones para las herramientas"
+     ],
+     "answer": 0,
+     "explain": "Es la conclusión del interludio: una función pura es más fácil de probar; una clase gana cuando hay estado que proteger o cuando el bucle del agente necesita tratar distintas herramientas por igual.",
+     "xp": 15
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "phase": "f2",
+   "theme": "JavaScript moderno vía TypeScript",
+   "learn": [
+    "Tipos básicos, funciones, objetos, módulos",
+    "Promesas y async",
+    "Node con tsx"
+   ],
+   "deliverable": "Herramienta de línea de comandos en TypeScript que lee y resume un CSV",
+   "theory": [
+    "TypeScript = JavaScript + tipos que se borran al compilar. Lo que corre siempre es JavaScript; los tipos son una revisión antes de correr.",
+    "const no se puede reasignar (pero un array const sí se puede mutar); let sí se reasigna. Evita var.",
+    "Usa siempre === (compara valor y tipo); == convierte tipos y produce sorpresas como \"5\" == 5.",
+    "Template literals: `Total: ${monto.toFixed(2)}` es el f-string de JavaScript.",
+    "Una Promise es un valor futuro; async/await funciona como en Python y Promise.all es el asyncio.gather de JavaScript. En tu máquina, tsx ejecuta un .ts directo con Node."
+   ],
+   "items": [
+    {
+     "kind": "quiz",
+     "runner": "none",
+     "id": "fde-w09-q1",
+     "prompt": "¿Qué imprime esta línea?",
+     "options": [
+      "true false",
+      "true true",
+      "false false",
+      "Error de tipos"
+     ],
+     "answer": 0,
+     "explain": "== convierte \"5\" a número antes de comparar; === no convierte y los tipos difieren. TypeScript marcaría la comparación como sospechosa, pero el JavaScript resultante corre igual.",
+     "xp": 15,
+     "code": "console.log(\"5\" == 5, \"5\" === 5);",
+     "lang": "typescript"
+    },
+    {
+     "kind": "ex",
+     "runner": "ts",
+     "id": "fde-w09-e1",
+     "prompt": "Escribe precioConIva(precio: number, iva = 0.12): number y muestra los dos resultados con 2 decimales: 'Con IVA: 952.00' y 'Con IVA 15%: 977.50'.",
+     "starter": "function precioConIva(precio: number, iva = 0.12): number {\n  return 0; // completa\n}\n",
+     "solution": "function precioConIva(precio: number, iva = 0.12): number {\n  return precio * (1 + iva);\n}\nconsole.log(`Con IVA: ${precioConIva(850).toFixed(2)}`);\nconsole.log(`Con IVA 15%: ${precioConIva(850, 0.15).toFixed(2)}`);",
+     "hints": [
+      "Parámetros con default igual que en Python; el tipo del retorno va después de los paréntesis.",
+      "return precio * (1 + iva); y formatea con .toFixed(2) dentro de un template literal.",
+      "console.log(`Con IVA: ${precioConIva(850).toFixed(2)}`) y la segunda con 0.15."
+     ],
+     "check": "stdout",
+     "xp": 25
+    },
+    {
+     "kind": "ex",
+     "runner": "ts",
+     "id": "fde-w09-e2",
+     "prompt": "Resume el CSV: total de monto por ciudad. Imprime una línea por ciudad en orden alfabético con el formato 'Cuenca: 265.40'.",
+     "starter": "const csv = `fecha,ciudad,monto\n2026-12-01,Cuenca,120.50\n2026-12-01,Quito,80.00\n2026-12-02,Cuenca,45.00\n2026-12-02,Guayaquil,300.00\n2026-12-03,Cuenca,99.90`;\n",
+     "solution": "const csv = `fecha,ciudad,monto\n2026-12-01,Cuenca,120.50\n2026-12-01,Quito,80.00\n2026-12-02,Cuenca,45.00\n2026-12-02,Guayaquil,300.00\n2026-12-03,Cuenca,99.90`;\nconst totales = new Map<string, number>();\nfor (const linea of csv.split(\"\\n\").slice(1)) {\n  const [, ciudad, monto] = linea.split(\",\");\n  totales.set(ciudad, (totales.get(ciudad) ?? 0) + Number(monto));\n}\nfor (const ciudad of [...totales.keys()].sort()) {\n  console.log(`${ciudad}: ${totales.get(ciudad)!.toFixed(2)}`);\n}",
+     "hints": [
+      "Es el mismo split-apply-combine de Python: split por líneas, saltar el encabezado, acumular.",
+      "Un Map<string, number> con (totales.get(ciudad) ?? 0) + Number(monto). La desestructuración [, ciudad, monto] salta la fecha.",
+      "Recorre [...totales.keys()].sort() e imprime con toFixed(2)."
+     ],
+     "check": "stdout",
+     "xp": 25
+    },
+    {
+     "kind": "ex",
+     "runner": "ts",
+     "id": "fde-w09-e3",
+     "prompt": "Lanza las 3 consultas a la vez con Promise.all, imprime el array de resultados y luego la suma.",
+     "starter": "async function consultar(ciudad: string): Promise<number> {\n  await new Promise(r => setTimeout(r, 10)); // simula la red\n  const datos: Record<string, number> = { Cuenca: 120.5, Quito: 80, Loja: 45 };\n  return datos[ciudad];\n}\n\nconst ciudades = [\"Cuenca\", \"Quito\", \"Loja\"];\n",
+     "solution": "async function consultar(ciudad: string): Promise<number> {\n  await new Promise(r => setTimeout(r, 10)); // simula la red\n  const datos: Record<string, number> = { Cuenca: 120.5, Quito: 80, Loja: 45 };\n  return datos[ciudad];\n}\n\nconst ciudades = [\"Cuenca\", \"Quito\", \"Loja\"];\nconst resultados = await Promise.all(ciudades.map(c => consultar(c)));\nconsole.log(resultados);\nconsole.log(resultados.reduce((a, b) => a + b, 0));",
+     "hints": [
+      "Promise.all recibe un array de promesas y espera a todas; es el asyncio.gather de JS.",
+      "ciudades.map(c => consultar(c)) crea las promesas; await Promise.all(...) las resuelve en orden.",
+      "console.log(resultados) y luego resultados.reduce((a, b) => a + b, 0)."
+     ],
+     "check": "stdout",
+     "xp": 25
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "phase": "f2",
+   "theme": "El sistema de tipos",
+   "learn": [
+    "Uniones, narrowing, genéricos",
+    "Tipos utilitarios",
+    "zod para validar en ejecución, vitest"
+   ],
+   "deliverable": "La librería de la semana 2 portada a TypeScript, con sus tests",
+   "theory": [
+    "Unión: type Resultado = { ok: true; valor: number } | { ok: false; error: string }. El campo ok discrimina entre las dos formas.",
+    "Narrowing: después de if (r.ok), TypeScript sabe que r tiene valor; en el else, sabe que tiene error.",
+    "Genéricos: function agrupar<T, K>(xs: T[], clave: (x: T) => K) funciona para cualquier T sin perder el tipo.",
+    "Tipos utilitarios: Partial<T> (todo opcional), Pick<T, 'a'>, Omit<T, 'id'>, Record<K, V>.",
+    "Los tipos desaparecen en ejecución: los datos que llegan de afuera (JSON, formularios) se validan con zod, el equivalente de Pydantic. vitest es el pytest de TypeScript."
+   ],
+   "items": [
+    {
+     "kind": "ex",
+     "runner": "ts",
+     "id": "fde-w10-e1",
+     "prompt": "Completa describir(r: Resultado): si ok, retorna 'valor: <valor>'; si no, 'error: <error>'. Imprime describir para cada resultado.",
+     "starter": "type Resultado = { ok: true; valor: number } | { ok: false; error: string };\n\nfunction describir(r: Resultado): string {\n  return \"\"; // usa narrowing con r.ok\n}\n\nconst resultados: Resultado[] = [{ ok: true, valor: 42 }, { ok: false, error: \"monto inválido\" }];\nfor (const r of resultados) console.log(describir(r));\n",
+     "solution": "type Resultado = { ok: true; valor: number } | { ok: false; error: string };\n\nfunction describir(r: Resultado): string {\n  if (r.ok) return `valor: ${r.valor}`;\n  return `error: ${r.error}`;\n}\n\nconst resultados: Resultado[] = [{ ok: true, valor: 42 }, { ok: false, error: \"monto inválido\" }];\nfor (const r of resultados) console.log(describir(r));",
+     "hints": [
+      "Dentro de if (r.ok) TypeScript ya sabe cuál de las dos formas es r.",
+      "if (r.ok) return `valor: ${r.valor}`; y fuera del if, el caso de error.",
+      "Intenta escribir r.valor fuera del if: en tu editor verías el error de tipos."
+     ],
+     "check": "stdout",
+     "xp": 25
+    },
+    {
+     "kind": "ex",
+     "runner": "ts",
+     "id": "fde-w10-e2",
+     "prompt": "Escribe la función genérica agrupar<T, K>(xs, clave) que retorna un Map<K, T[]>. Úsala para agrupar las ventas por ciudad e imprime 'ciudad: N ventas' por grupo, en orden de aparición.",
+     "starter": "type Venta = { ciudad: string; monto: number };\nconst ventas: Venta[] = [\n  { ciudad: \"Cuenca\", monto: 120.5 }, { ciudad: \"Quito\", monto: 80 },\n  { ciudad: \"Cuenca\", monto: 45 }, { ciudad: \"Cuenca\", monto: 99.9 },\n];\n\nfunction agrupar<T, K>(xs: T[], clave: (x: T) => K): Map<K, T[]> {\n  return new Map(); // completa\n}\n",
+     "solution": "type Venta = { ciudad: string; monto: number };\nconst ventas: Venta[] = [\n  { ciudad: \"Cuenca\", monto: 120.5 }, { ciudad: \"Quito\", monto: 80 },\n  { ciudad: \"Cuenca\", monto: 45 }, { ciudad: \"Cuenca\", monto: 99.9 },\n];\n\nfunction agrupar<T, K>(xs: T[], clave: (x: T) => K): Map<K, T[]> {\n  const grupos = new Map<K, T[]>();\n  for (const x of xs) {\n    const k = clave(x);\n    grupos.set(k, [...(grupos.get(k) ?? []), x]);\n  }\n  return grupos;\n}\n\nfor (const [ciudad, grupo] of agrupar(ventas, v => v.ciudad)) {\n  console.log(`${ciudad}: ${grupo.length} ventas`);\n}",
+     "hints": [
+      "Es el setdefault(...).append de Python, con tipos que viajan de la entrada a la salida.",
+      "Para cada x: calcula k = clave(x) y guarda [...(grupos.get(k) ?? []), x].",
+      "for (const [ciudad, grupo] of agrupar(ventas, v => v.ciudad)) console.log(...)"
+     ],
+     "check": "stdout",
+     "xp": 25
+    },
+    {
+     "kind": "ex",
+     "runner": "ts",
+     "id": "fde-w10-e3",
+     "prompt": "Validación en ejecución (lo que hace zod): completa validarVenta(x: unknown). Retorna la Venta si ciudad es un string no vacío y monto es un número >= 0; si no, retorna la lista de errores ('ciudad inválida', 'monto inválido'). Imprime el resultado de cada entrada.",
+     "starter": "type Venta = { ciudad: string; monto: number };\n\nfunction validarVenta(x: unknown): Venta | string[] {\n  const errores: string[] = [];\n  // completa\n  return errores;\n}\n\nconst entradas: unknown[] = [\n  { ciudad: \"Cuenca\", monto: 120.5 },\n  { ciudad: \"\", monto: -3 },\n  { ciudad: \"Quito\", monto: \"80\" },\n  null,\n];\nfor (const e of entradas) console.log(validarVenta(e));\n",
+     "solution": "type Venta = { ciudad: string; monto: number };\n\nfunction validarVenta(x: unknown): Venta | string[] {\n  const errores: string[] = [];\n  const o = (typeof x === \"object\" && x !== null ? x : {}) as Record<string, unknown>;\n  if (typeof o.ciudad !== \"string\" || o.ciudad === \"\") errores.push(\"ciudad inválida\");\n  if (typeof o.monto !== \"number\" || o.monto < 0) errores.push(\"monto inválido\");\n  if (errores.length) return errores;\n  return { ciudad: o.ciudad as string, monto: o.monto as number };\n}\n\nconst entradas: unknown[] = [\n  { ciudad: \"Cuenca\", monto: 120.5 },\n  { ciudad: \"\", monto: -3 },\n  { ciudad: \"Quito\", monto: \"80\" },\n  null,\n];\nfor (const e of entradas) console.log(validarVenta(e));",
+     "hints": [
+      "unknown obliga a comprobar antes de usar: typeof x === \"object\" && x !== null.",
+      "Trata x como Record<string, unknown> y valida cada campo con typeof.",
+      "Si hay errores retórnalos; si no, construye { ciudad: o.ciudad as string, monto: o.monto as number }."
+     ],
+     "check": "stdout",
+     "xp": 25
+    },
+    {
+     "kind": "quiz",
+     "runner": "none",
+     "id": "fde-w10-q1",
+     "prompt": "Tienes type Venta = { id: number; ciudad: string; monto: number }. ¿Qué tipo describe el cuerpo de un POST para crear una venta, donde el servidor asigna el id?",
+     "options": [
+      "Omit<Venta, \"id\">",
+      "Partial<Venta>",
+      "Pick<Venta, \"id\">",
+      "Record<string, Venta>"
+     ],
+     "answer": 0,
+     "explain": "Omit quita el campo id y deja ciudad y monto obligatorios. Partial haría todo opcional (incluido monto), que es más permisivo de lo que quieres.",
+     "xp": 15
+    },
+    {
+     "kind": "quiz",
+     "runner": "none",
+     "id": "fde-w10-q2",
+     "prompt": "En vitest, ¿cuál de estas aserciones pasa?",
+     "options": [
+      "expect({ monto: 1 }).toEqual({ monto: 1 })",
+      "expect({ monto: 1 }).toBe({ monto: 1 })",
+      "Las dos pasan",
+      "Ninguna pasa"
+     ],
+     "answer": 0,
+     "explain": "toBe compara identidad (el mismo objeto en memoria, como is en Python); toEqual compara contenido (como == entre dicts). Para objetos y arrays casi siempre quieres toEqual.",
+     "xp": 15
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "phase": "f2",
+   "theme": "Backend en Node",
+   "learn": [
+    "API con Hono o Express",
+    "fetch y manejo de errores",
+    "Variables de entorno"
+   ],
+   "deliverable": "API en TypeScript que consume la API de Python de la semana 3",
+   "theory": [
+    "Hono (y los route handlers de Next.js) usan las APIs web estándar: una ruta es una función async (req: Request) => Response.",
+    "new URL(req.url).searchParams.get('ciudad') lee los parámetros de consulta.",
+    "fetch NO lanza error con un 404 o un 500: debes revisar res.ok o res.status tú mismo.",
+    "Crea clases de error propias (class HttpError extends Error) para saber qué falló y qué responder.",
+    "process.env.MI_VARIABLE lee variables de entorno en el servidor; nunca deben terminar en el código que se envía al navegador."
+   ],
+   "items": [
+    {
+     "kind": "ex",
+     "runner": "ts",
+     "id": "fde-w11-e1",
+     "prompt": "Completa app(req): GET /salud → 200 {\"ok\":true}; GET /ventas?ciudad=X → 200 con las ventas de esa ciudad (todas si no hay parámetro); cualquier otra ruta → 404 {\"error\":\"no encontrado\"}. El código de prueba imprime status y cuerpo.",
+     "starter": "const VENTAS = [\n  { id: 1, ciudad: \"Cuenca\", monto: 120.5 },\n  { id: 2, ciudad: \"Quito\", monto: 80 },\n  { id: 3, ciudad: \"Cuenca\", monto: 45 },\n];\n\nconst json = (data: unknown, status = 200) =>\n  new Response(JSON.stringify(data), { status, headers: { \"content-type\": \"application/json\" } });\n\nasync function app(req: Request): Promise<Response> {\n  const url = new URL(req.url);\n  return json({ error: \"no encontrado\" }, 404); // completa\n}\n\nfor (const ruta of [\"/salud\", \"/ventas?ciudad=Cuenca\", \"/ventas\", \"/clientes\"]) {\n  const res = await app(new Request(\"http://localhost\" + ruta));\n  console.log(res.status, await res.text());\n}\n",
+     "solution": "const VENTAS = [\n  { id: 1, ciudad: \"Cuenca\", monto: 120.5 },\n  { id: 2, ciudad: \"Quito\", monto: 80 },\n  { id: 3, ciudad: \"Cuenca\", monto: 45 },\n];\n\nconst json = (data: unknown, status = 200) =>\n  new Response(JSON.stringify(data), { status, headers: { \"content-type\": \"application/json\" } });\n\nasync function app(req: Request): Promise<Response> {\n  const url = new URL(req.url);\n  if (req.method === \"GET\" && url.pathname === \"/salud\") return json({ ok: true });\n  if (req.method === \"GET\" && url.pathname === \"/ventas\") {\n    const ciudad = url.searchParams.get(\"ciudad\");\n    return json(ciudad ? VENTAS.filter(v => v.ciudad === ciudad) : VENTAS);\n  }\n  return json({ error: \"no encontrado\" }, 404);\n}\n\nfor (const ruta of [\"/salud\", \"/ventas?ciudad=Cuenca\", \"/ventas\", \"/clientes\"]) {\n  const res = await app(new Request(\"http://localhost\" + ruta));\n  console.log(res.status, await res.text());\n}",
+     "hints": [
+      "Despacha por req.method y url.pathname, igual que el router de la semana 3 en Python.",
+      "url.searchParams.get(\"ciudad\") devuelve null si no viene: úsalo para decidir si filtras.",
+      "if (url.pathname === \"/ventas\") return json(ciudad ? VENTAS.filter(v => v.ciudad === ciudad) : VENTAS);"
+     ],
+     "check": "stdout",
+     "xp": 25
+    },
+    {
+     "kind": "ex",
+     "runner": "ts",
+     "id": "fde-w11-e2",
+     "prompt": "Completa obtenerJson(url, fetcher): si la respuesta no es ok, lanza new HttpError(res.status, url). El código de prueba ya captura el error: debe imprimir los datos de /ventas y luego 'HttpError 500 en /reporte'.",
+     "starter": "class HttpError extends Error {\n  constructor(public status: number, public url: string) {\n    super(`HttpError ${status} en ${url}`);\n    this.name = \"HttpError\";\n  }\n}\n\n// fetch simulado: así puedes probar sin red\nconst fakeFetch = async (url: string) =>\n  url === \"/ventas\"\n    ? new Response(JSON.stringify([{ ciudad: \"Cuenca\", monto: 120.5 }]), { status: 200 })\n    : new Response(\"boom\", { status: 500 });\n\nasync function obtenerJson(url: string, fetcher = fakeFetch): Promise<unknown> {\n  const res = await fetcher(url);\n  return res.json(); // completa: revisa res.ok antes\n}\n\nfor (const url of [\"/ventas\", \"/reporte\"]) {\n  try {\n    console.log(await obtenerJson(url));\n  } catch (e) {\n    console.log(e instanceof HttpError ? e.message : \"otro error\");\n  }\n}\n",
+     "solution": "class HttpError extends Error {\n  constructor(public status: number, public url: string) {\n    super(`HttpError ${status} en ${url}`);\n    this.name = \"HttpError\";\n  }\n}\n\n// fetch simulado: así puedes probar sin red\nconst fakeFetch = async (url: string) =>\n  url === \"/ventas\"\n    ? new Response(JSON.stringify([{ ciudad: \"Cuenca\", monto: 120.5 }]), { status: 200 })\n    : new Response(\"boom\", { status: 500 });\n\nasync function obtenerJson(url: string, fetcher = fakeFetch): Promise<unknown> {\n  const res = await fetcher(url);\n  if (!res.ok) throw new HttpError(res.status, url);\n  return res.json();\n}\n\nfor (const url of [\"/ventas\", \"/reporte\"]) {\n  try {\n    console.log(await obtenerJson(url));\n  } catch (e) {\n    console.log(e instanceof HttpError ? e.message : \"otro error\");\n  }\n}",
+     "hints": [
+      "Sin revisar res.ok, el 500 llega hasta res.json() y falla con un error confuso ('Unexpected token b').",
+      "Una línea antes del return: si !res.ok, lanza el error propio.",
+      "if (!res.ok) throw new HttpError(res.status, url);"
+     ],
+     "check": "stdout",
+     "xp": 25
+    },
+    {
+     "kind": "quiz",
+     "runner": "none",
+     "id": "fde-w11-q1",
+     "prompt": "En una app Next.js defines NEXT_PUBLIC_LLM_API_KEY en el .env. ¿Qué pasa?",
+     "options": [
+      "La key queda incrustada en el JavaScript que descarga el navegador: cualquiera puede leerla",
+      "Nada: los .env nunca salen del servidor",
+      "Next.js la cifra automáticamente",
+      "Solo la ven los usuarios autenticados"
+     ],
+     "answer": 0,
+     "explain": "El prefijo NEXT_PUBLIC_ significa \"exponer al cliente\". Los secretos van sin ese prefijo y se usan solo en código de servidor (route handlers, server actions).",
+     "xp": 15
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "phase": "f2",
+   "theme": "React",
+   "learn": [
+    "Componentes, props, estado",
+    "Efectos",
+    "Formularios"
+   ],
+   "deliverable": "Interfaz que muestra y filtra los datos de la API",
+   "theory": [
+    "Un componente es una función que recibe props y devuelve UI; React lo vuelve a ejecutar cuando cambian sus props o su estado.",
+    "useState devuelve [valor, setValor]; solo setValor con un valor NUEVO provoca un re-render (mutar el array en su lugar no lo hace).",
+    "Inmutabilidad: actualiza con copias ([...xs, nuevo], xs.map(...), {...obj, campo}) en vez de modificar.",
+    "useEffect(fn, [deps]) corre después de renderizar, y otra vez solo si cambian las dependencias; [] = una vez al montar (típico para pedir datos).",
+    "useReducer centraliza la lógica de estado en una función pura (estado, acción) → nuevo estado, que se puede probar sin navegador."
+   ],
+   "items": [
+    {
+     "kind": "quiz",
+     "runner": "none",
+     "id": "fde-w12-q1",
+     "prompt": "Este botón no actualiza la lista en pantalla. ¿Por qué?",
+     "options": [
+      "Se mutó el mismo array: setVentas recibe la misma referencia y React no detecta cambio",
+      "Falta un useEffect",
+      "push no existe en arrays de estado",
+      "Hay que recargar la página para ver el estado nuevo"
+     ],
+     "answer": 0,
+     "explain": "React compara la referencia anterior con la nueva. La forma correcta es setVentas([...ventas, nueva]): un array nuevo.",
+     "xp": 15,
+     "code": "const [ventas, setVentas] = useState<Venta[]>([]);\n\nfunction agregar(nueva: Venta) {\n  ventas.push(nueva);\n  setVentas(ventas);\n}",
+     "lang": "tsx"
+    },
+    {
+     "kind": "quiz",
+     "runner": "none",
+     "id": "fde-w12-q2",
+     "prompt": "¿Cuándo se ejecuta este efecto?",
+     "options": [
+      "Una vez, después del primer render del componente",
+      "En cada render",
+      "Antes del primer render",
+      "Nunca, porque el array está vacío"
+     ],
+     "answer": 0,
+     "explain": "El array vacío dice \"no depende de nada\", así que corre al montar y no se repite. Si dependiera de un filtro, irían [ciudad] y se volvería a pedir al cambiarlo.",
+     "xp": 15,
+     "code": "useEffect(() => {\n  fetch(\"/api/ventas\").then(r => r.json()).then(setVentas);\n}, []);",
+     "lang": "tsx"
+    },
+    {
+     "kind": "ex",
+     "runner": "ts",
+     "id": "fde-w12-e1",
+     "prompt": "Escribe el reducer de los filtros de la interfaz: acciones {tipo:'ciudad', valor}, {tipo:'texto', valor} y {tipo:'limpiar'}. Aplica las acciones en orden y luego imprime los nombres de productos que pasan el filtro (ciudad exacta si no es 'Todas'; texto contenido en el nombre, sin distinguir mayúsculas).",
+     "starter": "type Estado = { ciudad: string; texto: string };\ntype Accion = { tipo: \"ciudad\"; valor: string } | { tipo: \"texto\"; valor: string } | { tipo: \"limpiar\" };\n\nconst inicial: Estado = { ciudad: \"Todas\", texto: \"\" };\n\nfunction reducer(estado: Estado, accion: Accion): Estado {\n  return estado; // completa: retorna un objeto NUEVO\n}\n\nconst datos = [\n  { nombre: \"Refrigeradora\", ciudad: \"Cuenca\" }, { nombre: \"Licuadora\", ciudad: \"Quito\" },\n  { nombre: \"Lavadora\", ciudad: \"Cuenca\" }, { nombre: \"Televisor\", ciudad: \"Cuenca\" },\n];\nconst acciones: Accion[] = [{ tipo: \"texto\", valor: \"x\" }, { tipo: \"limpiar\" }, { tipo: \"ciudad\", valor: \"Cuenca\" }, { tipo: \"texto\", valor: \"ORA\" }];\nconst final = acciones.reduce(reducer, inicial);\n",
+     "solution": "type Estado = { ciudad: string; texto: string };\ntype Accion = { tipo: \"ciudad\"; valor: string } | { tipo: \"texto\"; valor: string } | { tipo: \"limpiar\" };\n\nconst inicial: Estado = { ciudad: \"Todas\", texto: \"\" };\n\nfunction reducer(estado: Estado, accion: Accion): Estado {\n  switch (accion.tipo) {\n    case \"ciudad\": return { ...estado, ciudad: accion.valor };\n    case \"texto\": return { ...estado, texto: accion.valor };\n    case \"limpiar\": return inicial;\n  }\n}\n\nconst datos = [\n  { nombre: \"Refrigeradora\", ciudad: \"Cuenca\" }, { nombre: \"Licuadora\", ciudad: \"Quito\" },\n  { nombre: \"Lavadora\", ciudad: \"Cuenca\" }, { nombre: \"Televisor\", ciudad: \"Cuenca\" },\n];\nconst acciones: Accion[] = [{ tipo: \"texto\", valor: \"x\" }, { tipo: \"limpiar\" }, { tipo: \"ciudad\", valor: \"Cuenca\" }, { tipo: \"texto\", valor: \"ORA\" }];\nconst final = acciones.reduce(reducer, inicial);\nconst visibles = datos.filter(d =>\n  (final.ciudad === \"Todas\" || d.ciudad === final.ciudad) &&\n  d.nombre.toLowerCase().includes(final.texto.toLowerCase()));\nconsole.log(visibles.map(d => d.nombre));",
+     "hints": [
+      "Un switch sobre accion.tipo; cada caso retorna {...estado, campo: valor}.",
+      "acciones.reduce(reducer, inicial) aplica todas las acciones como lo haría React.",
+      "Filtra con (final.ciudad === \"Todas\" || d.ciudad === final.ciudad) && d.nombre.toLowerCase().includes(final.texto.toLowerCase())."
+     ],
+     "check": "stdout",
+     "xp": 25
+    },
+    {
+     "kind": "ex",
+     "runner": "ts",
+     "id": "fde-w12-e2",
+     "prompt": "Actualiza el stock del producto con id 2 a 35 SIN mutar el array original. Imprime el stock del id 2 en el original y en el nuevo, y si son el mismo array (===).",
+     "starter": "const productos = [\n  { id: 1, nombre: \"Refrigeradora\", stock: 12 },\n  { id: 2, nombre: \"Licuadora\", stock: 40 },\n];\n",
+     "solution": "const productos = [\n  { id: 1, nombre: \"Refrigeradora\", stock: 12 },\n  { id: 2, nombre: \"Licuadora\", stock: 40 },\n];\nconst nuevos = productos.map(p => (p.id === 2 ? { ...p, stock: 35 } : p));\nconsole.log(productos[1].stock, nuevos[1].stock, productos === nuevos);",
+     "hints": [
+      "map crea un array nuevo; dentro, crea un objeto nuevo solo para el que cambia.",
+      "p.id === 2 ? { ...p, stock: 35 } : p",
+      "console.log(productos[1].stock, nuevos[1].stock, productos === nuevos) → 40 35 false"
+     ],
+     "check": "stdout",
+     "xp": 25
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "phase": "f2",
+   "theme": "Next.js",
+   "learn": [
+    "App Router, Server Components",
+    "Route handlers",
+    "Server actions"
+   ],
+   "deliverable": "App Next.js que envía preguntas al agente de la semana 5",
+   "theory": [
+    "App Router: cada carpeta en app/ es una ruta; page.tsx es la pantalla y route.ts es un endpoint de API.",
+    "Por defecto los componentes son Server Components: corren en el servidor, pueden leer secretos y bases de datos, y no tienen estado ni eventos.",
+    "\"use client\" al inicio del archivo lo vuelve Client Component: ahí van useState, useEffect y onClick.",
+    "Un route handler exporta funciones con el nombre del verbo: export async function POST(req: Request) { ... }.",
+    "Server actions: funciones \"use server\" que un formulario puede llamar directamente; corren en el servidor sin escribir un endpoint aparte."
+   ],
+   "items": [
+    {
+     "kind": "quiz",
+     "runner": "none",
+     "id": "fde-w13-q1",
+     "prompt": "Este componente lanza un error en Next.js. ¿Qué falta?",
+     "options": [
+      "\"use client\" en la primera línea: useState solo existe en Client Components",
+      "Importar React al inicio",
+      "Convertirlo en función async",
+      "Moverlo a la carpeta pages/"
+     ],
+     "answer": 0,
+     "explain": "En el App Router todo es Server Component salvo que digas lo contrario. Lo usual: la página (servidor) obtiene datos y le pasa props a un componente cliente pequeño que maneja la interacción.",
+     "xp": 15,
+     "code": "// app/chat/page.tsx\nimport { useState } from \"react\";\n\nexport default function Chat() {\n  const [pregunta, setPregunta] = useState(\"\");\n  return <input value={pregunta} onChange={e => setPregunta(e.target.value)} />;\n}",
+     "lang": "tsx"
+    },
+    {
+     "kind": "quiz",
+     "runner": "none",
+     "id": "fde-w13-q2",
+     "prompt": "Quieres un endpoint POST /api/preguntar que reenvíe la pregunta al agente de Python. ¿Dónde y cómo?",
+     "options": [
+      "app/api/preguntar/route.ts con export async function POST(req: Request)",
+      "app/api/preguntar/page.tsx con export default function POST()",
+      "pages/preguntar.tsx con un formulario",
+      "app/preguntar.ts con export const POST = true"
+     ],
+     "answer": 0,
+     "explain": "La ruta la define la carpeta y el archivo route.ts; la función exportada con el nombre del verbo atiende ese método.",
+     "xp": 15
+    },
+    {
+     "kind": "ex",
+     "runner": "ts",
+     "id": "fde-w13-e1",
+     "prompt": "Escribe el route handler POST: lee el JSON {pregunta}; si falta o tiene menos de 5 caracteres responde 400 {\"error\":\"pregunta muy corta\"}; si no, llama a preguntarAgente y responde 200 {\"respuesta\": ...}. El código de prueba imprime status y cuerpo.",
+     "starter": "// agente simulado (en tu app: fetch al API de Python de la semana 5)\nasync function preguntarAgente(pregunta: string): Promise<string> {\n  return `Respuesta a: ${pregunta}`;\n}\n\nasync function POST(req: Request): Promise<Response> {\n  return new Response(\"completa\", { status: 500 });\n}\n\nfor (const cuerpo of [{ pregunta: \"¿Cuánto vendió Cuenca?\" }, { pregunta: \"hola\" }, {}]) {\n  const res = await POST(new Request(\"http://localhost/api/preguntar\", { method: \"POST\", body: JSON.stringify(cuerpo) }));\n  console.log(res.status, await res.text());\n}\n",
+     "solution": "// agente simulado (en tu app: fetch al API de Python de la semana 5)\nasync function preguntarAgente(pregunta: string): Promise<string> {\n  return `Respuesta a: ${pregunta}`;\n}\n\nasync function POST(req: Request): Promise<Response> {\n  const { pregunta } = (await req.json()) as { pregunta?: string };\n  if (!pregunta || pregunta.length < 5) {\n    return new Response(JSON.stringify({ error: \"pregunta muy corta\" }), { status: 400 });\n  }\n  const respuesta = await preguntarAgente(pregunta);\n  return new Response(JSON.stringify({ respuesta }), { status: 200 });\n}\n\nfor (const cuerpo of [{ pregunta: \"¿Cuánto vendió Cuenca?\" }, { pregunta: \"hola\" }, {}]) {\n  const res = await POST(new Request(\"http://localhost/api/preguntar\", { method: \"POST\", body: JSON.stringify(cuerpo) }));\n  console.log(res.status, await res.text());\n}",
+     "hints": [
+      "await req.json() te da el cuerpo; valida antes de llamar al agente.",
+      "const { pregunta } = (await req.json()) as { pregunta?: string }; si !pregunta || pregunta.length < 5 → 400.",
+      "return new Response(JSON.stringify({ respuesta }), { status: 200 });"
+     ],
+     "check": "stdout",
+     "xp": 25
+    },
+    {
+     "kind": "quiz",
+     "runner": "none",
+     "id": "fde-w13-q3",
+     "prompt": "¿Qué hace una server action como esta cuando el usuario envía el formulario?",
+     "options": [
+      "Se ejecuta en el servidor: Next.js serializa el formulario, llama a la función y puede leer secretos sin exponerlos",
+      "Se ejecuta en el navegador y luego sincroniza con el servidor",
+      "Genera un archivo estático en el build",
+      "Solo funciona si además defines un route handler"
+     ],
+     "answer": 0,
+     "explain": "\"use server\" marca la función como código de servidor invocable desde el cliente. Es la forma más corta de mutar datos desde un formulario.",
+     "xp": 15,
+     "code": "async function guardarNota(formData: FormData) {\n  \"use server\";\n  await db.notas.insert({ texto: formData.get(\"texto\") });\n}\n\n<form action={guardarNota}><input name=\"texto\" /><button>Guardar</button></form>",
+     "lang": "tsx"
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "phase": "f2",
+   "theme": "Interfaces de IA",
+   "learn": [
+    "Streaming de respuestas y chat",
+    "Mostrar las llamadas a herramientas",
+    "Vercel AI SDK"
+   ],
+   "deliverable": "Chat con respuestas en streaming conectado al agente",
+   "theory": [
+    "Streaming en la web: el servidor envía la respuesta por partes (Server-Sent Events: líneas 'data: ...' separadas por una línea vacía) y la interfaz la va pintando.",
+    "Un generador async (async function*) produce valores con yield a medida que llegan; se consume con for await.",
+    "En un chat, los eventos no son solo texto: también hay llamadas a herramientas y sus resultados. Mostrarlos genera confianza y ayuda a depurar.",
+    "El Vercel AI SDK resuelve la plomería: streamText en el servidor y useChat en el cliente manejan mensajes, estado de carga y streaming.",
+    "Diseña para el error: el stream puede cortarse a la mitad; la interfaz debe mostrar lo recibido y un mensaje claro."
+   ],
+   "items": [
+    {
+     "kind": "ex",
+     "runner": "ts",
+     "id": "fde-w14-e1",
+     "prompt": "Consume el stream del modelo simulado con for await: imprime cada fragmento recibido con el formato '[n] fragmento' y al final 'Texto: <texto completo>'.",
+     "starter": "async function* streamModelo(): AsyncGenerator<string> {\n  for (const f of [\"Cuenca \", \"vendió \", \"3826 \", \"dólares.\"]) {\n    await new Promise(r => setTimeout(r, 5));\n    yield f;\n  }\n}\n",
+     "solution": "async function* streamModelo(): AsyncGenerator<string> {\n  for (const f of [\"Cuenca \", \"vendió \", \"3826 \", \"dólares.\"]) {\n    await new Promise(r => setTimeout(r, 5));\n    yield f;\n  }\n}\n\nlet texto = \"\";\nlet n = 0;\nfor await (const fragmento of streamModelo()) {\n  n++;\n  texto += fragmento;\n  console.log(`[${n}] ${fragmento}`);\n}\nconsole.log(`Texto: ${texto}`);",
+     "hints": [
+      "for await (const x of generador()) recibe cada yield cuando llega.",
+      "Lleva un contador y concatena en texto dentro del bucle.",
+      "console.log(`[${n}] ${fragmento}`) dentro y console.log(`Texto: ${texto}`) al final."
+     ],
+     "check": "stdout",
+     "xp": 25
+    },
+    {
+     "kind": "ex",
+     "runner": "ts",
+     "id": "fde-w14-e2",
+     "prompt": "Parsea los eventos SSE: cada bloque 'data: {json}' trae {type:'text', delta} o {type:'tool', name, input}. Imprime 'herramienta: <name> <input como JSON>' por cada llamada y al final 'respuesta: <texto armado con los delta>'. Ignora la línea 'data: [DONE]'.",
+     "starter": "const sse = `data: {\"type\":\"tool\",\"name\":\"ventas_por_ciudad\",\"input\":{\"ciudad\":\"Cuenca\"}}\n\ndata: {\"type\":\"text\",\"delta\":\"Cuenca vendió \"}\n\ndata: {\"type\":\"text\",\"delta\":\"3826 dólares.\"}\n\ndata: [DONE]\n\n`;\n",
+     "solution": "const sse = `data: {\"type\":\"tool\",\"name\":\"ventas_por_ciudad\",\"input\":{\"ciudad\":\"Cuenca\"}}\n\ndata: {\"type\":\"text\",\"delta\":\"Cuenca vendió \"}\n\ndata: {\"type\":\"text\",\"delta\":\"3826 dólares.\"}\n\ndata: [DONE]\n\n`;\n\nlet texto = \"\";\nfor (const bloque of sse.split(\"\\n\\n\")) {\n  const linea = bloque.trim();\n  if (!linea.startsWith(\"data: \")) continue;\n  const dato = linea.slice(6);\n  if (dato === \"[DONE]\") continue;\n  const evento = JSON.parse(dato);\n  if (evento.type === \"tool\") console.log(`herramienta: ${evento.name} ${JSON.stringify(evento.input)}`);\n  if (evento.type === \"text\") texto += evento.delta;\n}\nconsole.log(`respuesta: ${texto}`);",
+     "hints": [
+      "Los eventos están separados por una línea en blanco: split(\"\\n\\n\").",
+      "Quita el prefijo 'data: ' (6 caracteres), salta [DONE] y haz JSON.parse del resto.",
+      "Según evento.type: imprime la herramienta con JSON.stringify(evento.input) o acumula evento.delta."
+     ],
+     "check": "stdout",
+     "xp": 25
+    },
+    {
+     "kind": "quiz",
+     "runner": "none",
+     "id": "fde-w14-q1",
+     "prompt": "El agente llamó a ventas_por_ciudad antes de responder. ¿Por qué mostrar esa llamada en el chat del cliente?",
+     "options": [
+      "Porque el usuario ve de dónde sale la cifra y tú detectas rápido cuándo el agente usó la herramienta equivocada",
+      "Porque reduce el costo de tokens",
+      "Porque el modelo responde más rápido si la interfaz lo muestra",
+      "No conviene: siempre hay que ocultar las herramientas"
+     ],
+     "answer": 0,
+     "explain": "En un despliegue con cliente, la confianza se gana mostrando el razonamiento verificable: \"consulté ventas de Cuenca → 3826\". Además es tu primera herramienta de depuración en producción.",
+     "xp": 15
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "phase": "f2",
+   "theme": "MCP en TypeScript",
+   "learn": [
+    "SDK oficial de MCP para TypeScript",
+    "Diseño de herramientas",
+    "Autenticación básica"
+   ],
+   "deliverable": "Servidor MCP en TypeScript con 2 o 3 herramientas sobre datos propios",
+   "theory": [
+    "MCP habla JSON-RPC 2.0: cada mensaje tiene jsonrpc, id, method y params; la respuesta trae result o error con el mismo id.",
+    "tools/list devuelve las herramientas (name, description, inputSchema en JSON Schema); tools/call ejecuta una con sus arguments.",
+    "El SDK oficial (@modelcontextprotocol/sdk) hace esta plomería; entenderla te deja depurar cuando algo falla.",
+    "Valida los arguments contra el inputSchema antes de ejecutar: el cliente o el modelo pueden mandar cualquier cosa.",
+    "Servidor local por stdio: corre con los permisos de tu usuario. Servidor remoto por HTTP: necesita autenticación en cada petición."
+   ],
+   "items": [
+    {
+     "kind": "ex",
+     "runner": "ts",
+     "id": "fde-w15-e1",
+     "prompt": "Completa manejar(msg): 'tools/list' → result {tools: [...]} con name y description de cada herramienta; 'tools/call' → ejecuta la herramienta y retorna result {content: [{type:'text', text}]}; cualquier otro método → error {code: -32601, message: 'método no encontrado'}. Siempre con jsonrpc '2.0' y el mismo id.",
+     "starter": "type Herramienta = { name: string; description: string; run: (args: any) => string };\nconst HERRAMIENTAS: Herramienta[] = [\n  { name: \"stock\", description: \"Stock disponible por SKU\", run: a => String({ \"REF-01\": 12 }[a.sku as string] ?? 0) },\n  { name: \"precio\", description: \"Precio de lista por SKU\", run: a => String({ \"REF-01\": 899.99 }[a.sku as string] ?? \"sin precio\") },\n];\n\nfunction manejar(msg: { id: number; method: string; params?: any }) {\n  return {}; // completa\n}\n\nconst mensajes = [\n  { id: 1, method: \"tools/list\" },\n  { id: 2, method: \"tools/call\", params: { name: \"stock\", arguments: { sku: \"REF-01\" } } },\n  { id: 3, method: \"resources/list\" },\n];\nfor (const m of mensajes) console.log(JSON.stringify(manejar(m)));\n",
+     "solution": "type Herramienta = { name: string; description: string; run: (args: any) => string };\nconst HERRAMIENTAS: Herramienta[] = [\n  { name: \"stock\", description: \"Stock disponible por SKU\", run: a => String({ \"REF-01\": 12 }[a.sku as string] ?? 0) },\n  { name: \"precio\", description: \"Precio de lista por SKU\", run: a => String({ \"REF-01\": 899.99 }[a.sku as string] ?? \"sin precio\") },\n];\n\nfunction manejar(msg: { id: number; method: string; params?: any }) {\n  const base = { jsonrpc: \"2.0\", id: msg.id };\n  if (msg.method === \"tools/list\") {\n    return { ...base, result: { tools: HERRAMIENTAS.map(h => ({ name: h.name, description: h.description })) } };\n  }\n  if (msg.method === \"tools/call\") {\n    const h = HERRAMIENTAS.find(x => x.name === msg.params.name)!;\n    return { ...base, result: { content: [{ type: \"text\", text: h.run(msg.params.arguments) }] } };\n  }\n  return { ...base, error: { code: -32601, message: \"método no encontrado\" } };\n}\n\nconst mensajes = [\n  { id: 1, method: \"tools/list\" },\n  { id: 2, method: \"tools/call\", params: { name: \"stock\", arguments: { sku: \"REF-01\" } } },\n  { id: 3, method: \"resources/list\" },\n];\nfor (const m of mensajes) console.log(JSON.stringify(manejar(m)));",
+     "hints": [
+      "Arma una base { jsonrpc: \"2.0\", id: msg.id } y agrégale result o error según el método.",
+      "tools/list: HERRAMIENTAS.map(h => ({ name: h.name, description: h.description })). tools/call: busca por msg.params.name y ejecuta h.run(msg.params.arguments).",
+      "El caso por defecto: { ...base, error: { code: -32601, message: \"método no encontrado\" } }"
+     ],
+     "check": "stdout",
+     "xp": 25
+    },
+    {
+     "kind": "ex",
+     "runner": "ts",
+     "id": "fde-w15-e2",
+     "prompt": "Antes de ejecutar una herramienta, valida sus argumentos contra el esquema: completa validar(args, schema) que retorna la lista de errores ('falta <campo>' si un required no viene, '<campo> debe ser <tipo>' si el typeof no coincide). Imprime los errores de cada caso.",
+     "starter": "type Schema = { required: string[]; properties: Record<string, { type: \"string\" | \"number\" }> };\nconst schema: Schema = {\n  required: [\"sku\", \"cantidad\"],\n  properties: { sku: { type: \"string\" }, cantidad: { type: \"number\" } },\n};\n\nfunction validar(args: Record<string, unknown>, schema: Schema): string[] {\n  return []; // completa\n}\n\nconsole.log(validar({ sku: \"REF-01\", cantidad: 3 }, schema));\nconsole.log(validar({ sku: \"REF-01\" }, schema));\nconsole.log(validar({ sku: 7, cantidad: \"tres\" }, schema));\n",
+     "solution": "type Schema = { required: string[]; properties: Record<string, { type: \"string\" | \"number\" }> };\nconst schema: Schema = {\n  required: [\"sku\", \"cantidad\"],\n  properties: { sku: { type: \"string\" }, cantidad: { type: \"number\" } },\n};\n\nfunction validar(args: Record<string, unknown>, schema: Schema): string[] {\n  const errores: string[] = [];\n  for (const campo of schema.required) {\n    if (!(campo in args)) errores.push(`falta ${campo}`);\n  }\n  for (const [campo, def] of Object.entries(schema.properties)) {\n    if (campo in args && typeof args[campo] !== def.type) errores.push(`${campo} debe ser ${def.type}`);\n  }\n  return errores;\n}\n\nconsole.log(validar({ sku: \"REF-01\", cantidad: 3 }, schema));\nconsole.log(validar({ sku: \"REF-01\" }, schema));\nconsole.log(validar({ sku: 7, cantidad: \"tres\" }, schema));",
+     "hints": [
+      "Dos pasadas: primero los required, luego los tipos de los que sí vinieron.",
+      "campo in args comprueba presencia; typeof args[campo] !== def.type comprueba el tipo.",
+      "Recorre Object.entries(schema.properties) para la segunda pasada."
+     ],
+     "check": "stdout",
+     "xp": 25
+    },
+    {
+     "kind": "quiz",
+     "runner": "none",
+     "id": "fde-w15-q1",
+     "prompt": "Publicas tu servidor MCP por HTTP para que el equipo del cliente lo use. ¿Dónde se valida la autenticación?",
+     "options": [
+      "En el servidor, en cada petición (por ejemplo, un token Bearer o OAuth), antes de listar o ejecutar herramientas",
+      "En el cliente, ocultando la URL del servidor",
+      "En el modelo, con una instrucción en el prompt de sistema",
+      "No hace falta: MCP es de solo lectura"
+     ],
+     "answer": 0,
+     "explain": "Todo lo que llega por red es no confiable hasta que el servidor lo verifique. Y las herramientas que escriben datos necesitan además permisos por usuario.",
+     "xp": 15
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "phase": "f2",
+   "theme": "Consolidación",
+   "learn": [
+    "Autenticación de usuarios",
+    "Manejo de errores en la interfaz",
+    "Despliegue en Vercel"
+   ],
+   "deliverable": "La app del chat publicada con una URL pública",
+   "theory": [
+    "Autenticación (¿quién eres?) ≠ autorización (¿qué puedes hacer?). Ambas se resuelven en el servidor.",
+    "Un middleware revisa la petición antes de la ruta: si falta o no vale el token, responde 401 y la ruta nunca corre.",
+    "En la interfaz, cada llamada tiene tres estados: cargando, éxito y error. El usuario ve un mensaje claro; el detalle técnico va al log.",
+    "Vercel: cada push crea un despliegue de vista previa y main va a producción; las variables de entorno se configuran por ambiente en el panel, no en el repositorio.",
+    "Criterio de salida de la fase: una pantalla nueva que llame a un endpoint nuevo, sin tutorial, en una tarde."
+   ],
+   "items": [
+    {
+     "kind": "ex",
+     "runner": "ts",
+     "id": "fde-w16-e1",
+     "prompt": "Completa conAuth(handler): si el header Authorization no es 'Bearer <token válido>', responde 401 {\"error\":\"no autorizado\"} sin llamar al handler; si es válido, delega. El código de prueba imprime status y cuerpo.",
+     "starter": "const TOKENS_VALIDOS = new Set([\"tok_rene\", \"tok_cliente\"]);\ntype Handler = (req: Request) => Promise<Response>;\n\nconst ventas: Handler = async () => new Response(JSON.stringify({ total: 3826 }), { status: 200 });\n\nfunction conAuth(handler: Handler): Handler {\n  return handler; // completa\n}\n\nconst protegido = conAuth(ventas);\nfor (const auth of [\"Bearer tok_rene\", \"Bearer otro\", \"\"]) {\n  const res = await protegido(new Request(\"http://localhost/api/ventas\", { headers: auth ? { Authorization: auth } : {} }));\n  console.log(res.status, await res.text());\n}\n",
+     "solution": "const TOKENS_VALIDOS = new Set([\"tok_rene\", \"tok_cliente\"]);\ntype Handler = (req: Request) => Promise<Response>;\n\nconst ventas: Handler = async () => new Response(JSON.stringify({ total: 3826 }), { status: 200 });\n\nfunction conAuth(handler: Handler): Handler {\n  return async (req: Request) => {\n    const auth = req.headers.get(\"Authorization\") ?? \"\";\n    const token = auth.startsWith(\"Bearer \") ? auth.slice(7) : \"\";\n    if (!TOKENS_VALIDOS.has(token)) {\n      return new Response(JSON.stringify({ error: \"no autorizado\" }), { status: 401 });\n    }\n    return handler(req);\n  };\n}\n\nconst protegido = conAuth(ventas);\nfor (const auth of [\"Bearer tok_rene\", \"Bearer otro\", \"\"]) {\n  const res = await protegido(new Request(\"http://localhost/api/ventas\", { headers: auth ? { Authorization: auth } : {} }));\n  console.log(res.status, await res.text());\n}",
+     "hints": [
+      "conAuth recibe una función y retorna OTRA función que primero revisa y luego delega (un decorador).",
+      "req.headers.get(\"Authorization\") ?? \"\"; si empieza con \"Bearer \", el token es lo que sigue (slice(7)).",
+      "Si !TOKENS_VALIDOS.has(token) → 401; si no → return handler(req)."
+     ],
+     "check": "stdout",
+     "xp": 25
+    },
+    {
+     "kind": "quiz",
+     "runner": "none",
+     "id": "fde-w16-q1",
+     "prompt": "La llamada al agente falla con un timeout. ¿Qué debería ver el usuario en el chat?",
+     "options": [
+      "\"No pude obtener la respuesta, inténtalo de nuevo\" con un botón de reintento; el error técnico va al log con su traza",
+      "El stack trace completo, para que pueda reportarlo",
+      "Nada: la burbuja queda cargando indefinidamente",
+      "Una alerta del navegador con el código de estado"
+     ],
+     "answer": 0,
+     "explain": "Mensaje claro y accionable para el usuario; detalle técnico para ti. Mostrar el stack trace confunde al usuario y puede filtrar información interna.",
+     "xp": 15
+    },
+    {
+     "kind": "quiz",
+     "runner": "none",
+     "id": "fde-w16-q2",
+     "prompt": "Vas a publicar el chat en Vercel. ¿Dónde pones la URL y el token del agente de Python?",
+     "options": [
+      "En las variables de entorno del proyecto en Vercel, separadas por ambiente (Preview y Production)",
+      "En un archivo config.ts versionado",
+      "En el README para que el equipo las encuentre",
+      "En localStorage del navegador"
+     ],
+     "answer": 0,
+     "explain": "Cada ambiente tiene sus valores y ninguno vive en git. Así una vista previa no toca datos de producción.",
+     "xp": 15
+    },
+    {
+     "kind": "case",
+     "runner": "ts",
+     "id": "fde-w16-cs",
+     "prompt": "Implementa GET(req): agrupa VENTAS por producto sumando unidades, ordena de mayor a menor (empate: nombre alfabético) y devuelve los primeros n (por defecto 3). Si n no es un entero entre 1 y 10, responde 400 {\"error\":\"n inválido\"}. El código de prueba imprime status y cuerpo.",
+     "starter": "const VENTAS = [\n  { producto: \"Licuadora\", unidades: 10 }, { producto: \"Refrigeradora\", unidades: 3 },\n  { producto: \"Licuadora\", unidades: 6 }, { producto: \"Televisor 55\", unidades: 4 },\n  { producto: \"Refrigeradora\", unidades: 2 }, { producto: \"Ventilador\", unidades: 5 },\n];\n\nasync function GET(req: Request): Promise<Response> {\n  return new Response(\"completa\", { status: 500 });\n}\n\nfor (const q of [\"\", \"?n=2\", \"?n=0\", \"?n=abc\"]) {\n  const res = await GET(new Request(\"http://localhost/api/top-productos\" + q));\n  console.log(res.status, await res.text());\n}\n",
+     "solution": "const VENTAS = [\n  { producto: \"Licuadora\", unidades: 10 }, { producto: \"Refrigeradora\", unidades: 3 },\n  { producto: \"Licuadora\", unidades: 6 }, { producto: \"Televisor 55\", unidades: 4 },\n  { producto: \"Refrigeradora\", unidades: 2 }, { producto: \"Ventilador\", unidades: 5 },\n];\n\nasync function GET(req: Request): Promise<Response> {\n  const n = Number(new URL(req.url).searchParams.get(\"n\") ?? 3);\n  if (!Number.isInteger(n) || n < 1 || n > 10) {\n    return new Response(JSON.stringify({ error: \"n inválido\" }), { status: 400 });\n  }\n  const totales = new Map<string, number>();\n  for (const v of VENTAS) totales.set(v.producto, (totales.get(v.producto) ?? 0) + v.unidades);\n  const top = [...totales]\n    .map(([producto, unidades]) => ({ producto, unidades }))\n    .sort((a, b) => b.unidades - a.unidades || a.producto.localeCompare(b.producto))\n    .slice(0, n);\n  return new Response(JSON.stringify(top), { status: 200 });\n}\n\nfor (const q of [\"\", \"?n=2\", \"?n=0\", \"?n=abc\"]) {\n  const res = await GET(new Request(\"http://localhost/api/top-productos\" + q));\n  console.log(res.status, await res.text());\n}",
+     "hints": [
+      "Tres pasos: validar n, agrupar con un Map y ordenar.",
+      "Number(searchParams.get(\"n\") ?? 3) y Number.isInteger(n) para validar; Number(\"abc\") es NaN.",
+      "sort((a, b) => b.unidades - a.unidades || a.producto.localeCompare(b.producto)).slice(0, n)"
+     ],
+     "check": "stdout",
+     "xp": 60,
+     "title": "Endpoint nuevo en una tarde",
+     "context": "El cliente pide en la reunión del lunes una pantalla de \"productos más vendidos\". Tú haces la parte de servidor: GET /api/top-productos?n=3."
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "phase": "f3",
+   "theme": "Postgres y RAG",
+   "learn": [
+    "Postgres y pgvector",
+    "Embeddings y fragmentación de documentos",
+    "Búsqueda híbrida"
+   ],
+   "deliverable": "Sistema RAG que responde sobre un conjunto de manuales o políticas, citando el fragmento usado",
+   "theory": [
+    "RAG = recuperar fragmentos relevantes de tus documentos y dárselos al modelo como contexto, para que responda con tus datos y cite la fuente.",
+    "Fragmentación: documentos largos se parten en trozos con solapamiento, para no cortar una idea justo en el borde.",
+    "Un embedding convierte texto en un vector; textos parecidos quedan cerca. La similitud coseno mide ese \"cerca\".",
+    "pgvector guarda los vectores en Postgres: ORDER BY embedding <=> $1 LIMIT 5 trae los más cercanos; un índice HNSW lo hace rápido.",
+    "Búsqueda híbrida: combina coincidencia de palabras (nombres, códigos, SKUs exactos) con similitud semántica. Ninguna de las dos gana sola."
+   ],
+   "items": [
+    {
+     "kind": "ex",
+     "runner": "python",
+     "id": "fde-w17-e1",
+     "prompt": "Completa fragmentar(texto, tam, solape): parte el texto en palabras y arma fragmentos de tam palabras, avanzando tam - solape cada vez, hasta cubrir el final. Imprime cada fragmento como 'i: texto'.",
+     "starter": "texto = 'la garantía cubre defectos de fábrica por doce meses y no cubre daños por mal uso'\n\ndef fragmentar(texto, tam, solape):\n    pass\n\nfor i, f in enumerate(fragmentar(texto, 6, 2)):\n    print(f'{i}: {f}')\n",
+     "solution": "texto = 'la garantía cubre defectos de fábrica por doce meses y no cubre daños por mal uso'\n\ndef fragmentar(texto, tam, solape):\n    palabras = texto.split()\n    paso = tam - solape\n    fragmentos = []\n    for inicio in range(0, len(palabras), paso):\n        fragmentos.append(' '.join(palabras[inicio:inicio + tam]))\n        if inicio + tam >= len(palabras):\n            break\n    return fragmentos\n\nfor i, f in enumerate(fragmentar(texto, 6, 2)):\n    print(f'{i}: {f}')",
+     "hints": [
+      "El solape hace que las últimas palabras de un fragmento sean las primeras del siguiente.",
+      "range(0, len(palabras), tam - solape) da los inicios; corta cuando inicio + tam alcanza el final.",
+      "fragmentos.append(' '.join(palabras[inicio:inicio + tam])); if inicio + tam >= len(palabras): break"
+     ],
+     "check": "stdout",
+     "xp": 25
+    },
+    {
+     "kind": "ex",
+     "runner": "python",
+     "id": "fde-w17-e2",
+     "prompt": "Completa coseno(a, b) y recupera los 2 fragmentos más parecidos a la consulta. Imprime 'id: similitud' con 3 decimales, de mayor a menor.",
+     "starter": "import math\n\n# embeddings de juguete (los reales tienen cientos de dimensiones)\nfragmentos = {\n    'devoluciones#0': [0.9, 0.1, 0.0],\n    'garantia#0': [0.1, 0.9, 0.2],\n    'garantia#1': [0.2, 0.7, 0.6],\n    'envios#0': [0.0, 0.2, 0.9],\n}\nconsulta = [0.1, 0.8, 0.4]  # \"¿la garantía cubre daños por voltaje?\"\n\ndef coseno(a, b):\n    pass\n",
+     "solution": "import math\n\n# embeddings de juguete (los reales tienen cientos de dimensiones)\nfragmentos = {\n    'devoluciones#0': [0.9, 0.1, 0.0],\n    'garantia#0': [0.1, 0.9, 0.2],\n    'garantia#1': [0.2, 0.7, 0.6],\n    'envios#0': [0.0, 0.2, 0.9],\n}\nconsulta = [0.1, 0.8, 0.4]  # \"¿la garantía cubre daños por voltaje?\"\n\ndef coseno(a, b):\n    punto = sum(x * y for x, y in zip(a, b))\n    return punto / (math.sqrt(sum(x * x for x in a)) * math.sqrt(sum(y * y for y in b)))\n\nranking = sorted(fragmentos, key=lambda f: coseno(fragmentos[f], consulta), reverse=True)\nfor f in ranking[:2]:\n    print(f'{f}: {coseno(fragmentos[f], consulta):.3f}')",
+     "hints": [
+      "coseno = producto punto / (norma de a × norma de b).",
+      "punto = sum(x * y for x, y in zip(a, b)); norma = math.sqrt(sum(x * x for x in a)).",
+      "sorted(fragmentos, key=lambda f: coseno(fragmentos[f], consulta), reverse=True)[:2]"
+     ],
+     "check": "stdout",
+     "xp": 25
+    },
+    {
+     "kind": "ex",
+     "runner": "python",
+     "id": "fde-w17-e3",
+     "prompt": "Búsqueda híbrida: puntaje = ALFA × semántico + (1 − ALFA) × palabras, donde palabras = fracción de términos de la consulta presentes en el fragmento. Imprime 'id: puntaje' (3 decimales) de mayor a menor.",
+     "starter": "ALFA = 0.5\nconsulta = 'garantía REF-01'\nfragmentos = {\n    'garantia#0': {'texto': 'la garantía cubre defectos de fábrica', 'semantico': 0.82},\n    'ficha#REF-01': {'texto': 'REF-01 refrigeradora 420 litros garantía extendida', 'semantico': 0.55},\n    'envios#0': {'texto': 'los envíos a provincia tardan 72 horas', 'semantico': 0.20},\n}\n",
+     "solution": "ALFA = 0.5\nconsulta = 'garantía REF-01'\nfragmentos = {\n    'garantia#0': {'texto': 'la garantía cubre defectos de fábrica', 'semantico': 0.82},\n    'ficha#REF-01': {'texto': 'REF-01 refrigeradora 420 litros garantía extendida', 'semantico': 0.55},\n    'envios#0': {'texto': 'los envíos a provincia tardan 72 horas', 'semantico': 0.20},\n}\nterminos = consulta.lower().split()\n\ndef puntaje(f):\n    palabras = f['texto'].lower().split()\n    lexico = sum(t in palabras for t in terminos) / len(terminos)\n    return ALFA * f['semantico'] + (1 - ALFA) * lexico\n\nfor fid in sorted(fragmentos, key=lambda k: puntaje(fragmentos[k]), reverse=True):\n    print(f'{fid}: {puntaje(fragmentos[fid]):.3f}')",
+     "hints": [
+      "La parte léxica premia coincidencias exactas como un código de producto, que los embeddings suelen diluir.",
+      "lexico = sum(t in palabras for t in terminos) / len(terminos), con todo en minúsculas.",
+      "Ordena con sorted(..., key=lambda k: puntaje(fragmentos[k]), reverse=True)."
+     ],
+     "check": "stdout",
+     "xp": 25
+    },
+    {
+     "kind": "quiz",
+     "runner": "none",
+     "id": "fde-w17-q1",
+     "prompt": "En Postgres con pgvector, ¿qué hace esta consulta?",
+     "options": [
+      "Trae los 3 fragmentos con menor distancia coseno al embedding de la pregunta, es decir, los más parecidos",
+      "Trae los 3 fragmentos más distintos a la pregunta",
+      "Compara textos con LIKE",
+      "Crea un índice vectorial"
+     ],
+     "answer": 0,
+     "explain": "<=> es la distancia coseno (0 = idéntico); ordenar ascendente trae los más cercanos. Con miles de filas, un índice HNSW evita comparar contra todas.",
+     "xp": 15,
+     "code": "SELECT id, contenido\nFROM fragmentos\nORDER BY embedding <=> $1\nLIMIT 3;",
+     "lang": "sql"
+    },
+    {
+     "kind": "case",
+     "runner": "python",
+     "id": "fde-w17-cs",
+     "prompt": "Fragmenta cada documento por oraciones (separadas por '. '), elige el fragmento con más palabras en común con la pregunta (en minúsculas, sin signos ¿?.,) y imprime 'Fuente: <doc>#<n>' y en otra línea el fragmento.",
+     "starter": "docs = {\n    'politica-devoluciones': 'Las devoluciones se aceptan dentro de 30 días con factura. Los productos de línea blanca requieren inspección técnica antes del reembolso.',\n    'politica-garantia': 'La garantía cubre defectos de fábrica por 12 meses. No cubre daños por mal uso ni variaciones de voltaje.',\n}\npregunta = '¿La garantía cubre variaciones de voltaje?'\n",
+     "solution": "docs = {\n    'politica-devoluciones': 'Las devoluciones se aceptan dentro de 30 días con factura. Los productos de línea blanca requieren inspección técnica antes del reembolso.',\n    'politica-garantia': 'La garantía cubre defectos de fábrica por 12 meses. No cubre daños por mal uso ni variaciones de voltaje.',\n}\npregunta = '¿La garantía cubre variaciones de voltaje?'\n\ndef limpiar(t):\n    for s in '¿?.,':\n        t = t.replace(s, '')\n    return set(t.lower().split())\n\ncandidatos = []\nfor doc, texto in docs.items():\n    for n, frag in enumerate(texto.split('. ')):\n        candidatos.append((len(limpiar(frag) & limpiar(pregunta)), doc, n, frag))\nmejor = max(candidatos, key=lambda c: c[0])\nprint(f'Fuente: {mejor[1]}#{mejor[2]}')\nprint(mejor[3])",
+     "hints": [
+      "Primero arma todos los fragmentos con su (doc, n); luego puntúa cada uno.",
+      "Una función limpiar que quite signos y devuelva un set de palabras; la coincidencia es len(a & b).",
+      "max(candidatos, key=lambda c: c[0]) e imprime la fuente y el fragmento."
+     ],
+     "check": "stdout",
+     "xp": 60,
+     "title": "Respuesta citando la fuente",
+     "context": "El cliente no acepta respuestas sin fuente: cada respuesta del sistema RAG debe indicar de qué política y fragmento salió."
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "phase": "f3",
+   "theme": "SQL ajeno y multidialecto",
+   "learn": [
+    "Leer esquemas desconocidos",
+    "Diferencias entre Postgres, Snowflake y BigQuery",
+    "Consultas de texto a SQL"
+   ],
+   "deliverable": "El agente de la semana 5 trabajando sobre una base pública que no diseñaste, con sus evals actualizadas",
+   "theory": [
+    "En un cliente nadie te explica el esquema: lo descubres. Primero el catálogo (information_schema o sqlite_master), luego SELECT * ... LIMIT 5 de cada tabla.",
+    "Los nombres crípticos (tb_fac, val_tot, est_fac) esconden reglas de negocio: pregunta qué significa cada código antes de sumar.",
+    "Mismo concepto, distinto dialecto: truncar fechas es date_trunc('month', f) en Postgres y Snowflake, y DATE_TRUNC(f, MONTH) en BigQuery.",
+    "Comillas de identificadores: \"tabla\" en Postgres y Snowflake, `proyecto.dataset.tabla` en BigQuery.",
+    "Texto a SQL: el modelo escribe la consulta, pero tu código valida tablas permitidas, agrega LIMIT y la ejecuta con un usuario de solo lectura."
+   ],
+   "items": [
+    {
+     "kind": "ex",
+     "runner": "sql",
+     "id": "fde-w18-e1",
+     "prompt": "Llegas a una base que no diseñaste. Lista las tablas que existen (columna: name), en orden alfabético.",
+     "starter": "SELECT name\nFROM sqlite_master\n",
+     "solution": "SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name;",
+     "hints": [
+      "sqlite_master es el catálogo de SQLite; en Postgres sería information_schema.tables.",
+      "Filtra los objetos de tipo tabla.",
+      "WHERE type = 'table' ORDER BY name"
+     ],
+     "check": "sqlresult",
+     "xp": 25,
+     "setup": "CREATE TABLE tb_cli (cod_cli TEXT PRIMARY KEY, nom_cli TEXT, cod_zon TEXT);\nINSERT INTO tb_cli VALUES ('C01','Comercial Andina','Z1'),('C02','Ferretería El Sol','Z2'),('C03','Distribuidora Austro','Z1');\nCREATE TABLE tb_zon (cod_zon TEXT PRIMARY KEY, des_zon TEXT);\nINSERT INTO tb_zon VALUES ('Z1','Sierra Sur'),('Z2','Costa');\nCREATE TABLE tb_fac (num_fac INTEGER PRIMARY KEY, cod_cli TEXT, fec_emi TEXT, val_tot REAL, est_fac TEXT);\nINSERT INTO tb_fac VALUES (1001,'C01','2026-10-02',1200.0,'A'),(1002,'C02','2026-10-05',850.5,'A'),(1003,'C01','2026-10-20',430.0,'N'),\n (1004,'C03','2026-11-03',2210.0,'A'),(1005,'C02','2026-11-15',300.0,'A'),(1006,'C01','2026-11-28',990.0,'A');"
+    },
+    {
+     "kind": "ex",
+     "runner": "sql",
+     "id": "fde-w18-e2",
+     "prompt": "El cliente te explicó que est_fac = 'N' son facturas anuladas. Total facturado válido por zona (columnas: zona, total), de mayor a menor.",
+     "starter": "SELECT z.des_zon AS zona,\n",
+     "solution": "SELECT z.des_zon AS zona, SUM(f.val_tot) AS total FROM tb_fac f INNER JOIN tb_cli c ON c.cod_cli = f.cod_cli INNER JOIN tb_zon z ON z.cod_zon = c.cod_zon WHERE f.est_fac <> 'N' GROUP BY z.des_zon ORDER BY total DESC;",
+     "hints": [
+      "Factura → cliente → zona: dos JOINs siguiendo los cod_.",
+      "INNER JOIN tb_cli c ON c.cod_cli = f.cod_cli INNER JOIN tb_zon z ON z.cod_zon = c.cod_zon",
+      "WHERE f.est_fac <> 'N' GROUP BY z.des_zon ORDER BY total DESC"
+     ],
+     "check": "sqlresult",
+     "xp": 25,
+     "setup": "CREATE TABLE tb_cli (cod_cli TEXT PRIMARY KEY, nom_cli TEXT, cod_zon TEXT);\nINSERT INTO tb_cli VALUES ('C01','Comercial Andina','Z1'),('C02','Ferretería El Sol','Z2'),('C03','Distribuidora Austro','Z1');\nCREATE TABLE tb_zon (cod_zon TEXT PRIMARY KEY, des_zon TEXT);\nINSERT INTO tb_zon VALUES ('Z1','Sierra Sur'),('Z2','Costa');\nCREATE TABLE tb_fac (num_fac INTEGER PRIMARY KEY, cod_cli TEXT, fec_emi TEXT, val_tot REAL, est_fac TEXT);\nINSERT INTO tb_fac VALUES (1001,'C01','2026-10-02',1200.0,'A'),(1002,'C02','2026-10-05',850.5,'A'),(1003,'C01','2026-10-20',430.0,'N'),\n (1004,'C03','2026-11-03',2210.0,'A'),(1005,'C02','2026-11-15',300.0,'A'),(1006,'C01','2026-11-28',990.0,'A');"
+    },
+    {
+     "kind": "ex",
+     "runner": "sql",
+     "id": "fde-w18-e3",
+     "prompt": "Total facturado válido por mes (columnas: mes, total), en orden cronológico. En SQLite, el mes se obtiene con strftime('%Y-%m', fecha).",
+     "starter": "SELECT strftime('%Y-%m', fec_emi) AS mes,\n",
+     "solution": "SELECT strftime('%Y-%m', fec_emi) AS mes, SUM(val_tot) AS total FROM tb_fac WHERE est_fac <> 'N' GROUP BY mes ORDER BY mes;",
+     "hints": [
+      "Es el date_trunc de Postgres, versión SQLite.",
+      "SUM(val_tot) AS total ... WHERE est_fac <> 'N'",
+      "GROUP BY mes ORDER BY mes"
+     ],
+     "check": "sqlresult",
+     "xp": 25,
+     "setup": "CREATE TABLE tb_cli (cod_cli TEXT PRIMARY KEY, nom_cli TEXT, cod_zon TEXT);\nINSERT INTO tb_cli VALUES ('C01','Comercial Andina','Z1'),('C02','Ferretería El Sol','Z2'),('C03','Distribuidora Austro','Z1');\nCREATE TABLE tb_zon (cod_zon TEXT PRIMARY KEY, des_zon TEXT);\nINSERT INTO tb_zon VALUES ('Z1','Sierra Sur'),('Z2','Costa');\nCREATE TABLE tb_fac (num_fac INTEGER PRIMARY KEY, cod_cli TEXT, fec_emi TEXT, val_tot REAL, est_fac TEXT);\nINSERT INTO tb_fac VALUES (1001,'C01','2026-10-02',1200.0,'A'),(1002,'C02','2026-10-05',850.5,'A'),(1003,'C01','2026-10-20',430.0,'N'),\n (1004,'C03','2026-11-03',2210.0,'A'),(1005,'C02','2026-11-15',300.0,'A'),(1006,'C01','2026-11-28',990.0,'A');"
+    },
+    {
+     "kind": "quiz",
+     "runner": "none",
+     "id": "fde-w18-q1",
+     "prompt": "¿Cuál de estas líneas es BigQuery?",
+     "options": [
+      "DATE_TRUNC(fec_emi, MONTH)",
+      "date_trunc('month', fec_emi)",
+      "strftime('%Y-%m', fec_emi)",
+      "TRUNC(fec_emi, 'MM')"
+     ],
+     "answer": 0,
+     "explain": "BigQuery pone la fecha primero y la parte como palabra clave. Postgres y Snowflake usan date_trunc('month', f); SQLite usa strftime; TRUNC(f, 'MM') es Oracle.",
+     "xp": 15
+    },
+    {
+     "kind": "ex",
+     "runner": "python",
+     "id": "fde-w18-e4",
+     "prompt": "Guardarraíl de texto a SQL: completa tablas_usadas(sql) que devuelve, en orden alfabético, las tablas que aparecen después de FROM o JOIN; y valida(sql) que retorna 'ok' si todas están en PERMITIDAS o 'tabla no permitida: <nombre>' con la primera que no lo esté (orden alfabético).",
+     "starter": "import re\n\nPERMITIDAS = {'tb_fac', 'tb_cli', 'tb_zon'}\n\ndef tablas_usadas(sql):\n    pass\n\ndef valida(sql):\n    pass\n\nprint(valida('SELECT * FROM tb_fac f JOIN tb_cli c ON c.cod_cli = f.cod_cli'))\nprint(valida('SELECT * FROM tb_fac JOIN tb_usuarios u ON u.id = 1'))\n",
+     "solution": "import re\n\nPERMITIDAS = {'tb_fac', 'tb_cli', 'tb_zon'}\n\ndef tablas_usadas(sql):\n    return sorted(set(re.findall(r'(?:FROM|JOIN)\\s+(\\w+)', sql, flags=re.IGNORECASE)))\n\ndef valida(sql):\n    for t in tablas_usadas(sql):\n        if t not in PERMITIDAS:\n            return f'tabla no permitida: {t}'\n    return 'ok'\n\nprint(valida('SELECT * FROM tb_fac f JOIN tb_cli c ON c.cod_cli = f.cod_cli'))\nprint(valida('SELECT * FROM tb_fac JOIN tb_usuarios u ON u.id = 1'))",
+     "hints": [
+      "Una expresión regular captura la palabra que sigue a FROM o JOIN.",
+      "re.findall(r'(?:FROM|JOIN)\\s+(\\w+)', sql, flags=re.IGNORECASE) y luego sorted(set(...)).",
+      "En valida, recorre las tablas y retorna el error ante la primera que no esté en PERMITIDAS."
+     ],
+     "check": "stdout",
+     "xp": 25
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "phase": "f3",
+   "theme": "Contenedores",
+   "learn": [
+    "Dockerfile e imágenes livianas",
+    "Docker Compose en YAML"
+   ],
+   "deliverable": "Todo el sistema (API Python, Postgres, app Next.js) levanta con docker compose up",
+   "theory": [
+    "Una imagen es una receta congelada (Dockerfile); un contenedor es esa receta corriendo. \"Funciona en mi máquina\" deja de ser excusa.",
+    "Cada instrucción del Dockerfile es una capa cacheada: copia primero el lockfile e instala dependencias, y después el código, para no reinstalar todo en cada cambio.",
+    "Imágenes livianas: bases slim o alpine, builds multi-etapa y un .dockerignore que excluya .git, .venv y node_modules.",
+    "En Docker Compose cada servicio se alcanza por su nombre: la API se conecta a postgres://db:5432, no a localhost.",
+    "YAML: la indentación es la sintaxis (solo espacios), y algunos valores sin comillas cambian de tipo; ante la duda, entre comillas."
+   ],
+   "items": [
+    {
+     "kind": "quiz",
+     "runner": "none",
+     "id": "fde-w19-q1",
+     "prompt": "¿Cuál Dockerfile reconstruye más rápido cuando solo cambias código en app/?",
+     "options": [
+      "El B: el lockfile se copia e instala antes, así esa capa queda en caché",
+      "El A: copiar todo de una vez es más eficiente",
+      "Son iguales: Docker siempre reinstala las dependencias",
+      "Ninguno: hay que usar --no-cache"
+     ],
+     "answer": 0,
+     "explain": "Docker reutiliza capas hasta la primera que cambia. En A, cualquier cambio de código invalida el COPY . y obliga a reinstalar; en B, la instalación queda en caché mientras no cambie el lockfile.",
+     "xp": 15,
+     "code": "# A\nFROM python:3.12-slim\nWORKDIR /app\nCOPY . .\nRUN pip install uv && uv sync --frozen\n\n# B\nFROM python:3.12-slim\nWORKDIR /app\nRUN pip install uv\nCOPY pyproject.toml uv.lock ./\nRUN uv sync --frozen\nCOPY app/ ./app/",
+     "lang": "dockerfile"
+    },
+    {
+     "kind": "quiz",
+     "runner": "none",
+     "id": "fde-w19-q2",
+     "prompt": "Con este compose, ¿qué DATABASE_URL debe usar la API?",
+     "options": [
+      "postgresql://app:secreto@db:5432/ventas",
+      "postgresql://app:secreto@localhost:5432/ventas",
+      "postgresql://app:secreto@127.0.0.1:5433/ventas",
+      "postgresql://app:secreto@postgres:5432/ventas"
+     ],
+     "answer": 0,
+     "explain": "Dentro de la red de Compose, el hostname es el nombre del servicio (db), y el puerto es el interno del contenedor (5432). El 5433 del lado izquierdo es solo para conectarte desde tu máquina.",
+     "xp": 15,
+     "code": "services:\n  db:\n    image: pgvector/pgvector:pg16\n    environment:\n      POSTGRES_USER: app\n      POSTGRES_PASSWORD: secreto\n      POSTGRES_DB: ventas\n    ports:\n      - \"5433:5432\"\n  api:\n    build: ./api\n    depends_on:\n      - db",
+     "lang": "yaml"
+    },
+    {
+     "kind": "quiz",
+     "runner": "none",
+     "id": "fde-w19-q3",
+     "prompt": "¿Por qué este YAML no hace lo que parece?",
+     "options": [
+      "La indentación de web no coincide con la de api: YAML lo interpreta como otra estructura o falla al parsear",
+      "YAML no admite listas",
+      "Falta un punto y coma al final de cada línea",
+      "build debe ir entre comillas"
+     ],
+     "answer": 0,
+     "explain": "En YAML la indentación es la sintaxis: los hermanos deben estar exactamente al mismo nivel y solo con espacios (nunca tabs).",
+     "xp": 15,
+     "code": "services:\n  api:\n    build: ./api\n   web:\n    build: ./web",
+     "lang": "yaml"
+    },
+    {
+     "kind": "ex",
+     "runner": "python",
+     "id": "fde-w19-e1",
+     "prompt": "depends_on define el orden de arranque. Completa orden_arranque(servicios): retorna una lista donde cada servicio aparece después de todas sus dependencias (orden topológico; ante varias opciones, la primera alfabéticamente). Imprime la lista.",
+     "starter": "servicios = {\n    'web': ['api'],\n    'api': ['db', 'cache'],\n    'worker': ['db'],\n    'db': [],\n    'cache': [],\n}\n\ndef orden_arranque(servicios):\n    pass\n\nprint(orden_arranque(servicios))\n",
+     "solution": "servicios = {\n    'web': ['api'],\n    'api': ['db', 'cache'],\n    'worker': ['db'],\n    'db': [],\n    'cache': [],\n}\n\ndef orden_arranque(servicios):\n    orden = []\n    pendientes = dict(servicios)\n    while pendientes:\n        listos = sorted(s for s, deps in pendientes.items() if all(d in orden for d in deps))\n        siguiente = listos[0]\n        orden.append(siguiente)\n        del pendientes[siguiente]\n    return orden\n\nprint(orden_arranque(servicios))",
+     "hints": [
+      "En cada paso, un servicio está listo si todas sus dependencias ya arrancaron.",
+      "Mientras queden pendientes: calcula los listos, ordénalos y arranca el primero.",
+      "listos = sorted(s for s, deps in pendientes.items() if all(d in orden for d in deps))"
+     ],
+     "check": "stdout",
+     "xp": 25
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "phase": "f3",
+   "theme": "CI/CD y nube",
+   "learn": [
+    "GitHub Actions en YAML",
+    "Despliegue del backend en un servicio administrado",
+    "Introducción a Terraform (HCL)"
+   ],
+   "deliverable": "Pipeline que corre tests y evals y despliega en cada push a main",
+   "theory": [
+    "CI: en cada push, una máquina limpia instala, corre tests y evals. CD: si todo pasa en main, despliega solo.",
+    "Un workflow de GitHub Actions es YAML: on (cuándo), jobs (qué), steps (cómo); needs ordena los jobs.",
+    "Los secretos se guardan en el repositorio (Settings → Secrets) y se leen con ${{ secrets.NOMBRE }}; nunca se imprimen en el log.",
+    "Las evals en CI son tu red ante cambios de prompt o de modelo: si la tasa de acierto baja del umbral, el despliegue se detiene.",
+    "Terraform (HCL) describe infraestructura como código: plan muestra qué cambiaría y apply lo ejecuta; el estado registra lo que existe."
+   ],
+   "items": [
+    {
+     "kind": "quiz",
+     "runner": "none",
+     "id": "fde-w20-q1",
+     "prompt": "¿Cuándo se despliega con este workflow?",
+     "options": [
+      "En cada push a main, y solo si el job pruebas terminó bien",
+      "En cada push a cualquier rama",
+      "En cada pull request, aunque fallen las pruebas",
+      "Solo cuando alguien lo ejecuta a mano"
+     ],
+     "answer": 0,
+     "explain": "on.push.branches limita a main y needs: pruebas hace que desplegar espere a que pruebas termine con éxito. Si las evals fallan, no hay despliegue.",
+     "xp": 15,
+     "code": "on:\n  push:\n    branches: [main]\njobs:\n  pruebas:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: uv sync && uv run pytest && uv run python evals/correr.py\n  desplegar:\n    needs: pruebas\n    runs-on: ubuntu-latest\n    steps:\n      - run: ./desplegar.sh\n        env:\n          API_TOKEN: ${{ secrets.API_TOKEN }}",
+     "lang": "yaml"
+    },
+    {
+     "kind": "quiz",
+     "runner": "none",
+     "id": "fde-w20-q2",
+     "prompt": "Cambiaste el tamaño de la base de datos en tu archivo .tf. ¿Qué hace terraform plan?",
+     "options": [
+      "Muestra qué recursos se crearían, modificarían o destruirían, sin tocar nada",
+      "Aplica el cambio en la nube",
+      "Borra el estado y empieza de cero",
+      "Valida solo la sintaxis HCL"
+     ],
+     "answer": 0,
+     "explain": "plan compara tu código con el estado real y muestra la diferencia; apply la ejecuta. Revisar el plan en el pull request es la práctica estándar.",
+     "xp": 15,
+     "code": "resource \"aws_db_instance\" \"ventas\" {\n  engine         = \"postgres\"\n  instance_class = \"db.t4g.small\"   # antes: db.t4g.micro\n}",
+     "lang": "hcl"
+    },
+    {
+     "kind": "ex",
+     "runner": "python",
+     "id": "fde-w20-e1",
+     "prompt": "Compuerta de evals en CI: completa decidir(actual, anterior). Falla si la tasa de acierto actual es menor a UMBRAL o si algún caso crítico que pasaba ahora falla. Imprime 'PASS' o 'FAIL' seguido de los motivos, uno por línea con '- '.",
+     "starter": "UMBRAL = 0.80\nCRITICOS = {'c01', 'c04'}\n\nanterior = {'c01': True, 'c02': True, 'c03': False, 'c04': True, 'c05': True}\nactual   = {'c01': True, 'c02': True, 'c03': True, 'c04': False, 'c05': False}\n\ndef decidir(actual, anterior):\n    motivos = []\n    # completa\n    return motivos\n\nmotivos = decidir(actual, anterior)\nprint('FAIL' if motivos else 'PASS')\nfor m in motivos:\n    print('-', m)\n",
+     "solution": "UMBRAL = 0.80\nCRITICOS = {'c01', 'c04'}\n\nanterior = {'c01': True, 'c02': True, 'c03': False, 'c04': True, 'c05': True}\nactual   = {'c01': True, 'c02': True, 'c03': True, 'c04': False, 'c05': False}\n\ndef decidir(actual, anterior):\n    motivos = []\n    tasa = sum(actual.values()) / len(actual)\n    if tasa < UMBRAL:\n        motivos.append(f'acierto {tasa:.0%} bajo el umbral {UMBRAL:.0%}')\n    for c in sorted(CRITICOS):\n        if anterior.get(c) and not actual.get(c):\n            motivos.append(f'regresión en caso crítico {c}')\n    return motivos\n\nmotivos = decidir(actual, anterior)\nprint('FAIL' if motivos else 'PASS')\nfor m in motivos:\n    print('-', m)",
+     "hints": [
+      "Dos reglas independientes: la tasa global y las regresiones en casos críticos.",
+      "tasa = sum(actual.values()) / len(actual); formatea con :.0% para mostrar porcentaje. Motivos: 'acierto 60% bajo el umbral 80%'.",
+      "Para cada crítico (en orden): si antes pasaba y ahora no → 'regresión en caso crítico c04'."
+     ],
+     "check": "stdout",
+     "xp": 25
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "phase": "f4",
+   "theme": "Descubrimiento y diseño",
+   "learn": [
+    "Brief del cliente con métricas de éxito",
+    "Leer una API Spring Boot: Maven, controladores, DTOs, anotaciones"
+   ],
+   "deliverable": "Brief de una página y diagrama de arquitectura; API Java levantada en local como \"sistema heredado\"",
+   "theory": [
+    "Un brief de una página: problema del cliente, usuarios, alcance (qué sí y qué no), métricas de éxito, riesgos y supuestos.",
+    "Una métrica de éxito es medible, tiene línea base y meta: \"bajar de 2 días a 2 horas el tiempo de respuesta a consultas de inventario\".",
+    "Spring Boot: el pom.xml (Maven) declara dependencias; un @RestController agrupa endpoints; @GetMapping/@PostMapping mapean rutas.",
+    "@PathVariable toma un trozo de la URL ({id}); @RequestBody convierte el JSON entrante en un objeto Java.",
+    "Los DTOs (record PedidoDTO(...)) definen la forma del JSON que entra y sale: léelos primero, son el contrato de la API."
+   ],
+   "items": [
+    {
+     "kind": "quiz",
+     "runner": "none",
+     "id": "fde-w21-q1",
+     "prompt": "¿Cuál es la mejor métrica de éxito para el brief del cliente de retail?",
+     "options": [
+      "Reducir de 48 h a menos de 4 h el tiempo para responder una consulta de stock entre tiendas, medido en los tickets de soporte durante 4 semanas",
+      "Que el agente sea rápido y preciso",
+      "Implementar un agente con RAG, MCP y Next.js",
+      "Lograr 100% de satisfacción de los usuarios"
+     ],
+     "answer": 0,
+     "explain": "Tiene línea base, meta, fuente de medición y ventana de tiempo. Las otras son deseos (\"rápido\"), entregables técnicos o metas imposibles de verificar.",
+     "xp": 15
+    },
+    {
+     "kind": "quiz",
+     "runner": "none",
+     "id": "fde-w21-q2",
+     "prompt": "¿Qué petición HTTP atiende este método del sistema heredado?",
+     "options": [
+      "GET /api/pedidos/{id}, por ejemplo GET /api/pedidos/1042",
+      "POST /pedidos con el id en el cuerpo",
+      "GET /api/pedidos?id=1042",
+      "GET /PedidoController/obtener"
+     ],
+     "answer": 0,
+     "explain": "@RequestMapping de la clase fija el prefijo /api/pedidos; @GetMapping(\"/{id}\") agrega el segmento variable, que @PathVariable entrega como parámetro.",
+     "xp": 15,
+     "code": "@RestController\n@RequestMapping(\"/api/pedidos\")\npublic class PedidoController {\n\n    @GetMapping(\"/{id}\")\n    public PedidoDTO obtener(@PathVariable Long id) {\n        return servicio.buscar(id);\n    }\n}",
+     "lang": "java"
+    },
+    {
+     "kind": "quiz",
+     "runner": "none",
+     "id": "fde-w21-q3",
+     "prompt": "¿Qué JSON devuelve la API cuando responde con este DTO?",
+     "options": [
+      "{\"id\": 1042, \"cliente\": \"C01\", \"cantidad\": 3, \"estado\": \"PENDIENTE\"}",
+      "{\"PedidoDTO\": {\"id\": 1042}}",
+      "[1042, \"C01\", 3, \"PENDIENTE\"]",
+      "Un XML con la etiqueta <PedidoDTO>"
+     ],
+     "answer": 0,
+     "explain": "Spring serializa cada componente del record como un campo JSON con su mismo nombre; el enum viaja como texto. Este es el contrato que tu herramienta del agente debe respetar.",
+     "xp": 15,
+     "code": "public record PedidoDTO(Long id, String cliente, int cantidad, EstadoPedido estado) {}\n\npublic enum EstadoPedido { PENDIENTE, DESPACHADO, ANULADO }",
+     "lang": "java"
+    },
+    {
+     "kind": "quiz",
+     "runner": "none",
+     "id": "fde-w21-q4",
+     "prompt": "Necesitas saber qué versión de Spring Boot y qué driver de base de datos usa el sistema heredado. ¿Dónde miras?",
+     "options": [
+      "En el pom.xml: <parent> trae la versión de Spring Boot y <dependencies> los drivers",
+      "En el README, que siempre está actualizado",
+      "En application.properties",
+      "En la carpeta target/"
+     ],
+     "answer": 0,
+     "explain": "pom.xml es el pyproject.toml de Maven. application.properties tiene la configuración (URLs, puertos) y target/ es salida de compilación.",
+     "xp": 15
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "phase": "f4",
+   "theme": "Integración",
+   "learn": [
+    "Conectar el agente al sistema heredado por su API",
+    "Leer una API mínima en ASP.NET: .csproj, controladores, atributos",
+    "Interpretar stack traces de Java y C#"
+   ],
+   "deliverable": "Agente que consulta y actualiza datos del sistema heredado mediante herramientas",
+   "theory": [
+    "Integrar = traducir: el sistema heredado habla su idioma (codArt, stkDisp, fechas dd/mm/aaaa); tu herramienta lo convierte a un esquema limpio y estable.",
+    "ASP.NET: [Route(\"api/[controller]\")] usa el nombre de la clase sin \"Controller\"; [HttpGet(\"{id}\")] agrega el segmento; el .csproj es su pyproject.toml.",
+    "Un stack trace se lee buscando la primera línea de TU código (o el último \"Caused by\" en Java): ahí está la causa, no en las líneas del framework.",
+    "Herramientas que escriben datos: valida permisos y límites ANTES de llamar al sistema heredado, y registra quién pidió qué.",
+    "Idempotencia: si la llamada falla a la mitad y reintentas, no debe duplicar el movimiento (usa una clave de idempotencia)."
+   ],
+   "items": [
+    {
+     "kind": "quiz",
+     "runner": "none",
+     "id": "fde-w22-q1",
+     "prompt": "¿En qué URL responde este endpoint ASP.NET?",
+     "options": [
+      "GET /api/inventario/REF-01",
+      "GET /api/InventarioController/REF-01",
+      "GET /inventario?sku=REF-01",
+      "GET /api/[controller]/REF-01"
+     ],
+     "answer": 0,
+     "explain": "[controller] se reemplaza por el nombre de la clase sin el sufijo Controller; el enrutamiento no distingue mayúsculas. [HttpGet(\"{sku}\")] agrega el segmento.",
+     "xp": 15,
+     "code": "[ApiController]\n[Route(\"api/[controller]\")]\npublic class InventarioController : ControllerBase\n{\n    [HttpGet(\"{sku}\")]\n    public ActionResult<StockDto> Obtener(string sku) => _repo.Buscar(sku);\n}",
+     "lang": "csharp"
+    },
+    {
+     "kind": "quiz",
+     "runner": "none",
+     "id": "fde-w22-q2",
+     "prompt": "Tu agente recibió un 500 del sistema heredado y este es el log. ¿Cuál es la causa raíz?",
+     "options": [
+      "Un NullPointerException en PedidoService.calcularTotal (línea 57): un pedido sin lista de items",
+      "Un problema de Tomcat, porque aparece primero",
+      "Un error de Spring en DispatcherServlet",
+      "La base de datos está caída"
+     ],
+     "answer": 0,
+     "explain": "Las primeras líneas son el envoltorio del framework. El último \"Caused by\" y la primera línea con el paquete de la app (com.cliente...) señalan dónde falla: ahí le preguntas al equipo del cliente si un pedido puede venir sin items.",
+     "xp": 15,
+     "code": "jakarta.servlet.ServletException: Request processing failed\n    at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)\n    at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:197)\nCaused by: java.lang.NullPointerException: Cannot invoke \"java.util.List.size()\" because \"items\" is null\n    at com.cliente.pedidos.PedidoService.calcularTotal(PedidoService.java:57)\n    at com.cliente.pedidos.PedidoController.obtener(PedidoController.java:31)",
+     "lang": "texto"
+    },
+    {
+     "kind": "ex",
+     "runner": "python",
+     "id": "fde-w22-e1",
+     "prompt": "Traduce la respuesta del sistema heredado al esquema limpio de tu herramienta: {'sku', 'nombre', 'stock_total' (int), 'por_bodega' (dict código → cantidad), 'actualizado' (fecha ISO aaaa-mm-dd)}. Imprime el dict.",
+     "starter": "respuesta_legacy = {\n    'codArt': 'REF-01', 'desArt': 'Refrigeradora 420L', 'stkDisp': '12',\n    'bodegas': [{'codBod': 'CUE', 'cant': 8}, {'codBod': 'UIO', 'cant': 4}],\n    'fecAct': '28/11/2026',\n}\n",
+     "solution": "respuesta_legacy = {\n    'codArt': 'REF-01', 'desArt': 'Refrigeradora 420L', 'stkDisp': '12',\n    'bodegas': [{'codBod': 'CUE', 'cant': 8}, {'codBod': 'UIO', 'cant': 4}],\n    'fecAct': '28/11/2026',\n}\n\ndef traducir(r):\n    d, m, a = r['fecAct'].split('/')\n    return {\n        'sku': r['codArt'],\n        'nombre': r['desArt'],\n        'stock_total': int(r['stkDisp']),\n        'por_bodega': {b['codBod']: b['cant'] for b in r['bodegas']},\n        'actualizado': f'{a}-{m}-{d}',\n    }\n\nprint(traducir(respuesta_legacy))",
+     "hints": [
+      "Campo por campo: renombra, convierte tipos (stkDisp viene como texto) y reordena la fecha.",
+      "Una comprensión de diccionario para las bodegas: {b['codBod']: b['cant'] for b in r['bodegas']}.",
+      "d, m, a = r['fecAct'].split('/') y luego f'{a}-{m}-{d}'."
+     ],
+     "check": "stdout",
+     "xp": 25
+    },
+    {
+     "kind": "ex",
+     "runner": "python",
+     "id": "fde-w22-e2",
+     "prompt": "Herramienta de escritura con guardarraíles: completa ajustar_stock(usuario, sku, delta). Reglas, en este orden: el rol debe estar en PUEDEN_AJUSTAR ('sin permiso'), |delta| <= LIMITE ('excede el límite'), el stock no puede quedar negativo ('stock insuficiente'). Si todo pasa, aplica el ajuste y retorna {'ok': True, 'stock': nuevo}; si no, {'ok': False, 'error': motivo}.",
+     "starter": "STOCK = {'REF-01': 12}\nPUEDEN_AJUSTAR = {'bodeguero', 'supervisor'}\nLIMITE = 20\n\ndef ajustar_stock(usuario, sku, delta):\n    pass\n\nprint(ajustar_stock({'nombre': 'Ana', 'rol': 'vendedor'}, 'REF-01', -2))\nprint(ajustar_stock({'nombre': 'Luis', 'rol': 'bodeguero'}, 'REF-01', -50))\nprint(ajustar_stock({'nombre': 'Luis', 'rol': 'bodeguero'}, 'REF-01', -15))\nprint(ajustar_stock({'nombre': 'Marta', 'rol': 'supervisor'}, 'REF-01', -5))\n",
+     "solution": "STOCK = {'REF-01': 12}\nPUEDEN_AJUSTAR = {'bodeguero', 'supervisor'}\nLIMITE = 20\n\ndef ajustar_stock(usuario, sku, delta):\n    if usuario['rol'] not in PUEDEN_AJUSTAR:\n        return {'ok': False, 'error': 'sin permiso'}\n    if abs(delta) > LIMITE:\n        return {'ok': False, 'error': 'excede el límite'}\n    nuevo = STOCK[sku] + delta\n    if nuevo < 0:\n        return {'ok': False, 'error': 'stock insuficiente'}\n    STOCK[sku] = nuevo\n    return {'ok': True, 'stock': nuevo}\n\nprint(ajustar_stock({'nombre': 'Ana', 'rol': 'vendedor'}, 'REF-01', -2))\nprint(ajustar_stock({'nombre': 'Luis', 'rol': 'bodeguero'}, 'REF-01', -50))\nprint(ajustar_stock({'nombre': 'Luis', 'rol': 'bodeguero'}, 'REF-01', -15))\nprint(ajustar_stock({'nombre': 'Marta', 'rol': 'supervisor'}, 'REF-01', -5))",
+     "hints": [
+      "Valida todo antes de tocar STOCK: si una regla falla, nada cambia.",
+      "Tres if con return temprano, en el orden pedido; abs(delta) para el límite.",
+      "nuevo = STOCK[sku] + delta; si nuevo < 0 → 'stock insuficiente'; si no, guarda y retorna {'ok': True, 'stock': nuevo}."
+     ],
+     "check": "stdout",
+     "xp": 25
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "phase": "f4",
+   "theme": "Producción",
+   "learn": [
+    "Evals con casos del dominio, trazas",
+    "Costo por consulta",
+    "Permisos de herramientas y manejo de secretos"
+   ],
+   "deliverable": "Tablero simple de calidad y costo del agente, y lista de riesgos con su mitigación",
+   "theory": [
+    "Un tablero mínimo de producción: tasa de acierto (evals del dominio), costo por consulta, latencia (mediana y p95) y volumen.",
+    "Promedios engañan con la latencia: la mediana dice la experiencia típica; el p95, la de los usuarios que más esperan.",
+    "Los logs y trazas nunca deben contener secretos ni datos personales en claro: enmascara antes de registrar.",
+    "Mínimo privilegio: cada herramienta con los permisos justos; las que escriben datos, con confirmación o límites.",
+    "Lista de riesgos: probabilidad × impacto para priorizar, y para cada uno, una mitigación concreta con responsable."
+   ],
+   "items": [
+    {
+     "kind": "ex",
+     "runner": "python",
+     "id": "fde-w23-e1",
+     "prompt": "Arma el resumen del tablero: imprime 'Acierto: X%' (sin decimales), 'Costo/consulta: $Y' (4 decimales, promedio), 'Latencia mediana: Z ms' y 'Consulta más cara: <id>'.",
+     "starter": "trazas = [\n    {'id': 'q1', 'tokens_in': 3200, 'tokens_out': 400, 'latencia_ms': 2100, 'correcta': True},\n    {'id': 'q2', 'tokens_in': 5100, 'tokens_out': 650, 'latencia_ms': 3900, 'correcta': True},\n    {'id': 'q3', 'tokens_in': 2800, 'tokens_out': 300, 'latencia_ms': 1700, 'correcta': False},\n    {'id': 'q4', 'tokens_in': 4000, 'tokens_out': 500, 'latencia_ms': 2600, 'correcta': True},\n    {'id': 'q5', 'tokens_in': 9000, 'tokens_out': 900, 'latencia_ms': 6200, 'correcta': True},\n]\nPRECIO_IN, PRECIO_OUT = 3.00, 15.00  # USD por millón de tokens\n",
+     "solution": "trazas = [\n    {'id': 'q1', 'tokens_in': 3200, 'tokens_out': 400, 'latencia_ms': 2100, 'correcta': True},\n    {'id': 'q2', 'tokens_in': 5100, 'tokens_out': 650, 'latencia_ms': 3900, 'correcta': True},\n    {'id': 'q3', 'tokens_in': 2800, 'tokens_out': 300, 'latencia_ms': 1700, 'correcta': False},\n    {'id': 'q4', 'tokens_in': 4000, 'tokens_out': 500, 'latencia_ms': 2600, 'correcta': True},\n    {'id': 'q5', 'tokens_in': 9000, 'tokens_out': 900, 'latencia_ms': 6200, 'correcta': True},\n]\nPRECIO_IN, PRECIO_OUT = 3.00, 15.00  # USD por millón de tokens\n\nimport statistics\n\ndef costo(t):\n    return t['tokens_in'] / 1e6 * PRECIO_IN + t['tokens_out'] / 1e6 * PRECIO_OUT\n\nacierto = sum(t['correcta'] for t in trazas) / len(trazas)\nprint(f'Acierto: {acierto * 100:.0f}%')\nprint(f'Costo/consulta: ${sum(costo(t) for t in trazas) / len(trazas):.4f}')\nprint(f\"Latencia mediana: {statistics.median(t['latencia_ms'] for t in trazas)} ms\")\nprint(f\"Consulta más cara: {max(trazas, key=costo)['id']}\")",
+     "hints": [
+      "Cuatro métricas, cada una en una línea; el costo es el de la semana 4.",
+      "statistics.median sobre las latencias; max(trazas, key=costo) para la más cara.",
+      "Formatos: :.0f para el porcentaje y :.4f para el costo."
+     ],
+     "check": "stdout",
+     "xp": 25
+    },
+    {
+     "kind": "ex",
+     "runner": "python",
+     "id": "fde-w23-e2",
+     "prompt": "Antes de guardar una traza, enmascara secretos y correos: completa enmascarar(texto) para reemplazar claves con forma 'sk-' + 8 o más caracteres alfanuméricos por 'sk-***' y correos por '***@<dominio>'. Imprime cada línea enmascarada.",
+     "starter": "import re\n\nlineas = [\n    'llamando al proveedor con key sk-a1B2c3D4e5F6g7',\n    'usuario rene@establish.com pidió stock de REF-01',\n    'reintento 2 para ana.perez@cliente.com.ec',\n]\n\ndef enmascarar(texto):\n    pass\n\nfor l in lineas:\n    print(enmascarar(l))\n",
+     "solution": "import re\n\nlineas = [\n    'llamando al proveedor con key sk-a1B2c3D4e5F6g7',\n    'usuario rene@establish.com pidió stock de REF-01',\n    'reintento 2 para ana.perez@cliente.com.ec',\n]\n\ndef enmascarar(texto):\n    texto = re.sub(r'sk-[A-Za-z0-9]{8,}', 'sk-***', texto)\n    return re.sub(r'[\\w.+-]+@([\\w-]+(?:\\.[\\w-]+)+)', r'***@\\1', texto)\n\nfor l in lineas:\n    print(enmascarar(l))",
+     "hints": [
+      "Dos re.sub encadenados: primero las claves, luego los correos.",
+      "Clave: r'sk-[A-Za-z0-9]{8,}'. Correo: captura el dominio con un grupo y reutilízalo con \\1 en el reemplazo.",
+      "re.sub(r'[\\w.+-]+@([\\w-]+(?:\\.[\\w-]+)+)', r'***@\\1', texto)"
+     ],
+     "check": "stdout",
+     "xp": 25
+    },
+    {
+     "kind": "quiz",
+     "runner": "none",
+     "id": "fde-w23-q1",
+     "prompt": "El agente tiene las herramientas consultar_stock y ajustar_stock. ¿Qué configuración de permisos es la correcta para el piloto?",
+     "options": [
+      "consultar_stock para todos; ajustar_stock solo para roles autorizados, con límite por operación y registro de quién lo pidió",
+      "Las dos para todos, porque el modelo sabe cuándo usarlas",
+      "Ninguna herramienta de escritura, nunca",
+      "Las dos con la cuenta de administrador del sistema heredado, para evitar errores de permisos"
+     ],
+     "answer": 0,
+     "explain": "Mínimo privilegio: leer es de bajo riesgo; escribir se limita por rol, monto y trazabilidad. Usar la cuenta de administrador convierte cualquier error del modelo en un incidente.",
+     "xp": 15
+    },
+    {
+     "kind": "case",
+     "runner": "python",
+     "id": "fde-w23-cs",
+     "prompt": "Calcula severidad = probabilidad × impacto e imprime los 3 riesgos más severos como 'N. riesgo (severidad) → mitigación', ordenados de mayor a menor severidad (empate: orden original).",
+     "starter": "riesgos = [\n    ('El sistema heredado cambia su API sin aviso', 3, 4, 'Contrato de la API en tests de integración diarios'),\n    ('El agente responde con datos desactualizados', 4, 3, 'Mostrar fecha de actualización en cada respuesta'),\n    ('Fuga de la API key del LLM', 2, 5, 'Secretos en el gestor del cliente y rotación trimestral'),\n    ('Costo mensual mayor al presupuesto', 3, 3, 'Alerta de costo diario y caché de consultas repetidas'),\n    ('Un usuario ajusta stock sin autorización', 2, 4, 'Permisos por rol y límite por operación'),\n]\n",
+     "solution": "riesgos = [\n    ('El sistema heredado cambia su API sin aviso', 3, 4, 'Contrato de la API en tests de integración diarios'),\n    ('El agente responde con datos desactualizados', 4, 3, 'Mostrar fecha de actualización en cada respuesta'),\n    ('Fuga de la API key del LLM', 2, 5, 'Secretos en el gestor del cliente y rotación trimestral'),\n    ('Costo mensual mayor al presupuesto', 3, 3, 'Alerta de costo diario y caché de consultas repetidas'),\n    ('Un usuario ajusta stock sin autorización', 2, 4, 'Permisos por rol y límite por operación'),\n]\ntop = sorted(riesgos, key=lambda r: r[1] * r[2], reverse=True)[:3]\nfor n, (riesgo, p, i, mitigacion) in enumerate(top, 1):\n    print(f'{n}. {riesgo} ({p * i}) → {mitigacion}')",
+     "hints": [
+      "sorted es estable: con reverse=True los empates conservan el orden original.",
+      "key=lambda r: r[1] * r[2] y toma los 3 primeros.",
+      "for n, (riesgo, p, i, mitigacion) in enumerate(top, 1): print(f'{n}. {riesgo} ({p * i}) → {mitigacion}')"
+     ],
+     "check": "stdout",
+     "xp": 60,
+     "title": "Lista de riesgos priorizada",
+     "context": "En la reunión de cierre el gerente pregunta \"¿qué puede salir mal?\". Tienes la lista de riesgos con probabilidad e impacto (1 a 5)."
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "phase": "f4",
+   "theme": "Entrega",
+   "learn": [
+    "Contar el proyecto a una audiencia no técnica"
+   ],
+   "deliverable": "Demo grabada de 5 minutos y README como caso de estudio: problema, solución, métricas y decisiones",
+   "theory": [
+    "A una audiencia no técnica se le cuenta en orden de negocio: problema → impacto → solución → resultado medido → siguiente paso. La arquitectura va al final o en el anexo.",
+    "Una cifra con su comparación vale más que diez adjetivos: \"de 48 h a 3 h\" en vez de \"mucho más rápido\".",
+    "Demo de 5 minutos: un solo flujo real de punta a punta, ensayado, con datos creíbles y un plan B grabado.",
+    "README como caso de estudio: problema, solución, métricas, decisiones (y por qué), limitaciones conocidas y cómo correrlo.",
+    "Nombrar las limitaciones genera confianza: \"falla en preguntas con fechas relativas; mitigación: …\" es lo que un cliente espera de un FDE."
+   ],
+   "items": [
+    {
+     "kind": "quiz",
+     "runner": "none",
+     "id": "fde-w24-q1",
+     "prompt": "¿Con qué frase abres la demo para el gerente de operaciones del cliente?",
+     "options": [
+      "\"Hoy responder si hay stock en otra tienda toma 2 días; con el agente, 3 horas. Les muestro una consulta real.\"",
+      "\"Construimos un agente con RAG sobre pgvector, MCP y Next.js con streaming.\"",
+      "\"Antes de empezar, les explico cómo funcionan los modelos de lenguaje.\"",
+      "\"Esto todavía tiene algunos errores, pero la idea es la siguiente.\""
+     ],
+     "answer": 0,
+     "explain": "Empieza por su problema y por el resultado medido; la tecnología interesa después, si preguntan. Las limitaciones se presentan con su mitigación, no como disculpa inicial.",
+     "xp": 15
+    },
+    {
+     "kind": "quiz",
+     "runner": "none",
+     "id": "fde-w24-q2",
+     "prompt": "¿Qué estructura de README convierte el repositorio en un caso de estudio para el portafolio?",
+     "options": [
+      "Problema → solución → métricas (antes/después) → decisiones y alternativas descartadas → limitaciones → cómo correrlo en 15 minutos",
+      "Lista de tecnologías usadas → capturas de pantalla",
+      "Solo las instrucciones de instalación",
+      "La transcripción completa de las conversaciones con el asistente de IA"
+     ],
+     "answer": 0,
+     "explain": "Quien revisa un portafolio de FDE busca criterio: qué problema resolviste, cómo lo mediste y por qué decidiste lo que decidiste.",
+     "xp": 15
+    },
+    {
+     "kind": "ex",
+     "runner": "python",
+     "id": "fde-w24-e1",
+     "prompt": "Genera las líneas de impacto para la diapositiva de resultados: para cada métrica imprime '<nombre>: <antes> → <después> <unidad> (<mejora>)', donde mejora es el cambio porcentual sin decimales con signo (por ejemplo −94%). Usa el signo menos '−' (U+2212) para reducciones.",
+     "starter": "metricas = [\n    ('Tiempo de respuesta', 48, 3, 'h'),\n    ('Consultas resueltas sin escalar', 35, 78, '%'),\n    ('Costo por consulta', 4.20, 0.03, 'USD'),\n]\n",
+     "solution": "metricas = [\n    ('Tiempo de respuesta', 48, 3, 'h'),\n    ('Consultas resueltas sin escalar', 35, 78, '%'),\n    ('Costo por consulta', 4.20, 0.03, 'USD'),\n]\nfor nombre, antes, despues, unidad in metricas:\n    cambio = (despues - antes) / antes * 100\n    signo = '+' if cambio >= 0 else '−'\n    print(f'{nombre}: {antes} → {despues} {unidad} ({signo}{abs(cambio):.0f}%)')",
+     "hints": [
+      "Cambio porcentual = (después − antes) / antes × 100.",
+      "Elige el signo aparte ('+' o '−') y formatea el valor absoluto con :.0f.",
+      "print(f'{nombre}: {antes} → {despues} {unidad} ({signo}{abs(cambio):.0f}%)')"
+     ],
+     "check": "stdout",
+     "xp": 25
+    }
+   ]
+  }
+ ],
+ "cInterlude": {
+  "sessions": [
+   [
+    "C mínimo",
+    "Compilar con gcc, tipos, punteros, struct, malloc y free. Ejercicio: un struct Producto con nombre y precio."
+   ],
+   [
+    "Estilo procedural",
+    "Datos y funciones viven separados: un arreglo de productos y funciones como aplicar_descuento(Producto *p, double pct). Observa que cualquier parte del programa puede cambiar p->precio sin control."
+   ],
+   [
+    "Encapsulación a mano",
+    "Declarar un tipo opaco en el .h y definir el struct solo en el .c, con funciones de acceso. La privacidad aparece como regla de módulos, no como palabra clave."
+   ],
+   [
+    "Polimorfismo a mano",
+    "Un struct Herramienta con un puntero a función ejecutar. El bucle del agente llama h->ejecutar(h, entrada) sin saber qué herramienta es: una vtable construida a mano."
+   ],
+   [
+    "El mismo agente en Python y TypeScript",
+    "Clases con Protocol en Python e interface más class en TypeScript; compara qué escribe ahora el lenguaje por ti."
+   ]
+  ],
+  "table": [
+   [
+    "Agrupar datos",
+    "struct",
+    "Clase y sus atributos"
+   ],
+   [
+    "Funciones sobre los datos",
+    "Función que recibe el puntero al struct como primer argumento",
+    "Método; self o this es ese mismo puntero"
+   ],
+   [
+    "Ocultar el estado",
+    "Tipo opaco y archivos .h / .c",
+    "Campos privados (#campo en TypeScript, convención _campo en Python)"
+   ],
+   [
+    "Polimorfismo",
+    "Punteros a función y vtable propia",
+    "Métodos sobrescritos, interfaces y protocolos"
+   ],
+   [
+    "Memoria",
+    "malloc y free manuales",
+    "Recolector de basura"
+   ]
+  ],
+  "takeaway": "El código de un FDE mezcla ambos estilos: funciones simples para transformar datos y clases donde hay estado o varias implementaciones de una misma interfaz."
+ }
+}
