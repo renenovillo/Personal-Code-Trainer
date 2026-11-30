@@ -1,4 +1,10 @@
-import React, { useState, useEffect, useCallback, useMemo } from "react";
+import React, { useState, useEffect, useCallback, useMemo, Suspense, lazy } from "react";
+import { runTs, parseTsVars } from "./fde/tsRunner.js";
+import { emptyFde, TS_LANG } from "./fde/shared.js";
+import FDE_SUMMARY from "./fde/summary.json";
+
+// La Ruta FDE (contenido + UI) se carga bajo demanda, en su propio chunk.
+const FdeRoute = lazy(() => import("./fde/FdeRoute.jsx"));
 
 /* ============================================================
    CODEGYM v3 · Práctica deliberada de SQL y Python
@@ -414,10 +420,14 @@ function getPyodide() {
 async function runPython(code) {
   const py = await getPyodide();
   await py.runPythonAsync("import sys, io\nsys.stdout = io.StringIO()\nsys.stderr = sys.stdout");
+  // Cada ejecución en un espacio de nombres limpio: así lo que definió la solución
+  // (o un intento anterior) no hace pasar un código incompleto.
+  const ns = py.globals.get("dict")();
   try {
-    await py.runPythonAsync(code);
+    await py.runPythonAsync(code, { globals: ns });
     return { ok: true, out: py.runPython("sys.stdout.getvalue()") };
   } catch (e) { return { ok: false, out: String(e.message || e) }; }
+  finally { ns.destroy(); }
 }
 let sqlPromise = null;
 function getSql() {
@@ -474,13 +484,20 @@ function parsePyVars(starter) {
 }
 
 // ---------- PERSISTENCIA ----------
-const emptyProgress = () => ({ xp: 0, streak: 0, lastDay: null, done: {}, xpLog: {}, badges: [] });
+const emptyProgress = () => ({ xp: 0, streak: 0, lastDay: null, done: {}, xpLog: {}, badges: [], fde: emptyFde() });
 async function loadProgress() {
   try { const r = await window.storage.get("codegym-progress-v1"); return r ? { ...emptyProgress(), ...JSON.parse(r.value) } : emptyProgress(); }
   catch { return emptyProgress(); }
 }
 async function saveProgress(p) { try { await window.storage.set("codegym-progress-v1", JSON.stringify(p)); } catch {} }
 const todayStr = () => new Date().toISOString().slice(0, 10);
+function viewFromHash() {
+  const h = window.location.hash.replace(/^#\/?/, "");
+  const m = h.match(/^fde\/semana-(\d+)$/);
+  if (m) return { page: "fde-week", n: Number(m[1]) };
+  if (h === "fde") return { page: "fde" };
+  return { page: "home" };
+}
 
 // ---------- BADGES ----------
 const BADGES = [
@@ -492,6 +509,10 @@ const BADGES = [
   { id: "case1", name: "Consultor", desc: "Resuelve un caso de estudio", test: p => Object.keys(p.done).some(k => k.startsWith("case:")) },
   { id: "adv1", name: "Conceptual", desc: "Resuelve un ejercicio avanzado", test: p => Object.keys(p.done).some(k => /-(a\d)-/.test(k)) },
   { id: "ex25", name: "Maratonista", desc: "25 ejercicios resueltos", test: p => Object.keys(p.done).length >= 25 },
+  { id: "fde-d1", name: "Entregable #1", desc: "Registra tu primer entregable de la Ruta FDE", test: p => Object.keys(p.fde?.deliverables || {}).length >= 1 },
+  { id: "fde-ts", name: "Políglota", desc: "Resuelve un ejercicio de TypeScript", test: p => !!p.fde?.langs?.ts },
+  { id: "fde-f1", name: "Python de producción", desc: "Entrega las 6 semanas de la Fase 1 FDE", test: p => [1, 2, 3, 4, 5, 6].every(n => p.fde?.deliverables?.[n]) },
+  { id: "fde-all", name: "Forward Deployed", desc: "Entrega las 24 semanas de la Ruta FDE", test: p => Object.keys(p.fde?.deliverables || {}).length >= 24 },
 ];
 
 // ---------- UI TOKENS ----------
@@ -519,9 +540,10 @@ function XPToast({ toast }) {
 function SchemaPanel({ lang, ex }) {
   const [open, setOpen] = useState(true);
   const sqlTables = useMemo(() => lang.runner === "sql" ? parseSqlSchema(ex.setup) : [], [lang, ex]);
-  const pyVars = useMemo(() => lang.runner === "python" ? parsePyVars(ex.starter) : [], [lang, ex]);
+  const pyVars = useMemo(() => lang.runner === "python" ? parsePyVars(ex.starter) : lang.runner === "ts" ? parseTsVars(ex.starter) : [], [lang, ex]);
+  if (!["sql", "python", "ts"].includes(lang.runner)) return null;
   if (lang.runner === "sql" && !sqlTables.length) return null;
-  if (lang.runner === "python" && !pyVars.length) return null;
+  if (lang.runner !== "sql" && !pyVars.length) return null;
   return (
     <div style={{ border: `1px solid ${ui.line}`, borderRadius: 10, background: "#F7F9FB", marginBottom: 10 }}>
       <button onClick={() => setOpen(!open)} style={{ width: "100%", textAlign: "left", background: "transparent", border: "none", padding: "8px 12px", cursor: "pointer", fontWeight: 800, fontSize: 11.5, letterSpacing: 1, textTransform: "uppercase", color: ui.sub, display: "flex", alignItems: "center", gap: 8 }}>
@@ -541,7 +563,7 @@ function SchemaPanel({ lang, ex }) {
               ))}
             </div>
           ))}
-          {lang.runner === "python" && (
+          {lang.runner !== "sql" && (
             <div style={{ fontFamily: ui.mono, fontSize: 12.5, background: ui.card, border: `1px solid ${ui.line}`, borderRadius: 8, padding: "8px 12px", width: "100%", boxSizing: "border-box" }}>
               {pyVars.map(v => (
                 <div key={v.name} style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
@@ -612,11 +634,12 @@ function ExerciseCard({ exercise, lang, kind, progress, onSolved }) {
 
   const run = async (validate) => {
     setStatus("running"); setResult(null);
-    if (lang.runner === "python") {
-      const r = await runPython(code);
+    if (lang.runner === "python" || lang.runner === "ts") {
+      const exec = lang.runner === "ts" ? runTs : runPython;
+      const r = await exec(code);
       if (!r.ok) { setResult({ ok: false, text: r.out }); setStatus("fail"); return; }
       if (!validate) { setResult({ ok: true, text: r.out || "(sin salida)" }); setStatus(done ? "done" : "idle"); return; }
-      const sol = await runPython(exercise.solution);
+      const sol = await exec(exercise.solution);
       const pass = r.out.trim() === sol.out.trim();
       setResult({ ok: pass, text: pass ? "✔ Salida correcta:\n" + r.out : "✘ Tu salida:\n" + (r.out || "(vacía)") + "\nSalida esperada:\n" + sol.out });
       if (pass) { setStatus("done"); if (!done) onSolved(key, exercise.xp || 20); } else setStatus("fail");
@@ -687,7 +710,7 @@ function CheatSheetDrawer({ lang, onClose }) {
 export default function App() {
   const [progress, setProgress] = useState(emptyProgress());
   const [loaded, setLoaded] = useState(false);
-  const [view, setView] = useState({ page: "home" });
+  const [view, setView] = useState(viewFromHash);
   const [toast, setToast] = useState(null);
   const [cheatLang, setCheatLang] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -705,25 +728,40 @@ export default function App() {
   }, []);
 
   const persist = useCallback(p => { setProgress({ ...p }); saveProgress(p); }, []);
+
+  // Enlaces compartibles para la Ruta FDE (#/fde, #/fde/semana-5) y scroll arriba al cambiar de página.
+  useEffect(() => {
+    const h = view.page === "fde" ? "#/fde" : view.page === "fde-week" ? `#/fde/semana-${view.n}` : "";
+    if (h !== window.location.hash) window.history.replaceState(null, "", h || window.location.pathname + window.location.search);
+    window.scrollTo(0, 0);
+  }, [view]);
+  useEffect(() => {
+    const onHash = () => setView(viewFromHash());
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
   const showToast = msg => { setToast(msg); setTimeout(() => setToast(null), 2200); };
   const toggle = k => setOpenKeys(o => ({ ...o, [k]: !o[k] }));
 
-  const onSolved = (key, xp) => {
-    const p = { ...progress };
+  // Registra un avance: copia el progreso, aplica el cambio, suma XP/racha si corresponde,
+  // evalúa insignias y guarda. Lo usan los ejercicios y la Ruta FDE (entregables, revisiones).
+  const award = (mutate, xp, msg) => {
     const t = todayStr();
-    if (p.lastDay !== t) {
+    const p = { ...progress, done: { ...progress.done }, xpLog: { ...progress.xpLog }, badges: [...progress.badges], fde: { ...emptyFde(), ...(progress.fde || {}) } };
+    if (xp > 0 && p.lastDay !== t) {
       const diff = p.lastDay ? Math.round((new Date(t) - new Date(p.lastDay)) / 86400000) : null;
       p.streak = diff === 1 ? p.streak + 1 : 1;
       p.lastDay = t;
     }
-    p.done[key] = t;
-    p.xp += xp;
-    p.xpLog[t] = (p.xpLog[t] || 0) + xp;
+    mutate(p);
+    if (xp > 0) { p.xp += xp; p.xpLog[t] = (p.xpLog[t] || 0) + xp; }
     const newBadges = BADGES.filter(b => !p.badges.includes(b.id) && b.test(p)).map(b => b.id);
     p.badges = [...p.badges, ...newBadges];
     persist(p);
-    showToast(`+${xp} XP 🔥 racha ${p.streak}` + (newBadges.length ? " · 🏅 insignia nueva" : ""));
+    const text = [msg, xp > 0 ? `+${xp} XP 🔥 racha ${p.streak}` : null].filter(Boolean).join(" · ") + (newBadges.length ? " · 🏅 insignia nueva" : "");
+    if (text) showToast(text);
   };
+  const onSolved = (key, xp) => award(p => { p.done[key] = todayStr(); }, xp);
 
   if (!loaded) return <div style={{ fontFamily: ui.sans, padding: 40, color: ui.sub }}>Cargando tu progreso…</div>;
 
@@ -732,7 +770,12 @@ export default function App() {
   const lessonKeys = les => [...les.exercises.map(e => "ex:" + e.id), ...(les.caseStudy ? ["case:" + les.caseStudy.id] : [])];
   const allExKeys = l => l.modules.flatMap(m => m.lessons.flatMap(lessonKeys));
   const totalEx = CONTENT.languages.flatMap(allExKeys).length;
-  const doneCount = Object.keys(progress.done).length;
+  const coreKeys = CONTENT.languages.flatMap(allExKeys);
+  const doneCount = coreKeys.filter(k => progress.done[k]).length;
+  const fdeDone = Object.keys(progress.done).filter(k => /^(ex|case|quiz):fde-/.test(k)).length;
+  const fdeDelivered = Object.keys(progress.fde?.deliverables || {}).length;
+  const kit = { ui, btn, Chevron, ExerciseCard, award, todayStr, setCheatLang,
+    langs: { python: CONTENT.languages.find(l => l.id === "python"), sql: CONTENT.languages.find(l => l.id === "sql"), ts: TS_LANG } };
   const countDone = keys => keys.filter(k => progress.done[k]).length;
 
   return (
@@ -750,10 +793,10 @@ export default function App() {
           <div style={{ fontFamily: ui.mono, fontWeight: 800, fontSize: 15.5, letterSpacing: -0.3, whiteSpace: "nowrap" }}>
             personal<span style={{ color: ui.accent }}>code</span>trainer_
           </div>
-          <nav style={{ display: "flex", gap: 6, flex: 1, alignItems: "center" }}>
-            {[["home", "Práctica"], ["dashboard", "Dashboard"]].map(([k, label]) => (
+          <nav style={{ display: "flex", gap: 6, flex: "1 1 270px", alignItems: "center" }}>
+            {[["home", "Práctica"], ["fde", "Ruta FDE"], ["dashboard", "Dashboard"]].map(([k, label]) => (
               <button key={k} onClick={() => { setView({ page: k }); setMenuOpen(false); }}
-                style={{ background: view.page === k ? "rgba(255,255,255,.14)" : "transparent", color: "#fff", border: "none", borderRadius: 8, padding: "6px 12px", cursor: "pointer", fontWeight: 600, fontSize: 13 }}>
+                style={{ background: view.page === k || (k === "fde" && view.page === "fde-week") ? "rgba(255,255,255,.14)" : "transparent", color: "#fff", border: "none", borderRadius: 8, padding: "6px 12px", cursor: "pointer", fontWeight: 600, fontSize: 13 }}>
                 {label}
               </button>
             ))}
@@ -797,6 +840,17 @@ export default function App() {
                 </p>
               </div>
             </div>
+
+            <button onClick={() => setView({ page: "fde" })}
+              style={{ width: "100%", textAlign: "left", display: "flex", gap: 14, alignItems: "center", flexWrap: "wrap", marginTop: 12, background: "linear-gradient(100deg, #152238 0%, #233A5E 100%)", border: "none", borderRadius: 14, padding: "16px 18px", cursor: "pointer", color: "#fff" }}>
+              <span style={{ fontSize: 26 }}>🧭</span>
+              <span style={{ flex: "1 1 260px" }}>
+                <span style={{ display: "block", fontSize: 11, fontWeight: 800, letterSpacing: 1.2, textTransform: "uppercase", color: "#FFB08F" }}>Nueva ruta de carrera</span>
+                <span style={{ display: "block", fontSize: 16.5, fontWeight: 800, margin: "2px 0" }}>{FDE_SUMMARY.title}</span>
+                <span style={{ display: "block", fontSize: 13, color: "rgba(255,255,255,.78)" }}>24 semanas · Python de producción, TypeScript, RAG, despliegue e integración con sistemas heredados · {FDE_SUMMARY.items} ejercicios</span>
+              </span>
+              <span style={{ fontFamily: ui.mono, fontSize: 12.5, whiteSpace: "nowrap", color: "rgba(255,255,255,.85)" }}>📦 {fdeDelivered}/24 · 🧪 {fdeDone}/{FDE_SUMMARY.items} →</span>
+            </button>
 
             {CONTENT.languages.map(lang => {
               const langKeys = allExKeys(lang);
@@ -892,6 +946,12 @@ export default function App() {
           );
         })()}
 
+        {(view.page === "fde" || view.page === "fde-week") && (
+          <Suspense fallback={<div style={{ color: ui.sub, padding: 20 }}>Cargando la Ruta FDE…</div>}>
+            <FdeRoute view={view} setView={setView} progress={progress} kit={kit} />
+          </Suspense>
+        )}
+
         {view.page === "dashboard" && (() => {
           const days = [...Array(14)].map((_, i) => {
             const d = new Date(); d.setDate(d.getDate() - (13 - i));
@@ -954,6 +1014,15 @@ export default function App() {
                     </div>
                   );
                 })}
+                <div style={{ marginTop: 4, paddingTop: 12, borderTop: `1px solid ${ui.line}` }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, marginBottom: 4 }}>
+                    <button onClick={() => setView({ page: "fde" })} style={{ background: "none", border: "none", padding: 0, cursor: "pointer", fontWeight: 700, color: ui.accent, fontSize: 13 }}>Ruta FDE →</button>
+                    <span style={{ fontFamily: ui.mono, color: ui.sub }}>📦 {fdeDelivered}/24 entregables · 🧪 {fdeDone}/{FDE_SUMMARY.items}</span>
+                  </div>
+                  <div style={{ height: 8, background: "#EDF1F5", borderRadius: 5, overflow: "hidden" }}>
+                    <div style={{ width: Math.round(fdeDelivered / 24 * 100) + "%", height: "100%", background: ui.accent }} />
+                  </div>
+                </div>
               </div>
 
               <div style={{ background: ui.card, border: `1px solid ${ui.line}`, borderRadius: 12, padding: 16 }}>
@@ -983,7 +1052,7 @@ export default function App() {
             </p>
             <pre style={{ background: "#0F1B2D", color: "#E8EEF6", borderRadius: 12, padding: 18, fontSize: 12.5, fontFamily: ui.mono, overflowX: "auto", lineHeight: 1.55 }}>{SCHEMA_SPEC}</pre>
             <p style={{ color: ui.sub, fontSize: 13 }}>
-              Runners disponibles hoy: <b>sql</b> (sql.js/SQLite en el navegador) y <b>python</b> (Pyodide/WebAssembly).
+              Runners disponibles hoy: <b>sql</b> (sql.js/SQLite en el navegador), <b>python</b> (Pyodide/WebAssembly) y <b>ts</b> (TypeScript: sucrase + Web Worker, usado por la Ruta FDE).
               Para un lenguaje sin runner usa <code style={{ fontFamily: ui.mono }}>"runner": "none"</code>.
             </p>
           </>

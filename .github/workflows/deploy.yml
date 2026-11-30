@@ -23,6 +23,7 @@ jobs:
         with:
           node-version: 20
       - run: npm ci
+      - run: npm run verify:fde   # cada solución de la Ruta FDE corre y valida; si no, no se despliega
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
