@@ -907,25 +907,48 @@ export default function App() {
       )}
       {cheatLang && <CheatSheetDrawer lang={cheatLang} onClose={() => setCheatLang(null)} />}
 
-      <header style={{ background: ui.ink, color: "#fff", padding: "14px 20px" }}>
-        <div style={{ maxWidth: 880, margin: "0 auto", display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
-          <div style={{ fontFamily: ui.mono, fontWeight: 800, fontSize: 15.5, letterSpacing: -0.3, whiteSpace: "nowrap" }}>
-            personal<span style={{ color: ui.accent }}>code</span>trainer_
-          </div>
-          <nav style={{ display: "flex", gap: 4, flex: "1 1 auto", alignItems: "center" }}>
+      <style>{`
+        .pct-header { background: ${ui.ink}; color: #fff; padding: calc(12px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 12px max(16px, env(safe-area-inset-left)); position: sticky; top: 0; z-index: 60; box-shadow: 0 1px 0 rgba(255,255,255,.06); }
+        .pct-bar { max-width: 880px; margin: 0 auto; display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "logo tabs stats"; align-items: center; gap: 10px 18px; }
+        .pct-logo { grid-area: logo; font-family: ${ui.mono}; font-weight: 800; font-size: 15.5px; letter-spacing: -0.3px; white-space: nowrap; }
+        .pct-tabs { grid-area: tabs; display: flex; gap: 4px; align-items: center; }
+        .pct-tab { background: transparent; color: rgba(255,255,255,.78); border: none; border-radius: 8px; padding: 7px 11px; cursor: pointer; font-weight: 600; font-size: 13px; white-space: nowrap; font-family: ${ui.sans}; }
+        .pct-tab[aria-current="page"] { background: rgba(255,255,255,.14); color: #fff; }
+        .pct-stats { grid-area: stats; display: flex; gap: 12px; align-items: center; font-family: ${ui.mono}; font-size: 13px; white-space: nowrap; }
+        .pct-chip { display: inline-flex; gap: 10px; align-items: center; }
+        @media (max-width: 640px) {
+          .pct-header { padding-top: calc(10px + env(safe-area-inset-top)); padding-bottom: 10px; }
+          .pct-bar { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "logo stats" "tabs tabs"; gap: 10px 8px; }
+          .pct-logo { font-size: 14px; overflow: hidden; text-overflow: ellipsis; }
+          .pct-tabs { min-width: 0; }
+          .pct-stats { gap: 8px; font-size: 12px; }
+          .pct-chip { background: rgba(255,255,255,.08); border-radius: 999px; padding: 5px 10px; gap: 8px; }
+          .pct-level { display: none !important; }
+          .pct-tabs { background: rgba(255,255,255,.07); border-radius: 10px; padding: 3px; gap: 2px; }
+          .pct-tab { flex: 1; text-align: center; padding: 7px 4px; font-size: 13px; min-width: 0; }
+        }
+        @media (max-width: 420px) {
+          .pct-streak { display: none; }
+          .pct-logo { font-size: 13px; }
+        }
+      `}</style>
+      <header className="pct-header">
+        <div className="pct-bar">
+          <div className="pct-logo">personal<span style={{ color: ui.accent }}>code</span>trainer_</div>
+          <nav className="pct-tabs" aria-label="Secciones">
             {[["home", "Práctica"], ["fde", "Ruta FDE"], ["dashboard", "Dashboard"]].map(([k, label]) => (
-              <button key={k} onClick={() => { setView({ page: k }); setMenuOpen(false); }}
-                style={{ background: view.page === k || (k === "fde" && view.page === "fde-week") ? "rgba(255,255,255,.14)" : "transparent", color: "#fff", border: "none", borderRadius: 8, padding: "6px 10px", cursor: "pointer", fontWeight: 600, fontSize: 13, whiteSpace: "nowrap" }}>
+              <button key={k} className="pct-tab" aria-current={view.page === k || (k === "fde" && view.page === "fde-week") ? "page" : undefined}
+                onClick={() => { setView({ page: k }); setMenuOpen(false); }}>
                 {label}
               </button>
             ))}
-            <div style={{ position: "relative" }}>
-              <button onClick={() => setMenuOpen(!menuOpen)} aria-label="Más opciones"
-                style={{ background: view.page === "schema" || menuOpen ? "rgba(255,255,255,.14)" : "transparent", color: "#fff", border: "none", borderRadius: 8, padding: "0px 12px 6px", cursor: "pointer", fontWeight: 800, fontSize: 22, lineHeight: 1, letterSpacing: 2 }}>
+            <div style={{ position: "relative", flex: "0 0 auto" }}>
+              <button onClick={() => setMenuOpen(!menuOpen)} aria-label="Más opciones" className="pct-tab" aria-current={view.page === "schema" || menuOpen ? "page" : undefined}
+                style={{ fontWeight: 800, fontSize: 16, letterSpacing: 1, padding: "5px 10px", lineHeight: 1.2 }}>
                 ⋯
               </button>
               {menuOpen && (
-                <div style={{ position: "absolute", top: "110%", left: 0, background: ui.card, color: ui.ink, borderRadius: 10, boxShadow: "0 10px 28px rgba(0,0,0,.25)", padding: 6, zIndex: 70, minWidth: 190 }}>
+                <div style={{ position: "absolute", top: "110%", right: 0, background: ui.card, color: ui.ink, borderRadius: 10, boxShadow: "0 10px 28px rgba(0,0,0,.25)", padding: 6, zIndex: 70, minWidth: 190 }}>
                   <button onClick={() => { setView({ page: "schema" }); setMenuOpen(false); }}
                     style={{ display: "block", width: "100%", textAlign: "left", background: "transparent", border: "none", borderRadius: 7, padding: "9px 12px", cursor: "pointer", fontSize: 13.5, fontWeight: 600, color: ui.ink }}>
                     🧩 Esquema de contenido
@@ -934,21 +957,23 @@ export default function App() {
               )}
             </div>
           </nav>
-          <div style={{ display: "flex", gap: 12, alignItems: "center", fontFamily: ui.mono, fontSize: 13, whiteSpace: "nowrap", flexWrap: "wrap" }}>
+          <div className="pct-stats">
+            <span className="pct-chip" aria-label={`Racha de ${progress.streak} días y ${progress.xp} XP`}>
+              <span className="pct-streak">🔥 {progress.streak}</span>
+              <span>⚡ {progress.xp}<span className="pct-level"> XP</span></span>
+              <span className="pct-level" style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+                Nv.{level}
+                <span style={{ width: 56, height: 6, background: "rgba(255,255,255,.2)", borderRadius: 4, overflow: "hidden", display: "inline-block" }}>
+                  <span style={{ display: "block", width: `${levelPct}%`, height: "100%", background: ui.accent }} />
+                </span>
+              </span>
+            </span>
             {cloudEnabled && (
               <button onClick={() => setAccountOpen(true)} title={!cloudUser ? "Guardar tu progreso en la nube" : cloudStatus === "error" ? "Sin sincronizar: tu progreso sigue en este dispositivo" : `Guardado en la nube · ${cloudUser.email}`} aria-label={!cloudUser ? "Guardar progreso en la nube" : cloudStatus === "error" ? "Sin sincronizar" : cloudStatus === "saving" ? "Guardando en la nube" : "Guardado en la nube"}
-                style={{ background: cloudUser ? "rgba(255,255,255,.1)" : ui.accent, color: "#fff", border: "none", borderRadius: 8, padding: "5px 10px", cursor: "pointer", fontWeight: 700, fontSize: 12.5, fontFamily: ui.sans, whiteSpace: "nowrap" }}>
+                style={{ background: cloudUser ? "rgba(255,255,255,.1)" : ui.accent, color: "#fff", border: "none", borderRadius: 999, padding: "6px 12px", cursor: "pointer", fontWeight: 700, fontSize: 12.5, fontFamily: ui.sans, whiteSpace: "nowrap" }}>
                 {!cloudUser ? "☁ Guardar" : cloudStatus === "saving" ? "☁ …" : cloudStatus === "error" ? "☁ ⚠" : "☁ ✓"}
               </button>
             )}
-            <span>🔥 {progress.streak}</span>
-            <span>⚡ {progress.xp} XP</span>
-            <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-              Nv.{level}
-              <span style={{ width: 60, height: 6, background: "rgba(255,255,255,.2)", borderRadius: 4, overflow: "hidden", display: "inline-block" }}>
-                <span style={{ display: "block", width: `${levelPct}%`, height: "100%", background: ui.accent }} />
-              </span>
-            </span>
           </div>
         </div>
       </header>
