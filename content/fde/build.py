@@ -83,7 +83,7 @@ destino = AQUI.parent.parent / "src" / "fde" / "content.json"
 destino.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 # Resumen mínimo que la app carga siempre (el contenido completo se carga bajo demanda).
-resumen = {"weeks": len(weeks), "items": len(ids), "lessons": sum(len(w["lessons"]) for w in weeks), "start": META["start"], "title": META["title"]}
+resumen = {"weeks": len(weeks), "items": len(ids), "lessons": sum(len(w["lessons"]) for w in weeks), "title": META["title"]}
 (destino.parent / "summary.json").write_text(json.dumps(resumen, ensure_ascii=False) + "\n", encoding="utf-8")
 
 kinds = {}

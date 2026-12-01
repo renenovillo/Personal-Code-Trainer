@@ -15,7 +15,6 @@ META = {
     },
     "title": "Forward Deployed Engineer de IA",
     "subtitle": "Semana 0 de preparación + 24 semanas · ~8 h/semana · de Python de análisis a un agente de IA desplegado de punta a punta",
-    "start": "2026-12-07",
     "summary": (
         "El plan lleva Python a nivel de producción, suma TypeScript como segundo lenguaje y cierra con un "
         "agente de IA desplegado de punta a punta, que funciona como pieza de portafolio para roles de "
@@ -24,7 +23,7 @@ META = {
     "assumptions": [
         ["Punto de partida", "Python, SQL y Power BI a nivel de análisis de datos. La ruta no enseña Python desde cero; lo cambia de notebooks a servicios."],
         ["Tiempo", "Unas 8 horas por semana: por ejemplo, 3 sesiones de 1,5 h entre semana y un bloque de 3,5 h el fin de semana."],
-        ["Duración", "24 semanas desde el lunes 7 de diciembre de 2026. Si se pierde una semana, el calendario se corre; no se comprime."],
+        ["Duración", "Semana 0 + 24 semanas, sin fechas fijas: avanzas a tu ritmo y la semana en curso es la primera cuyo entregable no has registrado. Si una semana toma más, se alarga; no se comprime."],
         ["Regla de oro", "Cada fase termina en un entregable que corre y vive en GitHub. Leer o ver cursos sin construir no cuenta como avance."],
         ["Asistentes de IA", "Se usan desde el día uno, como en el trabajo real de un FDE, pero cada entregable debe poder explicarse línea por línea."],
     ],
@@ -44,7 +43,7 @@ META = {
     "reviewQuestions": [
         "¿El entregable corre y está en GitHub?",
         "¿Puedo explicarlo sin mirar el código?",
-        "¿Voy en la semana prevista o hay que correr el calendario?",
+        "¿El ritmo de las últimas semanas es sostenible o hay que ajustarlo?",
     ],
     "reviews": [
         {"n": 1, "week": 4, "label": "fin de la semana 4"},
