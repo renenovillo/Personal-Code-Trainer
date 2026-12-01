@@ -21,7 +21,7 @@ Menú **Ruta FDE** (enlace directo: `#/fde`, o `#/fde/semana-5` para una semana)
 
 Pensada para alguien que sabe Python de datos y SQL, y nada más: **76 lecciones** que parten de primeros principios (qué es un proceso, HTTP como texto, memoria y punteros, el event loop, UI = f(estado), JWT...). Cada lección trae conceptos, un **puente desde Python** (tabla de equivalencias), un **ejemplo resuelto** comentado y práctica graduada. Cada semana cierra con un **escenario real**: un ticket de alguien de ElectroAustro, el cliente ficticio de toda la ruta (una cadena de electrodomésticos con un ERP heredado), con datos sucios y criterios de aceptación.
 
-- **Calendario real** desde el lunes 7 de diciembre de 2026, con la semana actual resaltada. Si se pierde una semana, el botón *Correr 1 semana* mueve todo el calendario (no se comprime).
+- **Sin fechas fijas:** avanzas a tu ritmo. La semana en curso es la primera cuyo entregable no has registrado, y las revisiones se marcan al terminar las semanas 4, 8, 12, 16, 20 y 24.
 - **Un entregable por semana** (+100 XP): se marca pegando el enlace de GitHub, porque la regla de oro es que el entregable corra y viva en GitHub.
 - **224 ejercicios ejecutables y de lectura**: Python y SQL con los runners de siempre; **TypeScript** (sucrase + Web Worker), **Bash** (just-bash: shell simulado con archivos en memoria, pipes, awk, scripts) y **YAML** (muestra la estructura que produce y valida contra ella). C, Java y C# se practican leyendo código y simulando su modelo en Python (la memoria como arreglo, una vtable a mano, un malloc de juguete).
 - **6 revisiones** (cada 4 semanas) con las tres preguntas del plan, e insignias propias de la ruta.

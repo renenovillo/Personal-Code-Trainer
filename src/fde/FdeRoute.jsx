@@ -9,22 +9,14 @@ import { emptyFde } from "./shared.js";
    para reutilizar exactamente la misma experiencia de práctica.
    ============================================================ */
 
-const DAY = 86400000;
 const parseDay = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
-const addDays = (date, n) => new Date(date.getFullYear(), date.getMonth(), date.getDate() + n);
 const fmtDay = (date, withYear = false) => date.toLocaleDateString("es-EC", { day: "numeric", month: "short", ...(withYear ? { year: "numeric" } : {}) }).replace(".", "");
-const localToday = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
 
-function useCalendar(progress) {
-  const shift = (progress.fde && progress.fde.shift) || 0;
-  const start = addDays(parseDay(FDE.start), shift * 7);
-  const weekStart = n => addDays(start, (n - 1) * 7);
-  const weekEnd = n => addDays(start, n * 7 - 1);
-  const today = localToday();
-  const raw = Math.floor((today - start) / DAY / 7) + 1;
-  const current = raw < 0 ? -1 : Math.min(raw, 24); // -1 = antes de la semana 0 · 0 = preparación
-  const daysToStart = Math.ceil((start - today) / DAY);
-  return { shift, start, weekStart, weekEnd, today, current, daysToStart, finished: raw > 24 };
+// Sin calendario fijo: la semana actual es la primera cuyo entregable aún no se registró.
+function useProgressWeek(progress) {
+  const dels = (progress.fde && progress.fde.deliverables) || {};
+  const pending = FDE.weeks.find(w => !dels[w.n]);
+  return { current: pending ? pending.n : 24, finished: !pending };
 }
 
 const itemKey = it => (it.kind === "quiz" ? "quiz:" : it.kind === "case" ? "case:" : "ex:") + it.id;
@@ -232,7 +224,7 @@ function WeekPage({ n, progress, kit, setView, onSolved, onDeliver, onUndeliver 
   const { ui, btn, ExerciseCard, langs, setCheatLang } = kit;
   const week = FDE.weeks.find(w => w.n === n);
   const phase = phaseById(week.phase);
-  const cal = useCalendar(progress);
+  const cal = useProgressWeek(progress);
   const usedLangs = [...new Set(week.items.filter(i => i.runner !== "none").map(i => i.runner))].map(r => langs[r]).filter(Boolean);
   const firstOpen = Math.max(0, week.lessons.findIndex(l => l.items.some(it => !progress.done[itemKey(it)])));
   const [openIdx, setOpenIdx] = useState(() => new Set([firstOpen]));
@@ -250,7 +242,7 @@ function WeekPage({ n, progress, kit, setView, onSolved, onDeliver, onUndeliver 
         </div>
       </div>
       <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: 1.2, textTransform: "uppercase", color: phase.color }}>
-        Ruta FDE · {phase.short} · Semana {n} · {fmtDay(cal.weekStart(n))} – {fmtDay(cal.weekEnd(n))}
+        Ruta FDE · {phase.short} · Semana {n}
       </div>
       <h1 style={{ fontSize: 22, margin: "4px 0 6px" }}>{week.theme}</h1>
       <div style={{ fontSize: 13, color: ui.sub, marginBottom: 10 }}>{week.lessons.length} lecciones · {week.lessons.reduce((s, l) => s + (l.minutes || 0), 0)} min de estudio · 🧪 {totalDone}/{totalKeys.length} ejercicios</div>
@@ -290,9 +282,9 @@ function WeekPage({ n, progress, kit, setView, onSolved, onDeliver, onUndeliver 
 }
 
 // ---------- Vista general ----------
-function Overview({ progress, kit, setView, onShift, onReview }) {
+function Overview({ progress, kit, setView, onReview }) {
   const { ui, btn, Chevron } = kit;
-  const cal = useCalendar(progress);
+  const cal = useProgressWeek(progress);
   const [open, setOpen] = useState(() => ({ supuestos: false, [(FDE.weeks.find(w => w.n === Math.max(0, cal.current)) || FDE.weeks[0]).phase]: true }));
   const toggle = k => setOpen(o => ({ ...o, [k]: !o[k] }));
   const delivered = n => !!progress.fde.deliverables[n];
@@ -320,25 +312,20 @@ function Overview({ progress, kit, setView, onShift, onReview }) {
         <div style={{ display: "flex", justifyContent: "space-between", gap: 16, flexWrap: "wrap", alignItems: "flex-start" }}>
           <div style={{ flex: "1 1 280px" }}>
             <div style={{ ...label, color: "rgba(255,255,255,.65)" }}>
-              {cal.current <= 0 ? `Semana 0 · preparación · la ruta empieza el ${fmtDay(cal.start, true)} (faltan ${cal.daysToStart} día${cal.daysToStart === 1 ? "" : "s"})` : cal.finished ? "Calendario completado" : `Semana ${cal.current} de 24 · ${fmtDay(cal.weekStart(cal.current))} – ${fmtDay(cal.weekEnd(cal.current))}`}
+              {cal.finished ? "Ruta completada · 25 de 25 entregables" : cal.current === 0 ? "Semana 0 · preparación · avanzas a tu ritmo" : `Semana ${cal.current} de 24 · avanzas a tu ritmo`}
             </div>
             <div style={{ fontSize: 19, fontWeight: 800, margin: "6px 0 4px" }}>{focus.theme}</div>
             <div style={{ fontSize: 13.5, color: "rgba(255,255,255,.8)" }}>📦 {focus.deliverable}</div>
             <button onClick={() => setView({ page: "fde-week", n: focusWeek })} style={{ ...btn("primary"), marginTop: 12 }}>{`Ir a la semana ${focusWeek} →`}</button>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(84px, 1fr))", gap: 8, flex: "1 1 280px" }}>
-            {[["📦 Entregables", `${deliveredCount}/${nWeeks}`], ["🧪 Práctica", `${practiceDone}/${allKeys.length}`], ["🗓 Próx. revisión", nextReview ? fmtDay(cal.weekEnd(nextReview.week)) : "✔"]].map(([k, v]) => (
+            {[["📦 Entregables", `${deliveredCount}/${nWeeks}`], ["🧪 Práctica", `${practiceDone}/${allKeys.length}`], ["🗓 Próx. revisión", nextReview ? `tras S${nextReview.week}` : "✔"]].map(([k, v]) => (
               <div key={k} style={{ background: "rgba(255,255,255,.08)", borderRadius: 10, padding: "10px 12px" }}>
                 <div style={{ fontSize: 11.5, color: "rgba(255,255,255,.7)" }}>{k}</div>
                 <div style={{ fontSize: 18, fontWeight: 800, fontFamily: ui.mono }}>{v}</div>
               </div>
             ))}
           </div>
-        </div>
-        <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", marginTop: 14, fontSize: 12.5, color: "rgba(255,255,255,.75)" }}>
-          <span>¿Perdiste una semana? El calendario se corre, no se comprime.</span>
-          <button onClick={() => onShift(1)} style={{ ...btn("ghost"), background: "rgba(255,255,255,.12)", color: "#fff", fontSize: 12 }}>Correr 1 semana</button>
-          {cal.shift > 0 && <button onClick={() => onShift(-1)} style={{ ...btn("ghost"), background: "transparent", color: "rgba(255,255,255,.8)", fontSize: 12 }}>Deshacer ({cal.shift} corrida{cal.shift > 1 ? "s" : ""})</button>}
         </div>
       </div>
 
@@ -419,15 +406,14 @@ function Overview({ progress, kit, setView, onShift, onReview }) {
                   const keys = weekKeys(w);
                   const d = keys.filter(k => progress.done[k]).length;
                   const isCurrent = cal.current === w.n;
-                  const late = !delivered(w.n) && cal.weekEnd(w.n) < cal.today;
-                  return (
+                                    return (
                     <button key={w.n} onClick={() => setView({ page: "fde-week", n: w.n })}
                       style={{ display: "flex", width: "100%", gap: 12, alignItems: "center", textAlign: "left", background: isCurrent ? "#FFF6EE" : "#F7F9FB", border: `1px solid ${isCurrent ? "#F0C9A8" : ui.line}`, borderRadius: 10, padding: "10px 14px", marginBottom: 6, cursor: "pointer", color: ui.ink }}>
                       <span style={{ fontFamily: ui.mono, fontWeight: 800, fontSize: 13, color: p.color, minWidth: 46 }}>S{String(w.n).padStart(2, "0")}</span>
                       <span style={{ flex: 1, minWidth: 0 }}>
-                        <span style={{ display: "block", fontWeight: 700, fontSize: 14 }}>{delivered(w.n) ? "✅ " : ""}{w.theme}{isCurrent && <span style={{ fontSize: 11, color: ui.accent, fontWeight: 800, marginLeft: 8 }}>ESTA SEMANA</span>}<span style={{ fontWeight: 400, fontSize: 12, color: ui.sub, marginLeft: 8 }}>{w.lessons.length} lecciones</span></span>
-                        <span style={{ display: "block", fontSize: 12.5, color: late ? ui.err : ui.sub, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                          {fmtDay(cal.weekStart(w.n))} – {fmtDay(cal.weekEnd(w.n))} · {late ? "entregable pendiente · " : ""}📦 {w.deliverable}
+                        <span style={{ display: "block", fontWeight: 700, fontSize: 14 }}>{delivered(w.n) ? "✅ " : ""}{w.theme}{isCurrent && <span style={{ fontSize: 11, color: ui.accent, fontWeight: 800, marginLeft: 8 }}>EN CURSO</span>}<span style={{ fontWeight: 400, fontSize: 12, color: ui.sub, marginLeft: 8 }}>{w.lessons.length} lecciones</span></span>
+                        <span style={{ display: "block", fontSize: 12.5, color: ui.sub, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                          📦 {w.deliverable}
                         </span>
                       </span>
                       <span style={{ fontFamily: ui.mono, fontSize: 12, color: d === keys.length ? ui.ok : ui.sub, whiteSpace: "nowrap" }}>🧪 {d}/{keys.length}</span>
@@ -448,11 +434,10 @@ function Overview({ progress, kit, setView, onShift, onReview }) {
         </ol>
         {FDE.reviews.map(r => {
           const doneAt = progress.fde.reviews[r.n];
-          const due = cal.weekEnd(r.week);
           return (
             <label key={r.n} style={{ display: "flex", gap: 10, alignItems: "center", padding: "7px 0", borderTop: `1px solid ${ui.line}`, fontSize: 13.5, cursor: "pointer" }}>
               <input type="checkbox" checked={!!doneAt} onChange={() => onReview(r.n)} style={{ width: 16, height: 16, accentColor: ui.ok }} />
-              <span style={{ flex: 1 }}><b>Revisión {r.n}:</b> domingo {fmtDay(due, true)} <span style={{ color: ui.sub }}>({r.label})</span></span>
+              <span style={{ flex: 1 }}><b>Revisión {r.n}:</b> al terminar la semana {r.week} <span style={{ color: ui.sub }}>({r.label})</span></span>
               {doneAt && <span style={{ fontFamily: ui.mono, fontSize: 12, color: ui.ok }}>✔ {fmtDay(parseDay(doneAt))}</span>}
             </label>
           );
@@ -518,13 +503,12 @@ export default function FdeRoute({ view, setView, progress, kit }) {
       p.fde.xpGiven = { ...p.fde.xpGiven, ["r" + n]: true };
     }, first ? 30 : 0, "🗓 Revisión registrada");
   };
-  const onShift = delta => award(p => { p.fde.shift = Math.max(0, (p.fde.shift || 0) + delta); }, 0, null);
 
   const prog = { ...progress, fde: fdeOf(progress) };
   if (view.page === "fde-week" && FDE.weeks.some(w => w.n === view.n)) {
     return <WeekPage n={view.n} progress={prog} kit={kit} setView={setView} onSolved={onSolved} onDeliver={onDeliver} onUndeliver={onUndeliver} />;
   }
-  return <Overview progress={prog} kit={kit} setView={setView} onShift={onShift} onReview={onReview} />;
+  return <Overview progress={prog} kit={kit} setView={setView} onReview={onReview} />;
 }
 
 function localIso() {
