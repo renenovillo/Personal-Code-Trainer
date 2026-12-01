@@ -55,8 +55,10 @@ El plan gratuito pausa los proyectos con poca actividad de base de datos en 7 d�
 
 1. Crea un proyecto gratuito en [supabase.com](https://supabase.com).
 2. SQL Editor → pega `supabase/schema.sql` → Run.
-3. Authentication → Sign In / Providers → Email: desactiva **Confirm email** (decisión del proyecto: registro inmediato, sin depender del envío de correos).
-4. Project Settings → API: copia la *Project URL* y la clave *anon public* a `src/cloud/config.json` y haz push.
+3. Authentication → Sign In / Providers → Email: **Confirm email activado** (decisión del proyecto: evita cuentas falsas; sin confirmar no hay sesión ni progreso). El enlace del correo vuelve a la misma URL de la app (`emailRedirectTo`), así que en Authentication → URL Configuration la *Site URL* debe ser la de producción y las *Redirect URLs* deben incluir `https://pct.si593.com/**` y `https://renenovillo.github.io/Personal-Code-Trainer/**`.
+   - Sin SMTP propio, Supabase solo envía correos a miembros del equipo de la organización y con un límite muy bajo por hora: suficiente para uso personal. Para abrir PCT a otras personas hay que configurar un SMTP propio (por ejemplo con el dominio si593.com).
+   - Opcional: `supabase/limpieza.sql` programa con pg_cron una limpieza diaria de cuentas con más de 3 días sin confirmar y sin progreso.
+4. Project Settings → API: copia la *Project URL* y la clave publicable (`sb_publishable_…`) a `src/cloud/config.json` y haz push.
 
 ## Stack técnico
 
