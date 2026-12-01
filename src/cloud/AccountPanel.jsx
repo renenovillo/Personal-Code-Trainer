@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from "react";
 
 // Panel de cuenta: iniciar sesión / crear cuenta, estado de sincronización y cerrar sesión.
-export default function AccountPanel({ ui, btn, user, status, lastSync, error, onSignIn, onSignUp, onSignOut, onSyncNow, onClose }) {
+export default function AccountPanel({ ui, btn, user, status, lastSync, error, onSignIn, onSignUp, onSignOut, onSyncNow, onResend, onClose }) {
   const [mode, setMode] = useState("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
-  const [msg, setMsg] = useState(null); // { ok, text }
+  const [msg, setMsg] = useState(!user && error ? { ok: false, text: error } : null); // { ok, text }
+  const [pendiente, setPendiente] = useState(null); // correo esperando confirmación
+  const [reenviado, setReenviado] = useState(false);
   useEffect(() => {
     const onKey = e => { if (e.key === "Escape") onClose(); };
     window.addEventListener("keydown", onKey);
@@ -19,8 +21,23 @@ export default function AccountPanel({ ui, btn, user, status, lastSync, error, o
     setBusy(true); setMsg(null);
     const r = await (mode === "signin" ? onSignIn : onSignUp)(email.trim(), password);
     setBusy(false);
+    if (r && r.error) {
+      setMsg({ ok: false, text: r.error });
+      if (/no confirmas tu correo/.test(r.error)) setPendiente(email.trim());
+    } else if (r && r.needsConfirmation) {
+      setMsg(null);
+      setPendiente(email.trim());
+      setMode("signin");
+      setPassword("");
+    }
+  };
+
+  const reenviar = async () => {
+    setBusy(true);
+    const r = await onResend(pendiente);
+    setBusy(false);
     if (r && r.error) setMsg({ ok: false, text: r.error });
-    else if (r && r.needsConfirmation) setMsg({ ok: true, text: "Cuenta creada. Confirma tu correo desde el enlace que te enviamos y luego inicia sesión." });
+    else { setReenviado(true); setMsg({ ok: true, text: "Listo, te reenviamos el correo." }); }
   };
 
   const input = { width: "100%", boxSizing: "border-box", padding: "10px 12px", borderRadius: 9, border: `1px solid ${ui.line}`, fontSize: 14, fontFamily: ui.sans, marginTop: 4 };
@@ -39,6 +56,17 @@ export default function AccountPanel({ ui, btn, user, status, lastSync, error, o
           <div style={{ fontWeight: 800, fontSize: 17 }}>☁ Guardar en la nube</div>
           <button onClick={onClose} aria-label="Cerrar" style={btn("ghost")}>✕</button>
         </div>
+
+        {!user && pendiente && (
+          <div role="status" style={{ background: "#F0FAF7", border: "1px solid #BFE3D9", borderRadius: 10, padding: "12px 14px", fontSize: 13.5, lineHeight: 1.55, marginBottom: 12 }}>
+            <b>📬 Revisa tu correo.</b> Te enviamos un enlace a <b style={{ wordBreak: "break-all" }}>{pendiente}</b> para confirmar la cuenta.
+            Al abrirlo vuelves a PCT con la sesión iniciada y tu progreso se guarda solo (si lo abres en otro dispositivo, aquí inicia sesión con tu contraseña).
+            <div style={{ marginTop: 8, color: ui.sub, fontSize: 12.5 }}>¿No llega? Revisa spam o promociones; puede tardar unos minutos.</div>
+            <button onClick={reenviar} disabled={busy || reenviado} style={{ ...btn("ghost"), marginTop: 8, border: `1px solid ${ui.line}`, opacity: busy || reenviado ? 0.6 : 1 }}>
+              {reenviado ? "✔ Reenviado" : "↻ Reenviar el correo"}
+            </button>
+          </div>
+        )}
 
         {user ? (
           <>

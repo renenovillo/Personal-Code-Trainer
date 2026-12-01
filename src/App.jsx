@@ -3,7 +3,7 @@ import { runTs, parseTsVars } from "./fde/tsRunner.js";
 import { emptyFde, TS_LANG, BASH_LANG, YAML_LANG } from "./fde/shared.js";
 import { runBash, runYaml } from "./fde/runners.js";
 import FDE_SUMMARY from "./fde/summary.json";
-import { cloudEnabled, hasStoredSession, currentUser, signIn, signUp, signOut, pull, push, mensajeError, requestPersistentStorage } from "./cloud/sync.js";
+import { cloudEnabled, hasStoredSession, hasAuthRedirect, consumeAuthRedirect, currentUser, signIn, signUp, signOut, resendConfirmation, pull, push, mensajeError, requestPersistentStorage } from "./cloud/sync.js";
 import { reconcile } from "./cloud/merge.js";
 const AccountPanel = lazy(() => import("./cloud/AccountPanel.jsx"));
 
@@ -786,7 +786,18 @@ export default function App() {
 
   useEffect(() => { requestPersistentStorage(); }, []);
   useEffect(() => {
-    if (!loaded || !hasStoredSession()) return;
+    if (!loaded) return;
+    // Vuelta desde el enlace de confirmación del correo: inicia sesión y sincroniza.
+    if (hasAuthRedirect()) {
+      consumeAuthRedirect().then(r => {
+        if (!r) return;
+        if (r.error) { setCloudError(r.error); setAccountOpen(true); return; }
+        setCloudUser(r.user); syncFromCloud(r.user);
+        showToast("✔ Correo confirmado · tu progreso se guarda en la nube");
+      });
+      return;
+    }
+    if (!hasStoredSession()) return;
     currentUser().then(u => { if (u) { setCloudUser(u); syncFromCloud(u); } }).catch(e => { setCloudStatus("error"); setCloudError(mensajeError(e)); });
   }, [loaded, syncFromCloud]);
 
@@ -890,6 +901,7 @@ export default function App() {
         <Suspense fallback={null}>
           <AccountPanel ui={ui} btn={btn} user={cloudUser} status={cloudStatus} lastSync={lastSync} error={cloudError}
             onSignIn={handleAuth(signIn)} onSignUp={handleAuth(signUp)} onSignOut={handleSignOut}
+            onResend={async email => { try { await resendConfirmation(email); return {}; } catch (e) { return { error: mensajeError(e) }; } }}
             onSyncNow={() => cloudUser && syncFromCloud(cloudUser)} onClose={() => setAccountOpen(false)} />
         </Suspense>
       )}
