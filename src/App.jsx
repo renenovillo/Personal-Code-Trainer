@@ -744,7 +744,6 @@ export default function App() {
   const [view, setView] = useState(viewFromHash);
   const [toast, setToast] = useState(null);
   const [cheatLang, setCheatLang] = useState(null);
-  const [menuOpen, setMenuOpen] = useState(false);
   const [openKeys, setOpenKeys] = useState({ "sql": true, "sql:basico": true });
   // Nube: usuario, estado de sincronización ("off" | "saving" | "saved" | "error") y panel.
   const [cloudUser, setCloudUser] = useState(null);
@@ -908,55 +907,34 @@ export default function App() {
       {cheatLang && <CheatSheetDrawer lang={cheatLang} onClose={() => setCheatLang(null)} />}
 
       <style>{`
-        .pct-header { background: ${ui.ink}; color: #fff; padding: calc(12px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 12px max(16px, env(safe-area-inset-left)); position: sticky; top: 0; z-index: 60; box-shadow: 0 1px 0 rgba(255,255,255,.06); }
-        .pct-bar { max-width: 880px; margin: 0 auto; display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "logo tabs stats"; align-items: center; gap: 10px 18px; }
-        .pct-logo { grid-area: logo; font-family: ${ui.mono}; font-weight: 800; font-size: 15.5px; letter-spacing: -0.3px; white-space: nowrap; }
-        .pct-tabs { grid-area: tabs; display: flex; gap: 4px; align-items: center; }
-        .pct-tab { background: transparent; color: rgba(255,255,255,.78); border: none; border-radius: 8px; padding: 7px 11px; cursor: pointer; font-weight: 600; font-size: 13px; white-space: nowrap; font-family: ${ui.sans}; }
+        .pct-header { background: ${ui.ink}; color: #fff; padding: calc(12px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 12px max(16px, env(safe-area-inset-left)); position: sticky; top: 0; z-index: 60; }
+        .pct-bar { max-width: 880px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .pct-logo { font-family: ${ui.mono}; font-weight: 800; font-size: 15.5px; letter-spacing: -0.3px; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+        .pct-nav { background: ${ui.ink}; padding: 0 max(16px, env(safe-area-inset-right)) 12px max(16px, env(safe-area-inset-left)); }
+        .pct-tabs { max-width: 880px; margin: 0 auto; display: flex; gap: 4px; align-items: center; }
+        .pct-tab { background: transparent; color: rgba(255,255,255,.78); border: none; border-radius: 8px; padding: 7px 12px; cursor: pointer; font-weight: 600; font-size: 13px; white-space: nowrap; font-family: ${ui.sans}; }
         .pct-tab[aria-current="page"] { background: rgba(255,255,255,.14); color: #fff; }
-        .pct-stats { grid-area: stats; display: flex; gap: 12px; align-items: center; font-family: ${ui.mono}; font-size: 13px; white-space: nowrap; }
+        .pct-stats { display: flex; gap: 12px; align-items: center; font-family: ${ui.mono}; font-size: 13px; white-space: nowrap; flex-shrink: 0; }
         .pct-chip { display: inline-flex; gap: 10px; align-items: center; }
         @media (max-width: 640px) {
           .pct-header { padding-top: calc(10px + env(safe-area-inset-top)); padding-bottom: 10px; }
-          .pct-bar { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "logo stats" "tabs tabs"; gap: 10px 8px; }
-          .pct-logo { font-size: 14px; overflow: hidden; text-overflow: ellipsis; }
-          .pct-tabs { min-width: 0; }
+          .pct-logo { font-size: 14px; }
           .pct-stats { gap: 8px; font-size: 12px; }
           .pct-chip { background: rgba(255,255,255,.08); border-radius: 999px; padding: 5px 10px; gap: 8px; }
           .pct-level { display: none !important; }
+          .pct-nav { padding-bottom: 10px; }
           .pct-tabs { background: rgba(255,255,255,.07); border-radius: 10px; padding: 3px; gap: 2px; }
-          .pct-tab { flex: 1; text-align: center; padding: 7px 4px; font-size: 13px; min-width: 0; }
+          .pct-tab { flex: 1; text-align: center; padding: 7px 4px; min-width: 0; }
         }
         @media (max-width: 420px) {
           .pct-streak { display: none; }
           .pct-logo { font-size: 13px; }
         }
       `}</style>
+      {/* Solo la barra del título queda fija; las pestañas se desplazan con la página. */}
       <header className="pct-header">
         <div className="pct-bar">
           <div className="pct-logo">personal<span style={{ color: ui.accent }}>code</span>trainer_</div>
-          <nav className="pct-tabs" aria-label="Secciones">
-            {[["home", "Práctica"], ["fde", "Ruta FDE"], ["dashboard", "Dashboard"]].map(([k, label]) => (
-              <button key={k} className="pct-tab" aria-current={view.page === k || (k === "fde" && view.page === "fde-week") ? "page" : undefined}
-                onClick={() => { setView({ page: k }); setMenuOpen(false); }}>
-                {label}
-              </button>
-            ))}
-            <div style={{ position: "relative", flex: "0 0 auto" }}>
-              <button onClick={() => setMenuOpen(!menuOpen)} aria-label="Más opciones" className="pct-tab" aria-current={view.page === "schema" || menuOpen ? "page" : undefined}
-                style={{ fontWeight: 800, fontSize: 16, letterSpacing: 1, padding: "5px 10px", lineHeight: 1.2 }}>
-                ⋯
-              </button>
-              {menuOpen && (
-                <div style={{ position: "absolute", top: "110%", right: 0, background: ui.card, color: ui.ink, borderRadius: 10, boxShadow: "0 10px 28px rgba(0,0,0,.25)", padding: 6, zIndex: 70, minWidth: 190 }}>
-                  <button onClick={() => { setView({ page: "schema" }); setMenuOpen(false); }}
-                    style={{ display: "block", width: "100%", textAlign: "left", background: "transparent", border: "none", borderRadius: 7, padding: "9px 12px", cursor: "pointer", fontSize: 13.5, fontWeight: 600, color: ui.ink }}>
-                    🧩 Esquema de contenido
-                  </button>
-                </div>
-              )}
-            </div>
-          </nav>
           <div className="pct-stats">
             <span className="pct-chip" aria-label={`Racha de ${progress.streak} días y ${progress.xp} XP`}>
               <span className="pct-streak">🔥 {progress.streak}</span>
@@ -977,6 +955,16 @@ export default function App() {
           </div>
         </div>
       </header>
+      <nav className="pct-nav" aria-label="Secciones">
+        <div className="pct-tabs">
+          {[["home", "Práctica"], ["fde", "Ruta FDE"], ["dashboard", "Dashboard"]].map(([k, label]) => (
+            <button key={k} className="pct-tab" aria-current={view.page === k || (k === "fde" && view.page === "fde-week") ? "page" : undefined}
+              onClick={() => setView({ page: k })}>
+              {label}
+            </button>
+          ))}
+        </div>
+      </nav>
 
       <main style={{ maxWidth: 880, margin: "0 auto", padding: "24px 16px 80px" }}>
 
@@ -1191,22 +1179,6 @@ export default function App() {
             </>
           );
         })()}
-
-        {view.page === "schema" && (
-          <>
-            <h1 style={{ fontSize: 24, marginBottom: 4 }}>Esquema de contenido (módulo dinámico)</h1>
-            <p style={{ color: ui.sub, fontSize: 14 }}>
-              Para agregar o quitar un lenguaje, cualquier IA puede generar un objeto JSON con este formato exacto
-              y añadirlo/quitarlo del array <code style={{ fontFamily: ui.mono }}>CONTENT.languages</code> del código de la app.
-              La UI, el compilador, la validación, las pistas, el explorador de esquema, el XP y el dashboard se adaptan automáticamente.
-            </p>
-            <pre style={{ background: "#0F1B2D", color: "#E8EEF6", borderRadius: 12, padding: 18, fontSize: 12.5, fontFamily: ui.mono, overflowX: "auto", lineHeight: 1.55 }}>{SCHEMA_SPEC}</pre>
-            <p style={{ color: ui.sub, fontSize: 13 }}>
-              Runners disponibles hoy: <b>sql</b> (sql.js/SQLite en el navegador), <b>python</b> (Pyodide/WebAssembly), y en la Ruta FDE <b>ts</b> (TypeScript: sucrase + Web Worker), <b>bash</b> (just-bash, archivos en memoria vía <code style={{ fontFamily: ui.mono }}>files</code>) y <b>yaml</b> (js-yaml; valida la estructura resultante).
-              Para un lenguaje sin runner usa <code style={{ fontFamily: ui.mono }}>"runner": "none"</code>.
-            </p>
-          </>
-        )}
       </main>
     </div>
   );
