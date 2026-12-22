@@ -3,7 +3,10 @@ name: Latido de Supabase (anti-pausa)
 # Supabase pausa los proyectos gratuitos con poca actividad de base de datos en 7 días.
 # Este workflow llama a public.ping() (supabase/schema.sql), que ESCRIBE en la tabla
 # heartbeat: una operación real en la base, que es lo que cuenta como actividad.
-# Corre cada 3 días (margen de sobra bajo 7), con reintentos.
+# Supabase pide "unas pocas peticiones a la base cada día" de la última semana; un latido
+# cada 3 días no alcanzó (el proyecto se pausó el 12 de dic. con 5 latidos registrados).
+# Por eso corre 3 veces al día. GitHub a veces retrasa o salta corridas programadas,
+# así que tres al día dejan margen aunque se pierda alguna.
 #
 # Además, GitHub desactiva los workflows programados de repos públicos sin actividad en
 # 60 días. El último paso re-habilita este workflow vía API en cada corrida para que el
@@ -12,7 +15,7 @@ name: Latido de Supabase (anti-pausa)
 
 on:
   schedule:
-    - cron: "23 13 */3 * *"   # 13:23 UTC (08:23 en Ecuador), días 1, 4, 7… de cada mes
+    - cron: "23 1,9,17 * * *"   # 01:23, 09:23 y 17:23 UTC (20:23, 04:23 y 12:23 en Ecuador), todos los días
   workflow_dispatch:
 
 permissions:
