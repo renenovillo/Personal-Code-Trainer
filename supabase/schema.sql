@@ -27,7 +27,7 @@ create policy "progreso: actualizar el propio" on public.progress
 
 -- ─────────────────────────── Latido anti-pausa ───────────────────────────
 -- Supabase pausa los proyectos gratuitos con poca actividad de base de datos en 7 días.
--- .github/workflows/keepalive.yml llama a ping() cada 3 días: es una ESCRITURA real
+-- .github/workflows/keepalive.yml llama a ping() 3 veces al día: es una ESCRITURA real
 -- (no solo una conexión), que es lo que cuenta como actividad.
 create table if not exists public.heartbeat (
   id        int primary key default 1 check (id = 1),

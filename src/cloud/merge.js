@@ -27,6 +27,12 @@ export function unionProgress(a, b) {
     if (!deliverables[n] || (d.date || "") > (deliverables[n].date || "")) deliverables[n] = d;
   }
 
+  const da = a.ds || {}, db = b.ds || {};
+  const exits = { ...(db.exits || {}) };
+  for (const [n, e] of Object.entries(da.exits || {})) {
+    if (!exits[n] || (e.date || "") > (exits[n].date || "")) exits[n] = e;
+  }
+
   return {
     ...b,
     ...a,
@@ -45,6 +51,7 @@ export function unionProgress(a, b) {
       xpGiven: { ...(fb.xpGiven || {}), ...(fa.xpGiven || {}) },
       langs: { ...(fb.langs || {}), ...(fa.langs || {}) },
     },
+    ds: { ...db, ...da, exits, xpGiven: { ...(db.xpGiven || {}), ...(da.xpGiven || {}) } },
     _savedAt: maxStr(a._savedAt, b._savedAt),
   };
 }

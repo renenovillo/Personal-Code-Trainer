@@ -1,6 +1,6 @@
 # Personal Code Trainer
 
-Práctica deliberada de **SQL**, **Python** y **TypeScript**, directo en el navegador — sin instalar nada, sin backend, sin costo. ~50 ejercicios por lenguaje, organizados por tema y nivel de dificultad, más la **Ruta FDE**: un plan de 24 semanas para llegar a Forward Deployed Engineer de IA, con 100 ejercicios y un entregable por semana.
+Práctica deliberada de **SQL**, **Python** y **TypeScript**, directo en el navegador — sin instalar nada, sin backend, sin costo. ~50 ejercicios por lenguaje, organizados por tema y nivel de dificultad, más la **Ruta FDE**: un plan de 24 semanas para llegar a Forward Deployed Engineer de IA, con 224 ejercicios y un entregable por semana, y la **Ruta Datos**: ciencia de datos desde qué es un dato hasta defender un análisis, con 124 ejercicios.
 
 🔗 **En vivo:** https://pct.si593.com (también responde en https://renenovillo.github.io/Personal-Code-Trainer/)
 
@@ -12,7 +12,7 @@ Práctica deliberada de **SQL**, **Python** y **TypeScript**, directo en el nave
 - **Pistas en 3 fases + solución**, sin costo de XP — para que pedir ayuda nunca se sienta como perder.
 - **Explorador de contexto automático** — muestra el esquema de tablas (SQL) o las variables disponibles (Python) sin que tengas que memorizarlas.
 - **Gamificación**: XP, racha diaria, niveles, insignias y un dashboard con historial de 14 días.
-- **Contenido modular y extensible** — el esquema JSON que define lenguajes/ejercicios está documentado dentro de la propia app (menú `⋯` → "Esquema de contenido"), pensado para que cualquier IA genere o amplíe contenido nuevo sin tocar el resto del código.
+- **Contenido modular y extensible** — el esquema JSON que define lenguajes/ejercicios está documentado en `SCHEMA_SPEC` (`src/App.jsx`), pensado para que cualquier IA genere o amplíe contenido nuevo sin tocar el resto del código.
 - **Progreso guardado en la nube (opcional)** — con una cuenta (correo y contraseña) el progreso se sincroniza solo entre dispositivos y sobrevive a que el navegador borre sus datos. Sin cuenta, sigue funcionando en el navegador (localStorage) como siempre.
 
 ## Ruta FDE · Forward Deployed Engineer de IA
@@ -37,6 +37,24 @@ npm run verify:fde    # corre cada solución con Pyodide 0.23.4, sql.js 1.8.0 y 
 
 `verify:fde` comprueba que cada solución corre y produce salida, que es determinista y que el starter sin resolver **no** pasa la validación. El workflow de despliegue lo ejecuta antes del build: si un ejercicio queda roto, no se publica.
 
+## Ruta Datos · Ciencia de datos: Integridad Cívica
+
+Pestaña **Ruta Datos** (enlace directo: `#/datos`, o `#/datos/modulo-3`). Reconstruye el trabajo técnico que muestra la película *The Social Reckoning*, empezando por qué es un dato.
+
+- **13 módulos, 42 lecciones y 124 ejercicios** en 5 tramos: cimientos (medir, resumir, azar, muestra, NumPy y pandas) → clasificadores y umbrales → tasas por grupo → ranking y causalidad → proyecto integrador.
+- **A mano antes que con librería:** la desviación estándar, la binomial, Bayes, TF-IDF, la regresión logística, kappa y Wilson se programan desde cero.
+- **Casos reales** de documentos internos de Facebook, con su fuente, y un ticket por módulo de **Plaza**, una red social ficticia. Los datos de los ejercicios son simulados.
+- **Prueba de salida** por módulo (+50 XP): respondes con tus palabras, comparas con una respuesta modelo y la registras. El módulo en curso es el primero sin registrar.
+
+El contenido vive en `content/ds/` y usa los mismos constructores que la Ruta FDE:
+
+```bash
+npm run ds:build      # content/ds/*.py → src/ds/content.json
+npm run verify:ds     # corre cada solución con Pyodide, NumPy, pandas y scikit-learn (la primera vez los descarga)
+```
+
+En los quizzes de ambas rutas la app baraja el orden de las opciones al mostrarlas (siempre el mismo para cada pregunta).
+
 ## Guardado en la nube (Supabase)
 
 Botón **☁ Guardar** en el encabezado. Cada avance se sube a la nube automáticamente (agrupando cambios seguidos) y, al volver a la pestaña, se trae lo que hayas hecho en otro dispositivo.
@@ -49,7 +67,7 @@ Botón **☁ Guardar** en el encabezado. Cada avance se sube a la nube automáti
 
 ### Que Supabase no pause el proyecto
 
-El plan gratuito pausa los proyectos con poca actividad de base de datos en 7 días. `.github/workflows/keepalive.yml` corre cada 3 días y llama a `public.ping()`, que **escribe** en la tabla `heartbeat` (una consulta real, no solo una conexión). Como GitHub desactiva los workflows programados de repos públicos sin actividad en 60 días, el mismo workflow se re-habilita por API en cada corrida. Se puede correr a mano desde la pestaña Actions (*Latido de Supabase → Run workflow*).
+El plan gratuito pausa los proyectos con poca actividad de base de datos en 7 días. `.github/workflows/keepalive.yml` corre 3 veces al día (cada 3 días no alcanzó: el proyecto se pausó el 12 de diciembre de 2026) y llama a `public.ping()`, que **escribe** en la tabla `heartbeat` (una consulta real, no solo una conexión). Como GitHub desactiva los workflows programados de repos públicos sin actividad en 60 días, el mismo workflow se re-habilita por API en cada corrida. Se puede correr a mano desde la pestaña Actions (*Latido de Supabase → Run workflow*).
 
 ### Configurar el proyecto
 
@@ -63,7 +81,7 @@ El plan gratuito pausa los proyectos con poca actividad de base de datos en 7 d�
 ## Stack técnico
 
 - [React 18](https://react.dev/) + [Vite 5](https://vitejs.dev/)
-- [Pyodide 0.23.4](https://pyodide.org/) (runner de Python)
+- [Pyodide 0.23.4](https://pyodide.org/) (runner de Python; se carga desde jsDelivr, con NumPy, pandas y scikit-learn bajo demanda, y cdnjs de respaldo)
 - [sql.js 1.8.0](https://sql.js.org/) (runner de SQL, SQLite sobre WebAssembly)
 - [sucrase](https://github.com/alangpierce/sucrase) + Web Worker (runner de TypeScript: quita los tipos y ejecuta aislado, con límite de 4 s; no hace chequeo de tipos, igual que `tsx`)
 - [Supabase](https://supabase.com) (Auth + Postgres con RLS) para el guardado en la nube, cargado bajo demanda
@@ -85,7 +103,7 @@ npm run preview   # sirve dist/ localmente para probarlo
 
 ## Despliegue
 
-Cada `push` a `main` dispara el workflow `.github/workflows/deploy.yml`, que verifica la Ruta FDE, compila la app y la publica en GitHub Pages automáticamente.
+Cada `push` a `main` dispara el workflow `.github/workflows/deploy.yml`, que verifica la Ruta FDE y la Ruta Datos, compila la app y la publica en GitHub Pages automáticamente.
 
 `vite.config.js` usa `base: './'` (rutas relativas), así el mismo build funciona en el dominio propio y en la URL de GitHub Pages, y renombrar el repositorio ya no rompe los assets.
 
@@ -93,7 +111,7 @@ Cada `push` a `main` dispara el workflow `.github/workflows/deploy.yml`, que ver
 
 ## Agregar o ampliar contenido
 
-Todo el contenido vive en el objeto `CONTENT.languages` dentro de `src/App.jsx`. La app trae su propia documentación del esquema (pestaña **Esquema de contenido**, en el menú `⋯`), pensada para que cualquier IA —o tú mismo— pueda generar nuevos ejercicios, lecciones o incluso lenguajes completos con solo seguir esa estructura. No se requiere tocar la lógica de la UI, el compilador, el sistema de XP ni el dashboard: todo se adapta automáticamente al contenido declarado.
+Todo el contenido vive en el objeto `CONTENT.languages` dentro de `src/App.jsx`. El esquema está documentado en la constante `SCHEMA_SPEC` de ese mismo archivo, pensada para que cualquier IA —o tú mismo— pueda generar nuevos ejercicios, lecciones o incluso lenguajes completos con solo seguir esa estructura. No se requiere tocar la lógica de la UI, el compilador, el sistema de XP ni el dashboard: todo se adapta automáticamente al contenido declarado.
 
 ## Licencia
 

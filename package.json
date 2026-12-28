@@ -8,7 +8,9 @@
     "build": "vite build",
     "preview": "vite preview",
     "fde:build": "python3 content/fde/build.py",
-    "verify:fde": "node scripts/verify-fde.mjs"
+    "ds:build": "python3 content/ds/build.py",
+    "verify:fde": "node scripts/verify-ruta.mjs fde",
+    "verify:ds": "node scripts/verify-ruta.mjs ds"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
