@@ -3,12 +3,15 @@ import { runTs, parseTsVars } from "./fde/tsRunner.js";
 import { emptyFde, TS_LANG, BASH_LANG, YAML_LANG } from "./fde/shared.js";
 import { runBash, runYaml } from "./fde/runners.js";
 import FDE_SUMMARY from "./fde/summary.json";
+import DS_SUMMARY from "./ds/summary.json";
+import { emptyDs } from "./ds/shared.js";
 import { cloudEnabled, hasStoredSession, hasAuthRedirect, consumeAuthRedirect, currentUser, signIn, signUp, signOut, resendConfirmation, pull, push, mensajeError, requestPersistentStorage } from "./cloud/sync.js";
 import { reconcile } from "./cloud/merge.js";
 const AccountPanel = lazy(() => import("./cloud/AccountPanel.jsx"));
 
 // La Ruta FDE (contenido + UI) se carga bajo demanda, en su propio chunk.
 const FdeRoute = lazy(() => import("./fde/FdeRoute.jsx"));
+const DsRoute = lazy(() => import("./ds/DsRoute.jsx"));
 
 /* ============================================================
    CODEGYM v3 · Práctica deliberada de SQL y Python
@@ -413,24 +416,39 @@ function loadScript(src) {
     document.head.appendChild(s);
   });
 }
+// jsDelivr es la fuente oficial y la única que trae NumPy, pandas y scikit-learn; cdnjs queda
+// de respaldo para el Python básico. La versión debe coincidir con la de package.json, que es
+// la que usa el verificador de contenido.
+const PYODIDE_URLS = ["https://cdn.jsdelivr.net/pyodide/v0.23.4/full/", "https://cdnjs.cloudflare.com/ajax/libs/pyodide/0.23.4/"];
 let pyodidePromise = null;
 function getPyodide() {
   if (!pyodidePromise) {
-    pyodidePromise = loadScript("https://cdnjs.cloudflare.com/ajax/libs/pyodide/0.23.4/pyodide.js")
-      .then(() => window.loadPyodide({ indexURL: "https://cdnjs.cloudflare.com/ajax/libs/pyodide/0.23.4/" }));
+    const cargar = url => loadScript(url + "pyodide.js").then(() => window.loadPyodide({ indexURL: url }));
+    pyodidePromise = cargar(PYODIDE_URLS[0]).catch(() => cargar(PYODIDE_URLS[1]));
+    pyodidePromise.catch(() => { pyodidePromise = null; }); // un fallo de red no se queda guardado: el próximo intento vuelve a cargar
   }
   return pyodidePromise;
 }
-async function runPython(code) {
-  const py = await getPyodide();
+const libsListas = new Set(); // librerías ya descargadas en esta visita
+async function runPython(code, libs = []) {
+  let py;
+  try { py = await getPyodide(); }
+  catch { return { ok: false, out: "No se pudo cargar Python. Revisa tu conexión y vuelve a ejecutar." }; }
   await py.runPythonAsync("import sys, io\nsys.stdout = io.StringIO()\nsys.stderr = sys.stdout");
   // Cada ejecución en un espacio de nombres limpio: así lo que definió la solución
   // (o un intento anterior) no hace pasar un código incompleto.
   const ns = py.globals.get("dict")();
   try {
+    await py.loadPackagesFromImports(code, { messageCallback() {}, errorCallback() {} });
     await py.runPythonAsync(code, { globals: ns });
+    libs.forEach(l => libsListas.add(l));
     return { ok: true, out: py.runPython("sys.stdout.getvalue()") };
-  } catch (e) { return { ok: false, out: String(e.message || e) }; }
+  } catch (e) {
+    const msg = String(e.message || e);
+    if (/included in the Pyodide distribution, but it is not installed/.test(msg))
+      return { ok: false, out: "No se pudo descargar una librería que usa este ejercicio. Revisa tu conexión y vuelve a ejecutar." };
+    return { ok: false, out: msg };
+  }
   finally { ns.destroy(); }
 }
 let sqlPromise = null;
@@ -475,6 +493,7 @@ function parsePyVars(starter) {
     const m = line.match(/^(\w+)\s*=\s*(.+)$/);
     if (!m) return;
     const val = m[2].trim();
+    if (val === "...") return; // lo que falta por escribir todavía no está disponible
     let type = "valor";
     if (val.startsWith("[")) type = "list";
     else if (val.startsWith("{")) type = "dict";
@@ -488,7 +507,7 @@ function parsePyVars(starter) {
 }
 
 // ---------- PERSISTENCIA ----------
-const emptyProgress = () => ({ xp: 0, streak: 0, lastDay: null, done: {}, xpLog: {}, badges: [], fde: emptyFde() });
+const emptyProgress = () => ({ xp: 0, streak: 0, lastDay: null, done: {}, xpLog: {}, badges: [], fde: emptyFde(), ds: emptyDs() });
 async function loadProgress() {
   try { const r = await window.storage.get("codegym-progress-v1"); return r ? { ...emptyProgress(), ...JSON.parse(r.value) } : emptyProgress(); }
   catch { return emptyProgress(); }
@@ -501,6 +520,9 @@ function viewFromHash() {
   const m = h.match(/^fde\/semana-(\d+)$/);
   if (m) return { page: "fde-week", n: Number(m[1]) };
   if (h === "fde") return { page: "fde" };
+  const d = h.match(/^datos\/modulo-(\d+)$/);
+  if (d) return { page: "ds-mod", n: Number(d[1]) };
+  if (h === "datos") return { page: "ds" };
   return { page: "home" };
 }
 
@@ -518,6 +540,8 @@ const BADGES = [
   { id: "fde-ts", name: "Políglota", desc: "Resuelve un ejercicio de TypeScript", test: p => !!p.fde?.langs?.ts },
   { id: "fde-f1", name: "Python de producción", desc: "Entrega las 6 semanas de la Fase 1 FDE", test: p => [1, 2, 3, 4, 5, 6].every(n => p.fde?.deliverables?.[n]) },
   { id: "fde-all", name: "Forward Deployed", desc: "Entrega las 24 semanas de la Ruta FDE", test: p => Object.keys(p.fde?.deliverables || {}).length >= 24 },
+  { id: "ds-cim", name: "Buenos cimientos", desc: "Supera las pruebas de los módulos 0 a 4 de la Ruta Datos", test: p => [0, 1, 2, 3, 4].every(n => p.ds?.exits?.[n]) },
+  { id: "ds-all", name: "Integridad Cívica", desc: "Completa los 13 módulos de la Ruta Datos", test: p => Object.keys(p.ds?.exits || {}).length >= 13 },
 ];
 
 // ---------- UI TOKENS ----------
@@ -539,7 +563,7 @@ const Chevron = ({ open }) => (
 // ---------- COMPONENTES ----------
 function XPToast({ toast }) {
   if (!toast) return null;
-  return <div style={{ position: "fixed", top: 18, right: 18, zIndex: 60, background: ui.ink, color: "#fff", padding: "10px 18px", borderRadius: 10, fontFamily: ui.sans, fontWeight: 700, boxShadow: "0 8px 24px rgba(0,0,0,.25)", animation: "pop .25s ease" }}>{toast}</div>;
+  return <div style={{ position: "fixed", top: "calc(18px + env(safe-area-inset-top))", right: 18, zIndex: 70, background: ui.ink, color: "#fff", padding: "10px 18px", borderRadius: 10, fontFamily: ui.sans, fontWeight: 700, boxShadow: "0 8px 24px rgba(0,0,0,.25)", animation: "pop .25s ease" }}>{toast}</div>;
 }
 
 function SchemaPanel({ lang, ex }) {
@@ -575,7 +599,7 @@ function SchemaPanel({ lang, ex }) {
                 <div key={v.name} style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
                   <span style={{ fontWeight: 800, color: lang.color }}>{v.name}</span>
                   <span style={{ color: ui.sub }}>: {v.type}</span>
-                  <span style={{ color: ui.sub, opacity: .8 }}>= {v.preview}</span>
+                  <span style={{ color: ui.sub, opacity: .8, minWidth: 0, overflowWrap: "anywhere" }}>= {v.preview}</span>
                 </div>
               ))}
             </div>
@@ -664,7 +688,7 @@ function ExerciseCard({ exercise, lang, kind, progress, onSolved }) {
 
   const run = async (validate) => {
     setStatus("running"); setResult(null);
-    const EXEC = { python: c => runPython(c), ts: c => runTs(c), bash: c => runBash(c, exercise), yaml: c => runYaml(c) };
+    const EXEC = { python: c => runPython(c, exercise.libs), ts: c => runTs(c), bash: c => runBash(c, exercise), yaml: c => runYaml(c) };
     if (EXEC[lang.runner]) {
       const exec = EXEC[lang.runner];
       const r = await exec(code);
@@ -699,13 +723,20 @@ function ExerciseCard({ exercise, lang, kind, progress, onSolved }) {
       <div style={{ marginTop: 10 }}>
         <SchemaPanel lang={lang} ex={exercise} />
         <textarea value={code} onChange={e => setCode(e.target.value)} spellCheck={false}
-          style={{ width: "100%", minHeight: 150, background: "#0F1B2D", color: "#E8EEF6", border: "none", borderRadius: 10, padding: 14, fontFamily: ui.mono, fontSize: 13.5, lineHeight: 1.55, resize: "vertical", outline: "none", boxSizing: "border-box" }} />
+          style={{ width: "100%", minHeight: 150, height: Math.min(440, Math.max(150, (exercise.starter || "").split("\n").length * 21 + 28)), background: "#0F1B2D", color: "#E8EEF6", border: "none", borderRadius: 10, padding: 14, fontFamily: ui.mono, fontSize: 13.5, lineHeight: 1.55, resize: "vertical", outline: "none", boxSizing: "border-box" }} />
       </div>
       <div style={{ display: "flex", gap: 8, marginTop: 10, flexWrap: "wrap" }}>
         <button onClick={() => run(false)} disabled={status === "running"} style={btn("ghost")}>▶ Ejecutar</button>
         <button onClick={() => run(true)} disabled={status === "running"} style={btn("primary")}>{status === "running" ? "Ejecutando…" : "✓ Validar respuesta"}</button>
         <button onClick={() => setCode(exercise.starter || "")} style={btn("ghost")}>↺ Reiniciar</button>
       </div>
+      {exercise.libs && (
+        <div role="status" style={{ marginTop: 8, fontSize: 12.5, color: ui.sub }}>
+          {status === "running" && exercise.libs.some(l => !libsListas.has(l))
+            ? `⏳ Descargando ${exercise.libs.join(", ")}… solo pasa la primera vez${exercise.libs.includes("scikit-learn") ? " y puede tardar cerca de un minuto" : ""}.`
+            : `📦 Usa ${exercise.libs.join(", ")}`}
+        </div>
+      )}
       <HintLadder exercise={exercise} />
       <ResultBox result={result} />
     </div>
@@ -839,9 +870,10 @@ export default function App() {
     setCloudUser(null); setCloudStatus("off"); setLastSync(null); lastPushed.current = null;
   };
 
-  // Enlaces compartibles para la Ruta FDE (#/fde, #/fde/semana-5) y scroll arriba al cambiar de página.
+  // Enlaces compartibles para las rutas (#/fde, #/fde/semana-5, #/datos, #/datos/modulo-3) y scroll arriba al cambiar de página.
   useEffect(() => {
-    const h = view.page === "fde" ? "#/fde" : view.page === "fde-week" ? `#/fde/semana-${view.n}` : "";
+    const h = view.page === "fde" ? "#/fde" : view.page === "fde-week" ? `#/fde/semana-${view.n}`
+      : view.page === "ds" ? "#/datos" : view.page === "ds-mod" ? `#/datos/modulo-${view.n}` : "";
     if (h !== window.location.hash) window.history.replaceState(null, "", h || window.location.pathname + window.location.search);
     window.scrollTo(0, 0);
   }, [view]);
@@ -857,7 +889,7 @@ export default function App() {
   // evalúa insignias y guarda. Lo usan los ejercicios y la Ruta FDE (entregables, revisiones).
   const award = (mutate, xp, msg) => {
     const t = todayStr();
-    const p = { ...progress, done: { ...progress.done }, xpLog: { ...progress.xpLog }, badges: [...progress.badges], fde: { ...emptyFde(), ...(progress.fde || {}) } };
+    const p = { ...progress, done: { ...progress.done }, xpLog: { ...progress.xpLog }, badges: [...progress.badges], fde: { ...emptyFde(), ...(progress.fde || {}) }, ds: { ...emptyDs(), ...(progress.ds || {}) } };
     if (xp > 0 && p.lastDay !== t) {
       const diff = p.lastDay ? Math.round((new Date(t) - new Date(p.lastDay)) / 86400000) : null;
       p.streak = diff === 1 ? p.streak + 1 : 1;
@@ -884,6 +916,8 @@ export default function App() {
   const doneCount = coreKeys.filter(k => progress.done[k]).length;
   const fdeDone = Object.keys(progress.done).filter(k => /^(ex|case|quiz):fde-/.test(k)).length;
   const fdeDelivered = Object.keys(progress.fde?.deliverables || {}).length;
+  const dsDone = Object.keys(progress.done).filter(k => /^(ex|case|quiz):ds-/.test(k)).length;
+  const dsExits = Object.keys(progress.ds?.exits || {}).length;
   const kit = { ui, btn, Chevron, ExerciseCard, award, todayStr, setCheatLang,
     langs: { python: CONTENT.languages.find(l => l.id === "python"), sql: CONTENT.languages.find(l => l.id === "sql"), ts: TS_LANG, bash: BASH_LANG, yaml: YAML_LANG } };
   const countDone = keys => keys.filter(k => progress.done[k]).length;
@@ -957,8 +991,8 @@ export default function App() {
       </header>
       <nav className="pct-nav" aria-label="Secciones">
         <div className="pct-tabs">
-          {[["home", "Práctica"], ["fde", "Ruta FDE"], ["dashboard", "Dashboard"]].map(([k, label]) => (
-            <button key={k} className="pct-tab" aria-current={view.page === k || (k === "fde" && view.page === "fde-week") ? "page" : undefined}
+          {[["home", "Práctica"], ["fde", "Ruta FDE"], ["ds", "Ruta Datos"], ["dashboard", "Dashboard"]].map(([k, label]) => (
+            <button key={k} className="pct-tab" aria-current={view.page === k || (k === "fde" && view.page === "fde-week") || (k === "ds" && view.page === "ds-mod") ? "page" : undefined}
               onClick={() => setView({ page: k })}>
               {label}
             </button>
@@ -983,11 +1017,22 @@ export default function App() {
               style={{ width: "100%", textAlign: "left", display: "flex", gap: 14, alignItems: "center", flexWrap: "wrap", marginTop: 12, background: "linear-gradient(100deg, #152238 0%, #233A5E 100%)", border: "none", borderRadius: 14, padding: "16px 18px", cursor: "pointer", color: "#fff" }}>
               <span style={{ fontSize: 26 }}>🧭</span>
               <span style={{ flex: "1 1 260px" }}>
-                <span style={{ display: "block", fontSize: 11, fontWeight: 800, letterSpacing: 1.2, textTransform: "uppercase", color: "#FFB08F" }}>Nueva ruta de carrera</span>
+                <span style={{ display: "block", fontSize: 11, fontWeight: 800, letterSpacing: 1.2, textTransform: "uppercase", color: "#FFB08F" }}>Ruta de carrera</span>
                 <span style={{ display: "block", fontSize: 16.5, fontWeight: 800, margin: "2px 0" }}>{FDE_SUMMARY.title}</span>
                 <span style={{ display: "block", fontSize: 13, color: "rgba(255,255,255,.78)" }}>Semana 0 + 24 semanas · {FDE_SUMMARY.lessons} lecciones desde primeros principios · {FDE_SUMMARY.items} ejercicios con escenarios reales</span>
               </span>
               <span style={{ fontFamily: ui.mono, fontSize: 12.5, whiteSpace: "nowrap", color: "rgba(255,255,255,.85)" }}>📦 {fdeDelivered}/{FDE_SUMMARY.weeks} · 🧪 {fdeDone}/{FDE_SUMMARY.items} →</span>
+            </button>
+
+            <button onClick={() => setView({ page: "ds" })}
+              style={{ width: "100%", textAlign: "left", display: "flex", gap: 14, alignItems: "center", flexWrap: "wrap", marginTop: 12, background: "linear-gradient(100deg, #0B3B33 0%, #0E6B59 100%)", border: "none", borderRadius: 14, padding: "16px 18px", cursor: "pointer", color: "#fff" }}>
+              <span style={{ fontSize: 26 }}>🔎</span>
+              <span style={{ flex: "1 1 260px" }}>
+                <span style={{ display: "block", fontSize: 11, fontWeight: 800, letterSpacing: 1.2, textTransform: "uppercase", color: "#A8EBD8" }}>Nueva ruta</span>
+                <span style={{ display: "block", fontSize: 16.5, fontWeight: 800, margin: "2px 0" }}>{DS_SUMMARY.title}</span>
+                <span style={{ display: "block", fontSize: 13, color: "rgba(255,255,255,.85)" }}>{DS_SUMMARY.modules} módulos · {DS_SUMMARY.lessons} lecciones desde qué es un dato · {DS_SUMMARY.items} ejercicios con casos reales</span>
+              </span>
+              <span style={{ fontFamily: ui.mono, fontSize: 12.5, whiteSpace: "nowrap", color: "rgba(255,255,255,.9)" }}>🎯 {dsExits}/{DS_SUMMARY.modules} · 🧪 {dsDone}/{DS_SUMMARY.items} →</span>
             </button>
 
             {CONTENT.languages.map(lang => {
@@ -1090,6 +1135,12 @@ export default function App() {
           </Suspense>
         )}
 
+        {(view.page === "ds" || view.page === "ds-mod") && (
+          <Suspense fallback={<div style={{ color: ui.sub, padding: 20 }}>Cargando la Ruta Datos…</div>}>
+            <DsRoute view={view} setView={setView} progress={progress} kit={kit} />
+          </Suspense>
+        )}
+
         {view.page === "dashboard" && (() => {
           const days = [...Array(14)].map((_, i) => {
             const d = new Date(); d.setDate(d.getDate() - (13 - i));
@@ -1159,6 +1210,15 @@ export default function App() {
                   </div>
                   <div style={{ height: 8, background: "#EDF1F5", borderRadius: 5, overflow: "hidden" }}>
                     <div style={{ width: Math.round(fdeDelivered / FDE_SUMMARY.weeks * 100) + "%", height: "100%", background: ui.accent }} />
+                  </div>
+                </div>
+                <div style={{ marginTop: 12, paddingTop: 12, borderTop: `1px solid ${ui.line}` }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, marginBottom: 4 }}>
+                    <button onClick={() => setView({ page: "ds" })} style={{ background: "none", border: "none", padding: 0, cursor: "pointer", fontWeight: 700, color: ui.ok, fontSize: 13 }}>Ruta Datos →</button>
+                    <span style={{ fontFamily: ui.mono, color: ui.sub }}>🎯 {dsExits}/{DS_SUMMARY.modules} pruebas · 🧪 {dsDone}/{DS_SUMMARY.items}</span>
+                  </div>
+                  <div style={{ height: 8, background: "#EDF1F5", borderRadius: 5, overflow: "hidden" }}>
+                    <div style={{ width: Math.round(dsExits / DS_SUMMARY.modules * 100) + "%", height: "100%", background: ui.ok }} />
                   </div>
                 </div>
               </div>

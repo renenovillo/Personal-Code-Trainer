@@ -1,16 +1,18 @@
-// Verifica el contenido de la Ruta FDE con los mismos motores del navegador:
-//   Python → Pyodide 0.23.4 · SQL → sql.js 1.8.0 · TypeScript → sucrase + el código del Web Worker
+// Verifica el contenido de una ruta (fde | ds) con los mismos motores del navegador:
+//   Python → Pyodide 0.23.4 (con NumPy, pandas y scikit-learn si el ejercicio los importa) · SQL → sql.js 1.8.0 · TypeScript → sucrase + el código del Web Worker
 // Para cada ejercicio: la solución debe correr sin error y producir salida, y el starter sin
 // resolver NO debe pasar la validación (si no, el ejercicio se regalaría).
 // Bash → just-bash · YAML → js-yaml (mismo módulo src/fde/runners.js que usa la app).
-// Uso: npm run verify:fde
+// Uso: npm run verify:fde · npm run verify:ds
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { WORKER_SRC, transpileTs } from "../src/fde/tsRunner.js";
 import { runBash, runYaml } from "../src/fde/runners.js";
 
 const require = createRequire(import.meta.url);
-const content = JSON.parse(readFileSync(new URL("../src/fde/content.json", import.meta.url), "utf8"));
+const ruta = process.argv[2] || "fde";
+const content = JSON.parse(readFileSync(new URL(`../src/${ruta}/content.json`, import.meta.url), "utf8"));
+const unidades = content.weeks || content.modules; // semanas (FDE) o módulos (DS)
 
 // ---------- Python (misma secuencia que runPython en App.jsx) ----------
 const { loadPyodide } = require("pyodide");
@@ -19,6 +21,7 @@ async function runPython(code) {
   await pyodide.runPythonAsync("import sys, io\nsys.stdout = io.StringIO()\nsys.stderr = sys.stdout");
   const ns = pyodide.globals.get("dict")();
   try {
+    await pyodide.loadPackagesFromImports(code, { messageCallback() {} });
     await pyodide.runPythonAsync(code, { globals: ns });
     return { ok: true, out: pyodide.runPython("sys.stdout.getvalue()") };
   } catch (e) {
@@ -63,14 +66,14 @@ async function runTs(code) {
 
 // ---------- Recorrido ----------
 let fails = 0, checked = 0, lessons = 0;
-for (const w of content.weeks) for (const l of w.lessons || []) {
+const fail = (id, msg) => { fails++; console.log(`✘ ${id}: ${msg}`); };
+for (const w of unidades) for (const l of w.lessons || []) {
   lessons++;
   for (const c of l.concepts) if (!c.title || !c.body) fail(`${w.n}/${l.title}`, "concepto vacío");
   if (l.example && (!l.example.code || !l.example.lang)) fail(`${w.n}/${l.title}`, "ejemplo incompleto");
 }
-const fail = (id, msg) => { fails++; console.log(`✘ ${id}: ${msg}`); };
 
-for (const week of content.weeks) {
+for (const week of unidades) {
   for (const it of week.items) {
     checked++;
     if (it.kind === "quiz") {
@@ -94,6 +97,7 @@ for (const week of content.weeks) {
     if (!sol.ok) { fail(it.id, "la solución falla:\n" + sol.out); continue; }
     if (!sol.out.trim()) { fail(it.id, "la solución no imprime nada"); continue; }
     const again = await run(it.solution);
+    if (/Warning/.test(sol.out)) fail(it.id, "la solución imprime advertencias:\n" + sol.out);
     if (again.out.trim() !== sol.out.trim()) fail(it.id, "salida no determinista");
     const st = await run(it.starter);
     if (st.ok && st.out.trim() === sol.out.trim()) fail(it.id, "el starter ya pasa la validación");

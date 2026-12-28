@@ -6,6 +6,8 @@ Los ids se prefijan con "fde-" para no chocar con el contenido SQL/Python existe
 """
 import textwrap
 
+PREFIX = "fde-"  # otra ruta puede cambiarlo antes de crear sus ítems (ver content/ds/base.py)
+
 
 def code(s: str, trailing_newline: bool = True) -> str:
     s = textwrap.dedent(s).strip("\n")
@@ -17,7 +19,7 @@ def _ex(kind, runner, id_, prompt, starter, solution, hints, xp, setup=None, tit
     item = {
         "kind": kind,
         "runner": runner,
-        "id": "fde-" + id_,
+        "id": PREFIX + id_,
         "prompt": prompt,
         "starter": code(starter),
         "solution": code(solution, trailing_newline=False),
@@ -54,7 +56,7 @@ def quiz(id_, prompt, options, answer, explain, snippet=None, lang=None, xp=15):
     item = {
         "kind": "quiz",
         "runner": "none",
-        "id": "fde-" + id_,
+        "id": PREFIX + id_,
         "prompt": prompt,
         "options": options,
         "answer": answer,
